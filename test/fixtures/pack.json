@@ -1,0 +1,9 @@
+{
+  "name": "fixture-pack",
+  "title": "Fixture Pack",
+  "author": "Oubliette tests",
+  "version": "0.0.1",
+  "license": "CC0-1.0",
+  "themes": ["crypt.theme.json"],
+  "loudness": { "target": -18, "ceiling": -1 }
+}

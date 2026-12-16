@@ -1,0 +1,69 @@
+{
+  "kind": "synth",
+  "description": "A hurdy-gurdy drone: a rosined wheel bowing open strings without pause, reedy and nasal with a slow unevenness as the wheel turns. Hold one or two notes (root and fifth) under a folk tune or a medieval scene.",
+  "articulation": "sustained",
+  "range": ["C2", "G4"],
+  "tags": ["synth", "drone", "bed", "medieval", "folk"],
+  "voices": 6,
+  "gain": -5.9,
+  "osc": [
+    { "wave": "saw", "level": 0.5, "unison": 2, "spread": 7, "stereo": 0.3 },
+    { "wave": "pulse", "width": 0.3, "level": 0.3, "detune": -4 }
+  ],
+  "noise": { "level": 0.012, "color": "pink" },
+  "filter": { "type": "lp", "cutoff": 2600, "q": 0.2, "keyTrack": 0.4, "drive": 0.8 },
+  "ampEnv": { "a": 0.18, "d": 0.5, "s": 0.9, "r": 0.35, "curve": 1.3 },
+  "lfo": [
+    { "rate": 1.3, "shape": "sine", "depth": 0.1, "target": "amp" },
+    { "rate": 0.21, "shape": "sine", "depth": 5, "target": "pitch" }
+  ],
+  "analog": { "drift": 4, "slop": 0.3 },
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 60,
+      "peaks": [
+        [850, 5, 2],
+        [1900, 4, 2.2],
+        [300, -2, 1]
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "A dark, woolly drone (0) to a bright, cutting one (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "filter.cutoff", "from": 1100, "to": 6000, "curve": "exp" }
+      ]
+    },
+    "buzz": {
+      "description": "How hard the wheel presses on the strings: smooth (0) to a rattling, driven buzz (1).",
+      "default": 0.35,
+      "targets": [
+        { "path": "filter.drive", "from": 0.1, "to": 3.2 },
+        {
+          "path": "fx[0].peaks[1][1]",
+          "from": 1,
+          "to": 8
+        }
+      ]
+    },
+    "turn": {
+      "description": "The unevenness of the turning wheel: perfectly steady (0) to a pronounced pulse on every turn (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 0.3
+        },
+        {
+          "path": "lfo[1].depth",
+          "from": 0,
+          "to": 12
+        }
+      ]
+    }
+  }
+}

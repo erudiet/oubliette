@@ -1,0 +1,83 @@
+{
+  "kind": "synth",
+  "description": "A tavern frame drum rather than a kettledrum: the timpani membrane shortened to a half-second slap and opened up at the top so the skin reads over a busy room. The tonal body is in slight unison, so the drum is not a point source in the middle of the mix.",
+  "articulation": "struck",
+  "range": [
+    "C2",
+    "C4"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "percussion",
+    "fantasy",
+    "dungeon-synth"
+  ],
+  "source": "dsgen",
+  "voices": 6,
+  "gain": -9.1,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.85,
+      "unison": 2,
+      "spread": 9,
+      "stereo": 0.8
+    },
+    {
+      "wave": "tri",
+      "semis": 7,
+      "level": 0.18,
+      "unison": 2,
+      "spread": 13,
+      "stereo": 0.9
+    }
+  ],
+  "noise": {
+    "level": 0.3,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 260,
+    "q": 0.35,
+    "envAmount": 1600,
+    "keyTrack": 0.4,
+    "slope": 12
+  },
+  "ampEnv": {
+    "a": 0.002,
+    "d": 0.5,
+    "s": 0,
+    "r": 0.25,
+    "curve": 2.6
+  },
+  "filterEnv": {
+    "a": 0.001,
+    "d": 0.06,
+    "s": 0.02,
+    "r": 0.08,
+    "curve": 3
+  },
+  "pitchEnv": {
+    "amount": 6,
+    "a": 0.001,
+    "d": 0.05,
+    "s": 0,
+    "r": 0.02
+  },
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 104,
+          "to": 650,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

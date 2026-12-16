@@ -1,0 +1,65 @@
+{
+  "kind": "sfz",
+  "description": "Cello section, plucked. A walking bass for light or sneaking music.",
+  "articulation": "plucked",
+  "range": ["C2", "F5"],
+  "tags": [
+    "sampled",
+    "bass",
+    "rhythm",
+    "light"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/CelloEnsPizz.sfz",
+  "gain": -0.7,
+  "release": 0.5,
+  "registerGain": [
+    ["C2", 2.5],
+    ["D#2", 5.5],
+    ["F#2", 1.5],
+    ["A2", 2],
+    ["C3", 2],
+    ["D#3", -3],
+    ["F#3", 0],
+    ["A3", 1.5],
+    ["C4", -3.5],
+    ["D#4", -2.5],
+    ["F#4", 0],
+    ["A4", 5],
+    ["C5", -1],
+    ["D#5", -0.5],
+    ["F5", -2.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 55,
+      "highShelf": [3000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.75,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.2,
+          "to": 6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

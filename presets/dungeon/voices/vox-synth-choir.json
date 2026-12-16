@@ -1,0 +1,104 @@
+{
+  "kind": "synth",
+  "description": "Synthetic choir in the Vangelis and Fairlight mould: a wide detuned saw stack and a thin pulse sung through a formant filter on an open 'oh-ah' vowel, then a strings ensemble so it reads as many throats. Slow attack, delayed vibrato, every card drifting a little apart. Big, unearthly and clearly a machine. Slow chords for the epic moment; double the top line with a lead for a sung melody.",
+  "articulation": "sustained",
+  "range": [
+    "C2",
+    "C5"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "choir",
+    "pad",
+    "vox",
+    "epic",
+    "cinematic",
+    "vangelis",
+    "80s"
+  ],
+  "source": "dsgen",
+  "voices": 10,
+  "gain": -9,
+  "osc": [
+    {
+      "wave": "saw",
+      "level": 0.6,
+      "unison": 5,
+      "spread": 14,
+      "stereo": 0.8
+    },
+    {
+      "wave": "pulse",
+      "width": 0.3,
+      "level": 0.25
+    }
+  ],
+  "noise": {
+    "level": 0.02,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 4200,
+    "q": 0.1,
+    "keyTrack": 0.2,
+    "slope": 12
+  },
+  "ampEnv": {
+    "a": 0.8,
+    "d": 1.5,
+    "s": 0.92,
+    "r": 2.2,
+    "curve": 1.6
+  },
+  "lfo": [
+    {
+      "rate": 5.1,
+      "shape": "sine",
+      "depth": 9,
+      "target": "pitch",
+      "delay": 0.7
+    }
+  ],
+  "analog": {
+    "drift": 5,
+    "slop": 0.3
+  },
+  "voicePan": 0.35,
+  "fx": [
+    {
+      "type": "formant",
+      "vowel": 1.6,
+      "shift": 0.95,
+      "bandwidth": 1.3
+    },
+    {
+      "type": "ensemble",
+      "mode": "strings",
+      "mix": 0.55
+    },
+    {
+      "type": "eq",
+      "hp": 170,
+      "highShelf": [
+        9000,
+        -2
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1680,
+          "to": 10500,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

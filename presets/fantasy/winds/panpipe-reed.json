@@ -1,0 +1,64 @@
+{
+  "kind": "synth",
+  "description": "Reed panpipes: each note a puff of air across an open tube, hollow and windy with no vibrato. Mountains, herders, ruins, old gods.",
+  "articulation": "sustained",
+  "range": ["G3", "G6"],
+  "tags": ["synth", "melody", "folk", "breathy", "ancient"],
+  "voices": 6,
+  "gain": -8.2,
+  "osc": [
+    { "wave": "sine", "level": 0.7 },
+    { "wave": "tri", "level": 0.14 },
+    { "wave": "sine", "semis": 19, "level": 0.05 }
+  ],
+  "noise": { "level": 0.11, "color": "white" },
+  "filter": { "type": "lp", "cutoff": 2400, "q": 0.3, "envAmount": 2600, "keyTrack": 0.7 },
+  "ampEnv": { "a": 0.05, "d": 0.5, "s": 0.72, "r": 0.3, "curve": 1.4 },
+  "filterEnv": { "a": 0.004, "d": 0.16, "s": 0.15, "r": 0.2 },
+  "pitchEnv": { "amount": -0.5, "a": 0.001, "d": 0.09, "s": 0, "r": 0.02 },
+  "layers": [
+    {
+      "gain": -9,
+      "noise": { "level": 1, "color": "pink" },
+      "filter": { "type": "bp", "cutoff": 2200, "q": 0.35, "keyTrack": 0.8 },
+      "ampEnv": { "a": 0.004, "d": 0.11, "s": 0, "r": 0.05, "shape": "exp" }
+    }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 150,
+      "peaks": [
+        [700, 2, 1]
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Wide bamboo, dark and hollow (0) to narrow reed, bright (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "filter.cutoff", "from": 1100, "to": 5200, "curve": "exp" }
+      ]
+    },
+    "air": {
+      "description": "How much of the tone is breath: mostly pitch (0) to mostly wind (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "noise.level", "from": 0.02, "to": 0.3, "curve": "exp" },
+        {
+          "path": "layers[0].gain",
+          "from": -20,
+          "to": -3
+        }
+      ]
+    },
+    "softness": {
+      "description": "How the note begins: a sharp puff (0) to a slow breath (1).",
+      "default": 0.3,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.012, "to": 0.35, "curve": "exp" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "kind": "sfz",
+  "description": "Solo violin with vibrato. One player close to the listener: laments, tavern tunes, a lone voice over a bed.",
+  "articulation": "sustained",
+  "range": ["G3", "C7"],
+  "tags": [
+    "sampled",
+    "melody",
+    "solo"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/SViolinVib.sfz",
+  "gain": 3.4,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["G3", -0.5],
+    ["A#3", 2],
+    ["C#4", -6.5],
+    ["E4", -1.5],
+    ["G4", 1],
+    ["A#4", -0.5],
+    ["C#5", -5.5],
+    ["E5", 0.5],
+    ["G5", 0],
+    ["A#5", -4.5],
+    ["C#6", -3.5],
+    ["E6", 2.5],
+    ["G6", 1.5],
+    ["A#6", 2],
+    ["C7", 4]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 170,
+      "highShelf": [4500, 0]
+    },
+    {
+      "type": "widen",
+      "amount": -0.35
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

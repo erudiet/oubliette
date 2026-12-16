@@ -1,0 +1,74 @@
+{
+  "kind": "sfz",
+  "description": "Tuba. Rounds out the bottom of a brass chord; an octave under the trombones.",
+  "articulation": "sustained",
+  "range": ["F1", "D4"],
+  "tags": ["sampled", "bass"],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/TubaSus.sfz",
+  "gain": 3.7,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["F1", 9],
+    ["G#1", 5],
+    ["B1", 5.5],
+    ["D2", 4.5],
+    ["F2", 1],
+    ["G#2", -0.5],
+    ["B2", 0],
+    ["D3", -1],
+    ["F3", -4.5],
+    ["G#3", -4.5],
+    ["B3", -4.5],
+    ["D4", 9]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 30,
+      "highShelf": [2200, 0]
+    },
+    {
+      "type": "widen",
+      "amount": -0.5
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "sfz",
+  "description": "Trumpet, straight tone. Fanfares, heralds, the top of a triumphant chord.",
+  "articulation": "sustained",
+  "range": ["E3", "C6"],
+  "tags": [
+    "sampled",
+    "melody",
+    "heroic",
+    "fanfare"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/TrumpetSus.sfz",
+  "gain": -7.8,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["E3", 8],
+    ["G3", 7],
+    ["A#3", 7],
+    ["C#4", 7],
+    ["E4", 1.5],
+    ["G4", -1],
+    ["A#4", 2],
+    ["C#5", -2.5],
+    ["E5", 0],
+    ["G5", -2.5],
+    ["A#5", -2],
+    ["C6", 0]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 160,
+      "highShelf": [4500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

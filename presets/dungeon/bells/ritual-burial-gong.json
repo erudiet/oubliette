@@ -1,0 +1,108 @@
+{
+  "kind": "synth",
+  "description": "Massive cracked burial gong, with deliberately non-harmonic bronze modes and a descending pitch bloom.",
+  "articulation": "struck",
+  "range": [
+    "C2",
+    "C4"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "ritual",
+    "dark-ambient",
+    "industrial"
+  ],
+  "source": "dsgen",
+  "voices": 5,
+  "gain": -8.1,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.64,
+      "semis": 0
+    },
+    {
+      "wave": "sine",
+      "level": 0.42,
+      "semis": 10.1
+    },
+    {
+      "wave": "sine",
+      "level": 0.27,
+      "semis": 16.8
+    },
+    {
+      "wave": "sine",
+      "level": 0.21,
+      "semis": 23.4
+    },
+    {
+      "wave": "tri",
+      "level": 0.1,
+      "semis": 29.6
+    }
+  ],
+  "noise": {
+    "level": 0.16,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 2600,
+    "q": 0.18,
+    "envAmount": 1700
+  },
+  "ampEnv": {
+    "a": 0.007,
+    "d": 6.5,
+    "s": 0,
+    "r": 3.8,
+    "curve": 1.65
+  },
+  "filterEnv": {
+    "a": 0.004,
+    "d": 2,
+    "s": 0.1,
+    "r": 2,
+    "curve": 1.5
+  },
+  "pitchEnv": {
+    "amount": 1.1,
+    "a": 0.001,
+    "d": 2.8,
+    "s": 0,
+    "r": 0.7,
+    "curve": 1.5
+  },
+  "fx": [
+    {
+      "type": "distort",
+      "mode": "tanh",
+      "amount": 1.7,
+      "tone": 3400,
+      "mix": 0.4
+    },
+    {
+      "type": "filter",
+      "kind": "hp",
+      "cutoff": 160,
+      "q": 0.12,
+      "slope": 24
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1040,
+          "to": 6500,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

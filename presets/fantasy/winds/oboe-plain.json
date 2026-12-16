@@ -1,0 +1,74 @@
+{
+  "kind": "sfz",
+  "description": "Oboe without vibrato. Closer to a shawm or a rustic pipe.",
+  "articulation": "sustained",
+  "range": ["Bb3", "F6"],
+  "tags": [
+    "sampled",
+    "melody",
+    "rustic"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/OboeSusNV.sfz",
+  "gain": 4.8,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["A#3", 0.5],
+    ["C#4", 5],
+    ["E4", 0],
+    ["G4", 0],
+    ["A#4", 0],
+    ["C#5", 5],
+    ["E5", -4],
+    ["G5", -4],
+    ["A#5", 3.5],
+    ["C#6", -2],
+    ["E6", 4.5],
+    ["F6", 4.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 200,
+      "highShelf": [4500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

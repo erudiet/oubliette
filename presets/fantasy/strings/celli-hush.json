@@ -1,0 +1,77 @@
+{
+  "kind": "sfz",
+  "description": "Cello section at its softest dynamic only. A dark, close bed for dungeons and night.",
+  "articulation": "sustained",
+  "range": ["C2", "F5"],
+  "tags": [
+    "sampled",
+    "bed",
+    "harmony"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/CelloEnsSusVib-Quiet.sfz",
+  "gain": -0.5,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["C2", -1],
+    ["D#2", 5],
+    ["F#2", -3],
+    ["A2", -3.5],
+    ["C3", -3.5],
+    ["D#3", -1.5],
+    ["F#3", 1],
+    ["A3", 0.5],
+    ["C4", 0],
+    ["D#4", 0],
+    ["F#4", -0.5],
+    ["A4", 2.5],
+    ["C5", 2.5],
+    ["D#5", 4],
+    ["F5", 2.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 55,
+      "highShelf": [3000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

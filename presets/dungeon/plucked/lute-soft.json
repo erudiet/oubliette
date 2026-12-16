@@ -1,0 +1,81 @@
+{
+  "kind": "synth",
+  "description": "A soft synth lute: a round thumb-plucked note with a short bloom and a quick, woody decay. Darker, shorter and quieter in the ear than harp-pluck, which it is made to accompany: steady repeated notes and plain lines in C2-C5 under a harp tune. It has no bright quill attack; for that use harpsichord.",
+  "articulation": "plucked",
+  "range": [
+    "C2",
+    "C6"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "plucked",
+    "lute",
+    "soft"
+  ],
+  "voices": 12,
+  "gain": -6.7,
+  "osc": [
+    {
+      "wave": "tri",
+      "level": 0.7
+    },
+    {
+      "wave": "saw",
+      "level": 0.14,
+      "detune": -5
+    },
+    {
+      "wave": "sine",
+      "semis": -12,
+      "level": 0.12
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 380,
+    "q": 0.15,
+    "envAmount": 1900,
+    "keyTrack": 0.7
+  },
+  "ampEnv": {
+    "a": 0.012,
+    "d": 1,
+    "s": 0,
+    "r": 0.45,
+    "curve": 2.2
+  },
+  "filterEnv": {
+    "a": 0.004,
+    "d": 0.3,
+    "s": 0.05,
+    "r": 0.3,
+    "curve": 2.4
+  },
+  "controls": {
+    "brightness": {
+      "description": "Dark and thumbed (0) to bright and nailed (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.envAmount",
+          "from": 700,
+          "to": 5200,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "Damped and short (0) to left ringing (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "ampEnv.d",
+          "from": 0.45,
+          "to": 2.2,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

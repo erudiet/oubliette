@@ -1,0 +1,208 @@
+{
+  "kind": "synth",
+  "description": "A lament singer: one man's voice, low and close, that leans up into each note and carries one vowel over several. One note at a time. Laments, a rite heard through a door, a chanted line over a drone. Write the text with a part's `syllables`.",
+  "articulation": "sustained",
+  "range": [
+    "C2",
+    "A4"
+  ],
+  "tags": [
+    "synth",
+    "mesopotamian",
+    "melody",
+    "solo",
+    "sacred",
+    "dark",
+    "voice"
+  ],
+  "mono": true,
+  "glide": 0.09,
+  "voices": 1,
+  "gain": -5,
+  "registerGain": [
+    [
+      "C2",
+      1
+    ],
+    [
+      "C3",
+      0
+    ],
+    [
+      "F3",
+      -3.5
+    ],
+    [
+      "A3",
+      0
+    ],
+    [
+      "B3",
+      -4
+    ],
+    [
+      "C#4",
+      -6.5
+    ],
+    [
+      "D#4",
+      -1.5
+    ],
+    [
+      "G4",
+      0
+    ],
+    [
+      "A4",
+      -3
+    ]
+  ],
+  "osc": [
+    {
+      "wave": "saw",
+      "level": 0.5
+    },
+    {
+      "wave": "pulse",
+      "width": 0.2,
+      "level": 0.26
+    }
+  ],
+  "noise": {
+    "level": 0.02,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 2600,
+    "q": 0.1,
+    "keyTrack": 0.35
+  },
+  "ampEnv": {
+    "a": 0.09,
+    "d": 0.5,
+    "s": 0.85,
+    "r": 0.35,
+    "curve": 1.3
+  },
+  "pitchEnv": {
+    "amount": -0.7,
+    "a": 0.001,
+    "d": 0.09,
+    "s": 0,
+    "r": 0.02
+  },
+  "lfo": [
+    {
+      "rate": 5,
+      "shape": "sine",
+      "depth": 14,
+      "target": "pitch",
+      "delay": 0.55
+    },
+    {
+      "rate": 5,
+      "shape": "sine",
+      "depth": 0.05,
+      "target": "amp",
+      "delay": 0.55
+    }
+  ],
+  "analog": {
+    "drift": 5
+  },
+  "fx": [
+    {
+      "type": "formant",
+      "vowel": 2,
+      "shift": 0.92,
+      "bandwidth": 1.25,
+      "glide": 0.08,
+      "mix": 0.92
+    },
+    {
+      "type": "eq",
+      "hp": 80,
+      "peaks": [
+        [
+          2800,
+          3,
+          2
+        ]
+      ],
+      "highShelf": [
+        5000,
+        -5
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Sung into the chest (0) to sung out into the hall (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1100,
+          "to": 5200,
+          "curve": "exp"
+        },
+        {
+          "path": "fx[1].highShelf[1]",
+          "from": -10,
+          "to": 0
+        }
+      ]
+    },
+    "softness": {
+      "description": "How a note begins: declaimed (0) to swelling out of breath (1).",
+      "default": 0.3,
+      "targets": [
+        {
+          "path": "ampEnv.a",
+          "from": 0.03,
+          "to": 1,
+          "curve": "exp"
+        }
+      ]
+    },
+    "vowel": {
+      "description": "The resting vowel when a part has no syllables: 'oo' (0) through 'oh' and 'ah' (0.6) to 'eh' (1).",
+      "default": 0.6,
+      "targets": [
+        {
+          "path": "fx[0].vowel",
+          "from": 0,
+          "to": 3.2
+        }
+      ]
+    },
+    "vibrato": {
+      "description": "The tremble on a held note: none (0) to wide and unsteady (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 34
+        },
+        {
+          "path": "lfo[1].depth",
+          "from": 0,
+          "to": 0.14
+        }
+      ]
+    },
+    "sob": {
+      "description": "How far below the note the voice starts: on the note (0) to a catch of nearly a tone (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "pitchEnv.amount",
+          "from": 0,
+          "to": -1.8
+        }
+      ]
+    }
+  }
+}

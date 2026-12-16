@@ -1,0 +1,80 @@
+{
+  "kind": "synth",
+  "description": "A single high, wordless voice with slow vibrato, gliding between notes. A ghost, a siren, a lament carried on the wind. One note at a time.",
+  "articulation": "sustained",
+  "range": ["G3", "C6"],
+  "tags": ["synth", "melody", "solo", "ethereal", "eerie"],
+  "mono": true,
+  "glide": 0.11,
+  "voices": 1,
+  "gain": -5.7,
+  "osc": [
+    { "wave": "saw", "level": 0.4 },
+    { "wave": "sine", "level": 0.45 }
+  ],
+  "noise": { "level": 0.035, "color": "white" },
+  "filter": { "type": "lp", "cutoff": 3600, "q": 0.1, "keyTrack": 0.4 },
+  "ampEnv": { "a": 0.22, "d": 0.6, "s": 0.86, "r": 0.8, "curve": 1.4 },
+  "lfo": [
+    { "rate": 5.2, "shape": "sine", "depth": 22, "target": "pitch", "delay": 0.6 },
+    { "rate": 5.2, "shape": "sine", "depth": 0.08, "target": "amp", "delay": 0.6 }
+  ],
+  "fx": [
+    { "type": "formant", "vowel": 1.6, "shift": 1.12, "bandwidth": 2.4, "mix": 0.65 },
+    {
+      "type": "eq",
+      "hp": 180,
+      "highShelf": [7000, -2]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "A veiled, far-off voice (0) to a clear, present one (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "filter.cutoff", "from": 1600, "to": 8000, "curve": "exp" }
+      ]
+    },
+    "softness": {
+      "description": "How notes begin: clearly placed (0) to emerging from breath (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.04, "to": 1.2, "curve": "exp" }
+      ]
+    },
+    "vowel": {
+      "description": "The sung vowel: 'oo' (0) through 'oh' (0.4) and 'ah' (0.7) to 'ee' (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "fx[0].vowel",
+          "from": 0,
+          "to": 4
+        }
+      ]
+    },
+    "vibrato": {
+      "description": "Depth of vibrato on held notes: a straight, cold tone (0) to wide and operatic (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 48
+        },
+        {
+          "path": "lfo[1].depth",
+          "from": 0,
+          "to": 0.18
+        }
+      ]
+    },
+    "glide": {
+      "description": "How the voice moves between notes: stepping cleanly (0) to long slides (1).",
+      "default": 0.4,
+      "targets": [
+        { "path": "glide", "from": 0.005, "to": 0.4, "curve": "exp" }
+      ]
+    }
+  }
+}

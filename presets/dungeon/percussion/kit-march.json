@@ -1,0 +1,49 @@
+{
+  "kind": "kit",
+  "description": "A drum corps of synth voices through one channel, for dungeon synth at its most martial. Lanes: b bass drum, a soft mallet in a hall, s field snare, g snare grace note, for flams ([g s] with strum 25-35) and ruffs, t low war drum, u high war drum, k the big floor drum, one a phrase, c clash cymbals, one a section at most. Write buzz rolls as s*4 to s*8 ratchets with rising velocity. Do not mix its lanes into kit-rite's patterns: b, s, t, k and c mean other drums there.",
+  "tags": [
+    "kit",
+    "percussion",
+    "dungeon",
+    "martial",
+    "rhythm"
+  ],
+  "voices": {
+    "b": {
+      "instrument": "preset:martial-bass-drum",
+      "note": "A1"
+    },
+    "s": {
+      "instrument": "preset:martial-field-snare",
+      "note": "G3",
+      "pan": 0.08
+    },
+    "g": {
+      "instrument": "preset:martial-field-snare",
+      "note": "G3",
+      "pan": 0.08,
+      "gain": -11
+    },
+    "t": {
+      "instrument": "preset:martial-war-drum",
+      "note": "G1",
+      "pan": -0.22
+    },
+    "u": {
+      "instrument": "preset:martial-war-drum",
+      "note": "D2",
+      "pan": 0.25,
+      "gain": -2
+    },
+    "k": {
+      "instrument": "preset:taiko-syn",
+      "note": "D2",
+      "gain": -1
+    },
+    "c": {
+      "instrument": "preset:martial-clash",
+      "note": "C4",
+      "pan": -0.1
+    }
+  }
+}

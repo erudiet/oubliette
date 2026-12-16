@@ -1,0 +1,157 @@
+{
+  "kind": "kit",
+  "description": "A ritual battery of synth drums: hide, earth, bone and bronze, with no cymbals and no snare. Lanes: d hide drum, the low open stroke, D earth drum, lower and heavier, t small hide drum, the edge, k a knuckle on ironwood, the accent, m small hide drum, low and soft, b the largest drum, felt more than heard, s bone rattle, j bone rattle, a single flick, c bone on bone, z struck bronze. The lanes are named as kit-temple's are. For dungeon synth and rites: a slow pulse on d, t and m between, z at the ends of phrases.",
+  "tags": [
+    "kit",
+    "percussion",
+    "dungeon",
+    "ritual",
+    "rhythm"
+  ],
+  "voices": {
+    "d": {
+      "instrument": "preset:ritual-hide-drum",
+      "note": "D2",
+      "controls": {
+        "brightness": 0.5
+      }
+    },
+    "D": {
+      "instrument": "preset:ritual-earth-drum",
+      "note": "D1",
+      "pan": -0.1,
+      "controls": {
+        "brightness": 0.5
+      }
+    },
+    "t": {
+      "instrument": "preset:circle-hide",
+      "note": "A3",
+      "pan": 0.15,
+      "gain": -3,
+      "controls": {
+        "brightness": 0.5
+      }
+    },
+    "k": {
+      "instrument": "preset:circle-knuckle",
+      "note": "D4",
+      "pan": 0.1,
+      "gain": -5,
+      "controls": {
+        "brightness": 0.5
+      }
+    },
+    "m": {
+      "instrument": "preset:circle-hide",
+      "note": "D3",
+      "pan": -0.15,
+      "gain": -6,
+      "controls": {
+        "brightness": 0.5
+      }
+    },
+    "b": {
+      "instrument": "preset:ritual-earth-drum",
+      "note": "A0",
+      "gain": -2,
+      "controls": {
+        "brightness": 0.5
+      }
+    },
+    "s": {
+      "instrument": "preset:ritual-bone-rattle",
+      "note": "C5",
+      "pan": 0.3,
+      "gain": -9,
+      "controls": {
+        "brightness": 0.5
+      }
+    },
+    "j": {
+      "instrument": "preset:ritual-bone-rattle",
+      "note": "G5",
+      "pan": -0.3,
+      "gain": -12,
+      "controls": {
+        "brightness": 0.5
+      }
+    },
+    "c": {
+      "instrument": "preset:circle-jaw",
+      "note": "A4",
+      "pan": 0.25,
+      "gain": -8,
+      "controls": {
+        "brightness": 0.5
+      }
+    },
+    "z": {
+      "instrument": "preset:circle-burial-metal",
+      "note": "D4",
+      "pan": -0.25,
+      "gain": -10,
+      "controls": {
+        "brightness": 0.5
+      }
+    }
+  },
+  "controls": {
+    "brightness": {
+      "description": "The whole battery dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "voices.d.controls.brightness",
+          "from": 0.15,
+          "to": 0.85
+        },
+        {
+          "path": "voices.D.controls.brightness",
+          "from": 0.15,
+          "to": 0.85
+        },
+        {
+          "path": "voices.t.controls.brightness",
+          "from": 0.15,
+          "to": 0.85
+        },
+        {
+          "path": "voices.k.controls.brightness",
+          "from": 0.15,
+          "to": 0.85
+        },
+        {
+          "path": "voices.m.controls.brightness",
+          "from": 0.15,
+          "to": 0.85
+        },
+        {
+          "path": "voices.b.controls.brightness",
+          "from": 0.15,
+          "to": 0.85
+        },
+        {
+          "path": "voices.s.controls.brightness",
+          "from": 0.15,
+          "to": 0.85
+        },
+        {
+          "path": "voices.j.controls.brightness",
+          "from": 0.15,
+          "to": 0.85
+        },
+        {
+          "path": "voices.c.controls.brightness",
+          "from": 0.15,
+          "to": 0.85
+        },
+        {
+          "path": "voices.z.controls.brightness",
+          "from": 0.15,
+          "to": 0.85
+        }
+      ]
+    }
+  }
+}

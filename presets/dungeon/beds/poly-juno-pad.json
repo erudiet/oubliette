@@ -1,0 +1,104 @@
+{
+  "kind": "synth",
+  "description": "Juno-60 pad: a pulse with slow PWM and a square sub an octave down through a gentle four-pole filter, then the Juno chorus on setting II, which is most of the sound. Stable like the DCOs it imitates, with just a little drift. Warm and wide rather than huge; the classic 80s and synthwave bed, and a softer alternative to a supersaw under a lead.",
+  "articulation": "sustained",
+  "range": [
+    "C2",
+    "C5"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "pad",
+    "poly",
+    "analog",
+    "juno",
+    "80s",
+    "italo-disco",
+    "synthwave"
+  ],
+  "source": "dsgen",
+  "voices": 8,
+  "gain": -9,
+  "osc": [
+    {
+      "wave": "pulse",
+      "width": 0.5,
+      "level": 0.6
+    },
+    {
+      "wave": "square",
+      "semis": -12,
+      "level": 0.32
+    }
+  ],
+  "noise": {
+    "level": 0.012,
+    "color": "pink"
+  },
+  "filter": {
+    "model": "ladder",
+    "type": "lp",
+    "cutoff": 1300,
+    "q": 0.25,
+    "envAmount": 900,
+    "keyTrack": 0.3,
+    "drive": 0.4
+  },
+  "filterEnv": {
+    "a": 0.8,
+    "d": 2.2,
+    "s": 0.55,
+    "r": 1.8
+  },
+  "ampEnv": {
+    "a": 0.45,
+    "d": 1.5,
+    "s": 0.9,
+    "r": 1.9,
+    "curve": 1.5
+  },
+  "lfo": [
+    {
+      "rate": 0.45,
+      "shape": "tri",
+      "depth": 0.22,
+      "target": "width"
+    }
+  ],
+  "analog": {
+    "drift": 1.5,
+    "slop": 0.15
+  },
+  "fx": [
+    {
+      "type": "ensemble",
+      "mode": "juno",
+      "rate": 0.863,
+      "mix": 0.5
+    },
+    {
+      "type": "eq",
+      "hp": 120
+    },
+    {
+      "type": "widen",
+      "amount": 0,
+      "monoBelow": 150
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 520,
+          "to": 3250,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

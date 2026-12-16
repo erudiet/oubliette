@@ -1,0 +1,49 @@
+{
+  "kind": "sfz",
+  "description": "Orchestral bass drum, seven dynamics. Soft it is a heartbeat or distant thunder; loud it is the blow that ends a phrase.",
+  "articulation": "struck",
+  "range": ["C4", "C4"],
+  "tags": [
+    "sampled",
+    "percussion",
+    "drum",
+    "low",
+    "accent"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/oubliette/gran-cassa.sfz",
+  "gain": -4.8,
+  "release": 1,
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 25,
+      "highShelf": [3000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -10,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the hit is left to ring: hand-damped (0) to fully ringing (1).",
+      "default": 0.7,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.25,
+          "to": 5,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

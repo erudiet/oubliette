@@ -1,0 +1,137 @@
+{
+  "kind": "synth",
+  "description": "A parade field snare rather than a drum-machine backbeat: a tight calfskin head (two inharmonic membrane modes) over a long, bright rattle of wires that rings for about 300 ms. The genre's engine. Plays sixteenths, ruffs and flams in kit-martial (lane s, grace notes on g); ratchet it (s*3, s*6) for drags and buzz rolls.",
+  "articulation": "struck",
+  "range": [
+    "G3",
+    "G3"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "drums",
+    "martial-industrial",
+    "neofolk",
+    "snare",
+    "percussion"
+  ],
+  "source": "dsgen",
+  "voices": 10,
+  "gain": -11.4,
+  "layers": [
+    {
+      "osc": [
+        {
+          "wave": "tri",
+          "level": 0.55
+        },
+        {
+          "wave": "sine",
+          "semis": 8.05,
+          "level": 0.3
+        },
+        {
+          "wave": "sine",
+          "semis": 13.4,
+          "level": 0.12
+        }
+      ],
+      "pitchEnv": {
+        "amount": 4,
+        "a": 0.0003,
+        "d": 0.02,
+        "s": 0,
+        "r": 0.01,
+        "shape": "exp"
+      },
+      "ampEnv": {
+        "a": 0.0005,
+        "d": 0.09,
+        "s": 0,
+        "r": 0.04,
+        "shape": "exp"
+      },
+      "gain": 9.5
+    },
+    {
+      "gain": -2,
+      "noise": {
+        "level": 1,
+        "color": "white"
+      },
+      "filter": {
+        "type": "bp",
+        "cutoff": 3000,
+        "q": 0.18,
+        "envAmount": 2400,
+        "slope": 12
+      },
+      "filterEnv": {
+        "a": 0.001,
+        "d": 0.04,
+        "s": 0.3,
+        "r": 0.05,
+        "shape": "exp"
+      },
+      "ampEnv": {
+        "a": 0.0012,
+        "d": 0.45,
+        "s": 0,
+        "r": 0.08,
+        "shape": "exp"
+      }
+    },
+    {
+      "gain": -9,
+      "noise": {
+        "level": 1,
+        "color": "pink"
+      },
+      "filter": {
+        "type": "lp",
+        "cutoff": 1400,
+        "q": 0.2,
+        "slope": 12
+      },
+      "ampEnv": {
+        "a": 0.0002,
+        "d": 0.012,
+        "s": 0,
+        "r": 0.01,
+        "shape": "exp"
+      }
+    }
+  ],
+  "fx": [
+    {
+      "type": "drive",
+      "amount": 1.3,
+      "tone": 9000,
+      "mix": 0.35
+    },
+    {
+      "type": "eq",
+      "hp": 150,
+      "peak": [
+        4800,
+        1,
+        0.8
+      ],
+      "lp": 11000
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "layers.1.filter.cutoff",
+          "from": 1200,
+          "to": 7500,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

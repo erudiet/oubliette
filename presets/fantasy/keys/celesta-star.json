@@ -1,0 +1,60 @@
+{
+  "kind": "synth",
+  "description": "Celesta: felt hammers on small steel bars over a wooden resonator. Rounder and warmer than a glockenspiel; wonder, childhood, snowfall, a gentle mystery.",
+  "articulation": "struck",
+  "range": ["C3", "C7"],
+  "tags": ["synth", "sparkle", "melody", "gentle", "arpeggio"],
+  "voices": 16,
+  "gain": -6.3,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.8,
+      "fm": { "ratio": 4, "index": 0.9, "decay": 0.18, "floor": 0.02 }
+    },
+    {
+      "wave": "sine",
+      "semis": 24,
+      "level": 0.07,
+      "fm": { "ratio": 1.41, "index": 0.5, "decay": 0.06, "floor": 0 }
+    }
+  ],
+  "filter": { "type": "lp", "cutoff": 6500, "q": 0.1, "keyTrack": 0.5, "velocity": 3000 },
+  "ampEnv": { "a": 0.001, "d": 1.8, "s": 0, "r": 0.9, "shape": "exp" },
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 110,
+      "peaks": [
+        [400, 1.5, 1]
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Soft felt (0) to a harder, more bell-like hammer (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "osc[0].fm.index",
+          "from": 0.2,
+          "to": 2.2
+        },
+        {
+          "path": "osc[1].level",
+          "from": 0,
+          "to": 0.18
+        },
+        { "path": "filter.cutoff", "from": 3000, "to": 12000, "curve": "exp" }
+      ]
+    },
+    "ring": {
+      "description": "How long each bar rings: damped (0) to pedal held down (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "ampEnv.d", "from": 0.5, "to": 4.5, "curve": "exp" },
+        { "path": "ampEnv.r", "from": 0.2, "to": 3, "curve": "exp" }
+      ]
+    }
+  }
+}

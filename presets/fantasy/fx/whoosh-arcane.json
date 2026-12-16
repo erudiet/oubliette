@@ -1,0 +1,55 @@
+{
+  "kind": "synth",
+  "description": "A short rush of air that sweeps upward and vanishes: a spell cast, a blade drawn, a cut between scenes. Place its start about half a beat before the moment it should land on. The written note sets how high the sweep ends.",
+  "articulation": "struck",
+  "range": ["C3", "C6"],
+  "tags": ["synth", "transition", "sweep", "magic", "noise"],
+  "voices": 3,
+  "gain": -11.4,
+  "noise": { "level": 1, "color": "white" },
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.12,
+      "fm": { "ratio": 3.53, "index": 1.5, "decay": 0.3, "floor": 0 }
+    }
+  ],
+  "filter": { "type": "bp", "cutoff": 300, "q": 0.55, "envAmount": 5200, "keyTrack": 0.5 },
+  "ampEnv": { "a": 0.22, "d": 0.45, "s": 0, "r": 0.4, "curve": 1.6 },
+  "filterEnv": { "a": 0.3, "d": 0.5, "s": 0, "r": 0.4 },
+  "lfo": [
+    { "rate": 0.9, "shape": "sine", "depth": 0.8, "target": "pan" }
+  ],
+  "fx": [
+    { "type": "eq", "hp": 150 }
+  ],
+  "controls": {
+    "length": {
+      "description": "How long the sweep takes: a quick flick (0) to a slow, drawn-out rush (1).",
+      "default": 0.4,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.05, "to": 1.2, "curve": "exp" },
+        { "path": "filterEnv.a", "from": 0.07, "to": 1.5, "curve": "exp" },
+        { "path": "ampEnv.d", "from": 0.15, "to": 1.4, "curve": "exp" }
+      ]
+    },
+    "brightness": {
+      "description": "How high the sweep reaches: a dull gust (0) to a bright hiss (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "filter.envAmount", "from": 1500, "to": 11000, "curve": "exp" }
+      ]
+    },
+    "sparkle": {
+      "description": "A glint of pitched tone inside the air: plain wind (0) to a bell-like shimmer (1).",
+      "default": 0.35,
+      "targets": [
+        {
+          "path": "osc[0].level",
+          "from": 0,
+          "to": 0.4
+        }
+      ]
+    }
+  }
+}

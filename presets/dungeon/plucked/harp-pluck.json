@@ -1,0 +1,70 @@
+{
+  "kind": "synth",
+  "description": "Soft nylon harp. Rounder and slower to die than the harpsichord — for arpeggiated figures under a melody.",
+  "articulation": "plucked",
+  "range": [
+    "A1",
+    "C7"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "pluck",
+    "dungeon-synth",
+    "fantasy"
+  ],
+  "source": "dsgen",
+  "voices": 16,
+  "gain": -7.8,
+  "osc": [
+    {
+      "wave": "tri",
+      "level": 0.7
+    },
+    {
+      "wave": "saw",
+      "level": 0.22,
+      "detune": 7
+    },
+    {
+      "wave": "sine",
+      "semis": 12,
+      "level": 0.18
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 500,
+    "q": 0.2,
+    "envAmount": 3800,
+    "keyTrack": 0.7
+  },
+  "ampEnv": {
+    "a": 0.004,
+    "d": 1.6,
+    "s": 0,
+    "r": 0.8,
+    "curve": 2.2
+  },
+  "filterEnv": {
+    "a": 0.002,
+    "d": 0.55,
+    "s": 0.08,
+    "r": 0.4,
+    "curve": 2.4
+  },
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 200,
+          "to": 1250,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "kind": "synth",
+  "description": "Large, rough ceremonial hide drum with a detuned membrane overtone; no snare wires.",
+  "articulation": "struck",
+  "range": [
+    "C2",
+    "C4"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "ritual",
+    "dark-ambient",
+    "industrial"
+  ],
+  "source": "dsgen",
+  "voices": 6,
+  "gain": -15.4,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.8,
+      "semis": 0
+    },
+    {
+      "wave": "sine",
+      "level": 0.25,
+      "semis": 15.8
+    },
+    {
+      "wave": "tri",
+      "level": 0.2,
+      "semis": 7.1
+    }
+  ],
+  "noise": {
+    "level": 0.45,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 720,
+    "q": 0.3,
+    "envAmount": 2100
+  },
+  "ampEnv": {
+    "a": 0.003,
+    "d": 0.72,
+    "s": 0,
+    "r": 0.22,
+    "curve": 2
+  },
+  "filterEnv": {
+    "a": 0.002,
+    "d": 0.09,
+    "s": 0,
+    "r": 0.06,
+    "curve": 1.5
+  },
+  "pitchEnv": {
+    "amount": 6,
+    "a": 0.001,
+    "d": 0.09,
+    "s": 0,
+    "r": 0.03,
+    "curve": 2.2
+  },
+  "fx": [
+    {
+      "type": "distort",
+      "mode": "tanh",
+      "amount": 2.5,
+      "tone": 3200,
+      "mix": 0.65
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 288,
+          "to": 1800,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

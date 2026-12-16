@@ -1,0 +1,106 @@
+{
+  "name": "crypt",
+  "title": "The Crypt (test fixture)",
+  "notes": "A deliberately small theme for the test suite: three states, a bridge, a stinger and a layer cue.",
+  "seed": 11,
+  "bpm": 96,
+  "timeSignature": [4, 4],
+  "key": "D",
+  "mode": "dorian",
+  "phraseBars": 2,
+  "tail": 3,
+  "reverb": { "algo": "fdn", "decay": 2.4, "size": 0.7, "lowcut": 180 },
+  "tracks": [
+    { "id": "pad", "instrument": "preset:pad-crypt", "controls": { "brightness": 0.3 }, "gain": -6, "reverbSend": -10 },
+    { "id": "harp", "instrument": "preset:harp-hearth", "controls": { "ring": 0.4 }, "gain": -4, "pan": 0.2, "reverbSend": -14 },
+    { "id": "drums", "instrument": "preset:kit-war", "controls": { "ring": 0.4 }, "gain": -6, "reverbSend": -20 },
+    { "id": "boom", "instrument": "preset:hit-doom", "gain": -6, "reverbSend": -12 },
+    { "id": "rise", "instrument": "preset:riser-dread", "gain": -8, "reverbSend": -12 }
+  ],
+  "layers": {
+    "bed": { "tracks": ["pad"] },
+    "melody": { "tracks": ["harp"] },
+    "drums": { "tracks": ["drums"] }
+  },
+  "states": {
+    "explore": {
+      "bars": 4,
+      "parts": {
+        "pad": [{ "notes": [{ "t": 0, "d": 7.5, "p": "D2", "v": 0.5 }, { "t": 8, "d": 7.5, "p": "C2", "v": 0.5 }] }],
+        "harp": [{ "arp": { "chord": ["D3", "A3", "E4", "F4"], "mode": "up", "step": 0.5, "length": 16, "v": 0.6 } }]
+      },
+      "layers": { "melody": { "intensity": [0.3, 1], "fadeIn": 2, "fadeOut": 4 } },
+      "director": { "priority": 0 }
+    },
+    "combat": {
+      "bars": 4,
+      "parts": {
+        "pad": [{ "notes": [{ "t": 0, "d": 15.5, "p": "D2", "v": 0.6 }] }],
+        "harp": [{ "arp": { "chord": ["D3", "F3", "A3", "C4"], "mode": "updown", "step": 0.25, "length": 16, "v": 0.7 } }],
+        "drums": [{ "seq": { "steps": "K . d d r . d . K . d d r d d r", "step": 0.25 }, "fill": true }]
+      },
+      "layers": { "drums": { "intensity": [0.5, 1], "fadeIn": 0, "fadeOut": 2, "at": "bar", "enterCue": "lift" } },
+      "director": { "priority": 2, "minBars": 2, "linger": 8 }
+    },
+    "victory": {
+      "bars": 2,
+      "loop": false,
+      "next": "*",
+      "parts": {
+        "pad": [{ "notes": [{ "t": 0, "d": 7, "p": "D3", "v": 0.6 }, { "t": 0, "d": 7, "p": "F#3", "v": 0.5 }] }],
+        "harp": [{ "arp": { "chord": ["D3", "F#3", "A3", "D4"], "mode": "up", "step": 0.25, "length": 4, "v": 0.7 } }],
+        "drums": [{ "seq": { "steps": "K . . . . . . . G", "step": 0.5 } }]
+      },
+      "director": { "priority": 3 }
+    }
+  },
+  "cues": {
+    "rise": {
+      "kind": "bridge",
+      "gain": -4,
+      "bars": 1,
+      "parts": { "rise": [{ "notes": [{ "t": 0, "d": 4, "p": "D3", "v": 0.7 }] }] }
+    },
+    "hit": {
+      "kind": "stinger",
+      "gain": -10,
+      "bars": 1,
+      "parts": { "boom": [{ "notes": [{ "t": 0, "d": 2, "p": "D2", "v": 0.9 }] }] }
+    },
+    "lift": {
+      "kind": "stinger",
+      "notes": "a one-beat drum pickup into the bar where combat's drums come in",
+      "gain": -6,
+      "bars": 1,
+      "landing": 1,
+      "cooldown": 0,
+      "parts": { "drums": [{ "notes": [
+        { "t": 0, "d": 0.25, "p": "d", "v": 0.6 }, { "t": 0.25, "d": 0.25, "p": "d", "v": 0.7 },
+        { "t": 0.5, "d": 0.25, "p": "r", "v": 0.8 }, { "t": 0.75, "d": 0.25, "p": "r", "v": 0.9 },
+        { "t": 1, "d": 0.5, "p": "K", "v": 1 }
+      ] }] }
+    }
+  },
+  "transitions": [
+    { "from": "*", "to": "*", "leave": "bar", "fadeOut": 2, "fadeIn": 0 },
+    { "from": "explore", "to": "combat", "leave": "bar", "fadeOut": 1, "bridge": "rise", "bridgeMode": "overlay", "stinger": "hit" },
+    { "from": "combat", "to": "explore", "leave": "phrase", "enter": "start", "fadeOut": 4, "fadeIn": 2 },
+    { "from": "*", "to": "victory", "leave": "beat", "fadeOut": 1, "stinger": "hit" }
+  ],
+  "director": { "start": "explore", "intensityRise": 0.5, "intensityFall": 0.08, "stingerCooldown": 20 },
+  "scenarios": [
+    {
+      "name": "ambush",
+      "description": "an ambush with a stinger fired twice, the second inside the cooldown",
+      "duration": 30,
+      "events": [
+        { "at": 0, "request": "explore", "intensity": 0.2 },
+        { "at": 2, "intensity": 0.6 },
+        { "at": 5, "fire": "hit" },
+        { "at": 9, "fire": "hit" },
+        { "at": 10, "request": "combat", "intensity": 1 },
+        { "at": 16, "request": "explore", "intensity": 0.3 }
+      ]
+    }
+  ]
+}

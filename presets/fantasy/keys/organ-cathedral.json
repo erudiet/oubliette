@@ -1,0 +1,71 @@
+{
+  "kind": "sfz",
+  "description": "Pipe organ, full stops. Vast and immovable; a cathedral, a tyrant, a god.",
+  "articulation": "sustained",
+  "range": ["C2", "C7"],
+  "tags": [
+    "sampled",
+    "sacred",
+    "harmony",
+    "power"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/OrganLoud.sfz",
+  "gain": 3.7,
+  "release": 0.5,
+  "registerGain": [
+    ["C2", -4],
+    ["D#2", -4],
+    ["F#2", -4],
+    ["A2", -2.5],
+    ["C3", -2],
+    ["D#3", -2.5],
+    ["F#3", -3],
+    ["A3", -0.5],
+    ["C4", -3.5],
+    ["D#4", 0],
+    ["F#4", -0.5],
+    ["A4", 0.5],
+    ["C5", 0],
+    ["D#5", 2.5],
+    ["F#5", 3.5],
+    ["A5", 5],
+    ["C6", 4],
+    ["D#6", 3.5],
+    ["F#6", 4],
+    ["A6", 7.5],
+    ["C7", 7]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 40,
+      "highShelf": [4500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

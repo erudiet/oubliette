@@ -1,0 +1,218 @@
+{
+  "kind": "kit",
+  "description": "Skins, wood and bronze for a river-city temple or tavern. Lanes: d frame drum, the low open stroke, D great frame drum, lower and wider, t frame drum, the edge, k frame drum, a slap, m frame drum, pressed and muted, b a very large drum, felt more than heard, s sistrum, a shake, j sistrum, a single flick, c clappers, z small bronze cymbals. Hand patterns: d on the strong beats, t and m between them, k for the accent; c and s mark the dance, z the ends of phrases. The kettledrum is its own preset, drum-lilissu.",
+  "tags": [
+    "kit",
+    "percussion",
+    "mesopotamian",
+    "rhythm",
+    "ritual"
+  ],
+  "voices": {
+    "d": {
+      "instrument": "preset:drum-hand-low",
+      "note": "G3",
+      "controls": {
+        "brightness": 0.5,
+        "ring": 0.5
+      }
+    },
+    "D": {
+      "instrument": "preset:drum-hand",
+      "note": "A3",
+      "pan": -0.1,
+      "controls": {
+        "brightness": 0.5,
+        "ring": 0.5
+      }
+    },
+    "t": {
+      "instrument": "preset:drum-hand-high",
+      "note": "C4",
+      "pan": 0.15,
+      "gain": -3,
+      "controls": {
+        "brightness": 0.5,
+        "ring": 0.5
+      }
+    },
+    "k": {
+      "instrument": "preset:drum-hand-slap",
+      "note": "C4",
+      "pan": 0.1,
+      "gain": -4,
+      "controls": {
+        "brightness": 0.5,
+        "ring": 0.5
+      }
+    },
+    "m": {
+      "instrument": "preset:drum-hand-mute",
+      "note": "A3",
+      "pan": -0.15,
+      "gain": -5,
+      "controls": {
+        "brightness": 0.5,
+        "ring": 0.5
+      }
+    },
+    "b": {
+      "instrument": "preset:drum-gran-cassa",
+      "note": "C4",
+      "gain": -3,
+      "controls": {
+        "brightness": 0.45,
+        "ring": 0.5
+      }
+    },
+    "s": {
+      "instrument": "preset:tambourine-shake",
+      "note": "E4",
+      "pan": 0.3,
+      "gain": -9,
+      "controls": {
+        "brightness": 0.6,
+        "ring": 0.5
+      }
+    },
+    "j": {
+      "instrument": "preset:sleigh-bells",
+      "note": "D4",
+      "pan": -0.3,
+      "gain": -11,
+      "controls": {
+        "brightness": 0.5,
+        "ring": 0.5
+      }
+    },
+    "c": {
+      "instrument": "preset:wood-click",
+      "note": "A3",
+      "pan": 0.25,
+      "gain": -5,
+      "controls": {
+        "brightness": 0.5,
+        "ring": 0.5
+      }
+    },
+    "z": {
+      "instrument": "preset:cymbal-suspended",
+      "note": "C5",
+      "pan": -0.25,
+      "gain": -13,
+      "controls": {
+        "brightness": 0.6,
+        "ring": 0.3
+      }
+    }
+  },
+  "controls": {
+    "brightness": {
+      "description": "The whole kit dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "voices.d.controls.brightness",
+          "from": 0.1,
+          "to": 0.9
+        },
+        {
+          "path": "voices.D.controls.brightness",
+          "from": 0.1,
+          "to": 0.9
+        },
+        {
+          "path": "voices.t.controls.brightness",
+          "from": 0.1,
+          "to": 0.9
+        },
+        {
+          "path": "voices.k.controls.brightness",
+          "from": 0.1,
+          "to": 0.9
+        },
+        {
+          "path": "voices.m.controls.brightness",
+          "from": 0.1,
+          "to": 0.9
+        },
+        {
+          "path": "voices.b.controls.brightness",
+          "from": 0.1,
+          "to": 0.9
+        },
+        {
+          "path": "voices.s.controls.brightness",
+          "from": 0.1,
+          "to": 0.9
+        },
+        {
+          "path": "voices.j.controls.brightness",
+          "from": 0.1,
+          "to": 0.9
+        },
+        {
+          "path": "voices.c.controls.brightness",
+          "from": 0.1,
+          "to": 0.9
+        },
+        {
+          "path": "voices.z.controls.brightness",
+          "from": 0.1,
+          "to": 0.9
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long every skin is left to ring: pressed and tight (0) to open (1). The cymbals keep their own length.",
+      "default": 0.6,
+      "targets": [
+        {
+          "path": "voices.d.controls.ring",
+          "from": 0.15,
+          "to": 0.95
+        },
+        {
+          "path": "voices.D.controls.ring",
+          "from": 0.15,
+          "to": 0.95
+        },
+        {
+          "path": "voices.t.controls.ring",
+          "from": 0.15,
+          "to": 0.95
+        },
+        {
+          "path": "voices.k.controls.ring",
+          "from": 0.15,
+          "to": 0.95
+        },
+        {
+          "path": "voices.m.controls.ring",
+          "from": 0.15,
+          "to": 0.95
+        },
+        {
+          "path": "voices.b.controls.ring",
+          "from": 0.15,
+          "to": 0.95
+        },
+        {
+          "path": "voices.s.controls.ring",
+          "from": 0.15,
+          "to": 0.95
+        },
+        {
+          "path": "voices.j.controls.ring",
+          "from": 0.15,
+          "to": 0.95
+        },
+        {
+          "path": "voices.c.controls.ring",
+          "from": 0.15,
+          "to": 0.95
+        }
+      ]
+    }
+  }
+}

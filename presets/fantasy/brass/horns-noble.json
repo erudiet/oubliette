@@ -1,0 +1,79 @@
+{
+  "kind": "sfz",
+  "description": "French horn across six dynamics, from a distant call to a full heroic blare. The fantasy sound: write it soft for longing and loud for arrival.",
+  "articulation": "sustained",
+  "range": ["A1", "F5"],
+  "tags": [
+    "sampled",
+    "melody",
+    "harmony",
+    "heroic"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/FHornSus.sfz",
+  "gain": -0.3,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["A1", 3],
+    ["C2", 6],
+    ["D#2", 1.5],
+    ["F#2", 4.5],
+    ["A2", 11],
+    ["C3", 0.5],
+    ["D#3", 0.5],
+    ["F#3", 3],
+    ["A3", 0],
+    ["C4", -2],
+    ["D#4", -2],
+    ["F#4", -2.5],
+    ["A4", -10.5],
+    ["C5", -10.5],
+    ["D#5", -10.5],
+    ["F5", -11.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 50,
+      "highShelf": [3000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

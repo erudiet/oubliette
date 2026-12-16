@@ -1,0 +1,76 @@
+{
+  "kind": "synth",
+  "description": "Orchestral kettledrum. Pitch drops a fifth in the first 60 ms over a noise-fed membrane thump.",
+  "articulation": "struck",
+  "range": [
+    "C2",
+    "C4"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "percussion",
+    "dungeon-synth",
+    "epic-ambient"
+  ],
+  "source": "dsgen",
+  "voices": 6,
+  "gain": -9.4,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.9
+    },
+    {
+      "wave": "tri",
+      "semis": 7,
+      "level": 0.2
+    }
+  ],
+  "noise": {
+    "level": 0.22,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 180,
+    "q": 0.35,
+    "envAmount": 900,
+    "keyTrack": 0.3
+  },
+  "ampEnv": {
+    "a": 0.002,
+    "d": 1.3,
+    "s": 0,
+    "r": 0.6,
+    "curve": 2.5
+  },
+  "filterEnv": {
+    "a": 0.001,
+    "d": 0.09,
+    "s": 0.02,
+    "r": 0.1,
+    "curve": 3
+  },
+  "pitchEnv": {
+    "amount": 7,
+    "a": 0.001,
+    "d": 0.06,
+    "s": 0,
+    "r": 0.02
+  },
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 72,
+          "to": 450,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

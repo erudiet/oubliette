@@ -1,0 +1,69 @@
+{
+  "kind": "synth",
+  "description": "Shawm: the loud medieval double reed, nasal and buzzing, played outdoors. One voice at a time. Street bands, tournaments, processions, anything raucous.",
+  "articulation": "sustained",
+  "range": ["C4", "C6"],
+  "tags": ["synth", "melody", "solo", "medieval", "loud"],
+  "mono": true,
+  "glide": 0.03,
+  "voices": 1,
+  "gain": -8.5,
+  "osc": [
+    { "wave": "pulse", "width": 0.22, "level": 0.5 },
+    { "wave": "saw", "level": 0.35, "detune": 4 }
+  ],
+  "filter": { "type": "lp", "cutoff": 4200, "q": 0.3, "keyTrack": 0.4, "drive": 1 },
+  "ampEnv": { "a": 0.02, "d": 0.2, "s": 0.88, "r": 0.07, "curve": 1.2 },
+  "pitchEnv": { "amount": -0.3, "a": 0.001, "d": 0.05, "s": 0, "r": 0.02 },
+  "lfo": [
+    { "rate": 5.6, "shape": "sine", "depth": 7, "target": "pitch", "delay": 0.4 }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 220,
+      "peaks": [
+        [1250, 6, 2.2],
+        [2700, 5, 2.4],
+        [500, -3, 1]
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "A softer, oboe-like reed (0) to a blaring one (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "filter.cutoff", "from": 2000, "to": 8000, "curve": "exp" },
+        {
+          "path": "fx[0].peaks[1][1]",
+          "from": 1,
+          "to": 9
+        }
+      ]
+    },
+    "buzz": {
+      "description": "How hard the reed is driven: clean (0) to rasping (1).",
+      "default": 0.4,
+      "targets": [
+        { "path": "filter.drive", "from": 0.2, "to": 3 },
+        {
+          "path": "osc[0].width",
+          "from": 0.34,
+          "to": 0.1
+        }
+      ]
+    },
+    "vibrato": {
+      "description": "Depth of vibrato on held notes: none (0) to wide (1).",
+      "default": 0.3,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 22
+        }
+      ]
+    }
+  }
+}

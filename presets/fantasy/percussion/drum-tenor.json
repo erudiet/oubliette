@@ -1,0 +1,49 @@
+{
+  "kind": "sfz",
+  "description": "Tenor drum, seven dynamics with round robins. The mid drum of a march or a war pattern; tune it down a fourth for a second tom.",
+  "articulation": "struck",
+  "range": ["C4", "C4"],
+  "tags": [
+    "sampled",
+    "percussion",
+    "drum",
+    "rhythm",
+    "military"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/oubliette/tenor-drum.sfz",
+  "gain": -5.6,
+  "release": 1,
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 60,
+      "highShelf": [4500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -10,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the hit is left to ring: hand-damped (0) to fully ringing (1).",
+      "default": 0.6,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.15,
+          "to": 2.5,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "synth",
+  "description": "A clean crypt floor: a sine on the note with a faint octave and a whisper of triangle twelfth, so small speakers still hear the pitch. No noise layer, unlike liturgy-crypt-sub. Three-second swell, four-second release. One note per section, E1-A1; keep it centred and dry.",
+  "articulation": "sustained",
+  "range": [
+    "C1",
+    "C3"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "drone",
+    "sub",
+    "bass",
+    "dark",
+    "black-ambient",
+    "rite"
+  ],
+  "source": "dsgen",
+  "voices": 2,
+  "gain": -9.8,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.85
+    },
+    {
+      "wave": "sine",
+      "semis": 12,
+      "level": 0.16
+    },
+    {
+      "wave": "tri",
+      "semis": 19.02,
+      "level": 0.03
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 260,
+    "q": 0.05,
+    "slope": 24
+  },
+  "ampEnv": {
+    "a": 3,
+    "d": 1,
+    "s": 1,
+    "r": 4,
+    "curve": 1.4
+  },
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 104,
+          "to": 650,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

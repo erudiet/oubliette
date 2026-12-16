@@ -1,0 +1,84 @@
+{
+  "kind": "synth",
+  "description": "A muted forged-iron accent with no noise source. Unequal resonant modes and a finite ring.",
+  "articulation": "struck",
+  "range": [
+    "C3",
+    "C6"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "blackened-ritual",
+    "hypnotic",
+    "percussive"
+  ],
+  "source": "dsgen",
+  "voices": 4,
+  "gain": -3.9,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.6,
+      "semis": 0
+    },
+    {
+      "wave": "tri",
+      "level": 0.17,
+      "semis": 10.4
+    },
+    {
+      "wave": "sine",
+      "level": 0.3,
+      "semis": 19.3
+    },
+    {
+      "wave": "sine",
+      "level": 0.14,
+      "semis": 27.7
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 4000,
+    "q": 0.16,
+    "envAmount": 900
+  },
+  "ampEnv": {
+    "a": 0.001,
+    "d": 0.24,
+    "s": 0,
+    "r": 0.055,
+    "curve": 1.8
+  },
+  "fx": [
+    {
+      "type": "filter",
+      "kind": "hp",
+      "cutoff": 460,
+      "q": 0.1,
+      "slope": 24
+    },
+    {
+      "type": "distort",
+      "mode": "tanh",
+      "amount": 2,
+      "tone": 4300,
+      "mix": 0.4
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1600,
+          "to": 10000,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

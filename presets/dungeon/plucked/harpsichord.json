@@ -1,0 +1,73 @@
+{
+  "kind": "synth",
+  "description": "Plucked, brittle and quill-like. Fast filter decay over stacked saw and pulse; no sustain, all transient.",
+  "articulation": "plucked",
+  "range": [
+    "C2",
+    "C6"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "pluck",
+    "keys",
+    "dungeon-synth",
+    "fantasy"
+  ],
+  "source": "dsgen",
+  "voices": 16,
+  "gain": -7.2,
+  "osc": [
+    {
+      "wave": "saw",
+      "level": 0.55
+    },
+    {
+      "wave": "pulse",
+      "width": 0.32,
+      "semis": 12,
+      "level": 0.3,
+      "detune": 5
+    },
+    {
+      "wave": "square",
+      "semis": 19,
+      "level": 0.1
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 700,
+    "q": 0.35,
+    "envAmount": 6500,
+    "keyTrack": 0.8
+  },
+  "ampEnv": {
+    "a": 0.002,
+    "d": 0.9,
+    "s": 0,
+    "r": 0.35,
+    "curve": 2.4
+  },
+  "filterEnv": {
+    "a": 0.001,
+    "d": 0.28,
+    "s": 0.05,
+    "r": 0.2,
+    "curve": 2.8
+  },
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 280,
+          "to": 1750,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

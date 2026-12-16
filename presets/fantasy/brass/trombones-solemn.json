@@ -1,0 +1,75 @@
+{
+  "kind": "sfz",
+  "description": "Trombone. Weighty low-brass chords; soft it is a hymn, loud it is doom.",
+  "articulation": "sustained",
+  "range": ["Bb1", "F4"],
+  "tags": [
+    "sampled",
+    "harmony",
+    "bass",
+    "heroic"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/TromboneSus.sfz",
+  "gain": 5.2,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["A#1", 9.5],
+    ["C#2", 13],
+    ["E2", 6.5],
+    ["G2", 6.5],
+    ["A#2", 1.5],
+    ["C#3", 4],
+    ["E3", 0],
+    ["G3", 0],
+    ["A#3", -2.5],
+    ["C#4", -4],
+    ["E4", -8],
+    ["F4", -8]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 45,
+      "highShelf": [3000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

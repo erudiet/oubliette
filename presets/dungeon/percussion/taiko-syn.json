@@ -1,0 +1,89 @@
+{
+  "kind": "synth",
+  "description": "Synthesised taiko: a sine body with a short exponential pitch drop of a fourth, a triangle an octave up for the skin, and a burst of brown noise for the mallet, through a low-pass that snaps shut. Longer and rounder than the timpani, no definite pitch to speak of; a war drum for epic ambient and fantasy. Play it around C2.",
+  "articulation": "struck",
+  "range": [
+    "C2",
+    "D2"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "percussion",
+    "drum",
+    "taiko",
+    "epic-ambient",
+    "fantasy"
+  ],
+  "source": "dsgen",
+  "voices": 4,
+  "gain": -9.1,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.9
+    },
+    {
+      "wave": "tri",
+      "semis": 12,
+      "level": 0.12,
+      "detune": 7
+    }
+  ],
+  "noise": {
+    "level": 0.35,
+    "color": "brown"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 160,
+    "q": 0.3,
+    "envAmount": 1400,
+    "keyTrack": 0.2
+  },
+  "ampEnv": {
+    "a": 0.003,
+    "d": 1.9,
+    "s": 0,
+    "r": 0.8,
+    "shape": "exp"
+  },
+  "filterEnv": {
+    "a": 0.001,
+    "d": 0.12,
+    "s": 0.03,
+    "r": 0.2,
+    "shape": "exp"
+  },
+  "pitchEnv": {
+    "amount": 5,
+    "a": 0.001,
+    "d": 0.09,
+    "s": 0,
+    "r": 0.02,
+    "shape": "exp"
+  },
+  "fx": [
+    {
+      "type": "distort",
+      "amount": 1.4,
+      "mode": "tanh",
+      "tone": 2500,
+      "mix": 0.25
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 64,
+          "to": 400,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

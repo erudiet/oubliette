@@ -1,0 +1,49 @@
+{
+  "kind": "sfz",
+  "description": "Snare roll, three dynamics. Hold the note for as long as the roll should last (up to about nine seconds); end it on a downbeat.",
+  "articulation": "sustained",
+  "range": ["C4", "C4"],
+  "tags": [
+    "sampled",
+    "percussion",
+    "drum",
+    "military",
+    "swell"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/oubliette/snare-roll.sfz",
+  "gain": 8.1,
+  "release": 1,
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 90,
+      "highShelf": [6000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -10,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How quickly the roll stops after the note ends: cut (0) to a loose tail (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.08,
+          "to": 0.8,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

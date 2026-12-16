@@ -1,0 +1,63 @@
+{
+  "kind": "sfz",
+  "description": "Viola section, short bounced strokes with round robins. The engine room of a string ostinato.",
+  "articulation": "short",
+  "range": ["C3", "D6"],
+  "tags": [
+    "sampled",
+    "ostinato",
+    "rhythm"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/ViolaEnsSpic.sfz",
+  "gain": -3.6,
+  "release": 0.5,
+  "registerGain": [
+    ["C3", -0.5],
+    ["D#3", 6],
+    ["F#3", 2.5],
+    ["A3", 2],
+    ["C4", 2.5],
+    ["D#4", 1],
+    ["F#4", 1],
+    ["A4", -2],
+    ["C5", 0],
+    ["D#5", -3],
+    ["F#5", -1],
+    ["A5", 0],
+    ["C6", 1.5],
+    ["D6", -4]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 110,
+      "highShelf": [4000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.15,
+          "to": 1.2,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "kind": "synth",
+  "description": "A synth tagelharpa, the Nordic bowed horsehair lyre of Wardruna and Heilung: raspy, nasal and never quite steady. Two slowly drifting saws and an octave pulse for the body, pink bow noise, through a resonant low-pass with box peaks near 900 Hz and 1.9 kHz, a slow bow-pressure sway on the amp and a late narrow vibrato. Two voices, so it can hold a root-and-fifth drone or play a slow stepwise line in E2-E4. Hold whole-bar notes; a fast tune turns it into a fiddle.",
+  "articulation": "sustained",
+  "range": [
+    "E2",
+    "E4"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "bowed",
+    "folk",
+    "dark-folk",
+    "ritual",
+    "nordic",
+    "drone",
+    "lead"
+  ],
+  "source": "dsgen",
+  "voices": 2,
+  "gain": -6.2,
+  "glide": 0.04,
+  "osc": [
+    {
+      "wave": "saw",
+      "level": 0.5,
+      "unison": 2,
+      "spread": 6,
+      "stereo": 0.3
+    },
+    {
+      "wave": "saw",
+      "level": 0.28,
+      "detune": -7
+    },
+    {
+      "wave": "pulse",
+      "width": 0.3,
+      "level": 0.14,
+      "semis": 12,
+      "detune": 5
+    }
+  ],
+  "noise": {
+    "level": 0.09,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 1300,
+    "q": 0.36,
+    "envAmount": 450,
+    "keyTrack": 0.6,
+    "slope": 12
+  },
+  "ampEnv": {
+    "a": 0.22,
+    "d": 0.5,
+    "s": 0.85,
+    "r": 0.4,
+    "curve": 1.4
+  },
+  "filterEnv": {
+    "a": 0.35,
+    "d": 0.7,
+    "s": 0.55,
+    "r": 0.4
+  },
+  "lfo": [
+    {
+      "rate": 5.1,
+      "shape": "sine",
+      "depth": 6,
+      "target": "pitch",
+      "delay": 0.6
+    },
+    {
+      "rate": 0.83,
+      "shape": "sine",
+      "depth": 0.09,
+      "target": "amp"
+    }
+  ],
+  "analog": {
+    "drift": 5,
+    "slop": 0.2,
+    "drive": 1.2
+  },
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 80,
+      "peaks": [
+        [
+          900,
+          4,
+          1.4
+        ],
+        [
+          1900,
+          3,
+          1.8
+        ],
+        [
+          3300,
+          -2.5,
+          1
+        ]
+      ],
+      "highShelf": [
+        6500,
+        -4
+      ]
+    },
+    {
+      "type": "drive",
+      "amount": 1.3,
+      "tone": 4000,
+      "mix": 0.35
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 520,
+          "to": 3250,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

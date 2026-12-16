@@ -1,0 +1,75 @@
+{
+  "kind": "sfz",
+  "description": "Concert harp. Arpeggios, glissandi and bass notes; the default accompaniment of a peaceful place.",
+  "articulation": "plucked",
+  "range": ["E1", "F7"],
+  "tags": [
+    "sampled",
+    "accompaniment",
+    "arpeggio"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/Harp.sfz",
+  "gain": 6.1,
+  "release": 0.5,
+  "registerGain": [
+    ["E1", 7.5],
+    ["G1", 18],
+    ["A#1", 16],
+    ["C#2", 9],
+    ["E2", 12.5],
+    ["G2", 5.5],
+    ["A#2", 5.5],
+    ["C#3", 11],
+    ["E3", 3],
+    ["G3", -1.5],
+    ["A#3", 0],
+    ["C#4", -3],
+    ["E4", -3.5],
+    ["G4", -8.5],
+    ["A#4", -8.5],
+    ["C#5", -7],
+    ["E5", -4.5],
+    ["G5", -3],
+    ["A#5", 1],
+    ["C#6", -2],
+    ["E6", 1.5],
+    ["G6", 0.5],
+    ["A#6", 2.5],
+    ["C#7", -7.5],
+    ["E7", -8.5],
+    ["F7", -8.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 35,
+      "highShelf": [4500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.75,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.2,
+          "to": 6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

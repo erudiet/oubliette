@@ -1,0 +1,71 @@
+{
+  "kind": "sfz",
+  "description": "Double bass section, bowed. The floor under the orchestra; double the celli an octave below.",
+  "articulation": "sustained",
+  "range": ["C1", "C4"],
+  "tags": ["sampled", "bass"],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/ContrabassSusVB.sfz",
+  "gain": 6.8,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["C1", 0],
+    ["D#1", 0],
+    ["F#1", 0.5],
+    ["A1", -5.5],
+    ["C2", -3.5],
+    ["D#2", 3.5],
+    ["F#2", 1],
+    ["A2", -10],
+    ["C3", 1.5],
+    ["D#3", 2],
+    ["F#3", -2.5],
+    ["A3", -2.5],
+    ["C4", -8.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 28,
+      "highShelf": [2200, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "kind": "synth",
+  "description": "A long-necked lute with a small skin-topped body and a doubled string, played with a plectrum. One note at a time, and it slides between them. A wandering singer's tune, fast repeated notes, a line that leans into each note from below.",
+  "articulation": "plucked",
+  "range": [
+    "A2",
+    "A5"
+  ],
+  "tags": [
+    "synth",
+    "mesopotamian",
+    "melody",
+    "solo",
+    "folk"
+  ],
+  "mono": true,
+  "glide": 0.05,
+  "voices": 1,
+  "gain": -2.4,
+  "osc": [
+    {
+      "wave": "string",
+      "level": 0.6,
+      "detune": -4,
+      "string": {
+        "decay": 1.9,
+        "damp": 0.6,
+        "pick": 0.09
+      }
+    },
+    {
+      "wave": "string",
+      "level": 0.5,
+      "detune": 5,
+      "string": {
+        "decay": 1.7,
+        "damp": 0.64,
+        "pick": 0.07
+      }
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 6200,
+    "q": 0.12,
+    "keyTrack": 0.3,
+    "velocity": 3000
+  },
+  "ampEnv": {
+    "a": 0.001,
+    "d": 2.6,
+    "s": 0,
+    "r": 0.3,
+    "shape": "exp"
+  },
+  "layers": [
+    {
+      "gain": -13,
+      "noise": {
+        "level": 1,
+        "color": "white"
+      },
+      "filter": {
+        "type": "bp",
+        "cutoff": 3100,
+        "q": 0.5
+      },
+      "ampEnv": {
+        "a": 0.0003,
+        "d": 0.012,
+        "s": 0,
+        "r": 0.01,
+        "shape": "exp"
+      }
+    }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 110,
+      "peaks": [
+        [
+          460,
+          4,
+          2
+        ],
+        [
+          1500,
+          2.5,
+          2.2
+        ],
+        [
+          240,
+          -2,
+          1
+        ]
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "A soft plectrum near the neck (0) to a hard one at the bridge (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "osc[0].string.damp",
+          "from": 0.36,
+          "to": 0.84
+        },
+        {
+          "path": "osc[1].string.damp",
+          "from": 0.4,
+          "to": 0.88
+        },
+        {
+          "path": "filter.cutoff",
+          "from": 2800,
+          "to": 11000,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note sustains: short and dry (0) to long (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "osc[0].string.decay",
+          "from": 0.7,
+          "to": 3.6
+        },
+        {
+          "path": "osc[1].string.decay",
+          "from": 0.6,
+          "to": 3.2
+        },
+        {
+          "path": "ampEnv.d",
+          "from": 1,
+          "to": 4.5
+        }
+      ]
+    },
+    "slide": {
+      "description": "How slowly the finger moves between notes: fretted cleanly (0) to a long slide (1).",
+      "default": 0.35,
+      "targets": [
+        {
+          "path": "glide",
+          "from": 0.008,
+          "to": 0.2,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

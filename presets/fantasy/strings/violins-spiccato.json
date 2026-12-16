@@ -1,0 +1,65 @@
+{
+  "kind": "sfz",
+  "description": "Violin section, short bounced bow strokes with round robins. Driving ostinato figures in combat and travel music.",
+  "articulation": "short",
+  "range": ["G3", "D6"],
+  "tags": [
+    "sampled",
+    "ostinato",
+    "rhythm"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/ViolinEnsSpic.sfz",
+  "gain": -1.8,
+  "release": 0.5,
+  "registerGain": [
+    ["G3", 12.5],
+    ["A#3", -0.5],
+    ["C#4", 1.5],
+    ["E4", 2.5],
+    ["G4", 4.5],
+    ["A#4", 2.5],
+    ["C#5", -1],
+    ["E5", 3.5],
+    ["G5", 0],
+    ["A#5", -4.5],
+    ["C#6", -1],
+    ["D6", -2.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 150,
+      "highShelf": [4500, 0]
+    },
+    {
+      "type": "widen",
+      "amount": -0.5
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.15,
+          "to": 1.2,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

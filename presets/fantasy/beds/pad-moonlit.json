@@ -1,0 +1,68 @@
+{
+  "kind": "synth",
+  "description": "A soft, warm pad with slow inner movement, like strings heard through a wall. The neutral bed for calm and exploration states: it fills the space under a melody without claiming attention.",
+  "articulation": "sustained",
+  "range": ["C2", "C6"],
+  "tags": ["synth", "bed", "harmony", "calm", "warm"],
+  "voices": 10,
+  "gain": -1,
+  "osc": [
+    { "wave": "saw", "level": 0.4, "unison": 4, "spread": 14, "stereo": 0.8 },
+    { "wave": "tri", "level": 0.3, "semis": -12 },
+    { "wave": "pulse", "width": 0.45, "level": 0.1, "semis": 12, "detune": 6 }
+  ],
+  "filter": { "type": "lp", "cutoff": 900, "q": 0.15, "envAmount": 500, "keyTrack": 0.4, "slope": 24 },
+  "ampEnv": { "a": 1.1, "d": 1.5, "s": 0.8, "r": 2.4, "curve": 1.6 },
+  "filterEnv": { "a": 1.8, "d": 2.5, "s": 0.5, "r": 2 },
+  "lfo": [
+    { "rate": 0.07, "shape": "sine", "depth": 260, "target": "filter" },
+    { "rate": 0.11, "shape": "tri", "depth": 0.05, "target": "amp" }
+  ],
+  "analog": { "drift": 5, "slop": 0.4 },
+  "fx": [
+    { "type": "ensemble", "mode": "strings", "rate": 0.5, "depth": 3, "mix": 0.4 },
+    {
+      "type": "eq",
+      "hp": 60,
+      "highShelf": [5000, -3]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and muffled (0) to open and silvery (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "filter.cutoff", "from": 380, "to": 2600, "curve": "exp" },
+        {
+          "path": "fx[1].highShelf[1]",
+          "from": -8,
+          "to": 2
+        }
+      ]
+    },
+    "softness": {
+      "description": "How chords arrive and leave: prompt (0) to very slow fades in and out (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.2, "to": 4, "curve": "exp" },
+        { "path": "ampEnv.r", "from": 0.8, "to": 6, "curve": "exp" }
+      ]
+    },
+    "motion": {
+      "description": "How much the tone drifts while a chord is held: still (0) to slowly breathing (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 650
+        },
+        {
+          "path": "lfo[1].depth",
+          "from": 0,
+          "to": 0.14
+        }
+      ]
+    }
+  }
+}

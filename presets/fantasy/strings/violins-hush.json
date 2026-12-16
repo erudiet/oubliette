@@ -1,0 +1,74 @@
+{
+  "kind": "sfz",
+  "description": "Violin section at its softest dynamic only. A held bed that never leans forward, for calm states and for the layer underneath a solo.",
+  "articulation": "sustained",
+  "range": ["G3", "D6"],
+  "tags": [
+    "sampled",
+    "bed",
+    "harmony"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/ViolinEnsSusVib-Quiet.sfz",
+  "gain": 0.1,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["G3", 2.5],
+    ["A#3", 4.5],
+    ["C#4", 2],
+    ["E4", 0],
+    ["G4", -1],
+    ["A#4", -1.5],
+    ["C#5", -5],
+    ["E5", 2],
+    ["G5", 0.5],
+    ["A#5", 3.5],
+    ["C#6", -1],
+    ["D6", -1]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 150,
+      "highShelf": [4000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

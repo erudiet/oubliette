@@ -1,0 +1,75 @@
+{
+  "kind": "synth",
+  "description": "Low male voices chanting a closed 'oh', close and dry. Monasteries, crypts, cults, ancient oaths. Unison lines and open fifths suit it better than full chords.",
+  "articulation": "sustained",
+  "range": ["C2", "E4"],
+  "tags": ["synth", "bed", "melody", "sacred", "dark"],
+  "voices": 8,
+  "gain": -9.2,
+  "osc": [
+    { "wave": "saw", "level": 0.55, "unison": 4, "spread": 12, "stereo": 0.6 },
+    { "wave": "pulse", "width": 0.3, "level": 0.2, "unison": 2, "spread": 8, "stereo": 0.4 }
+  ],
+  "noise": { "level": 0.015, "color": "pink" },
+  "filter": { "type": "lp", "cutoff": 2200, "q": 0.1, "keyTrack": 0.3 },
+  "ampEnv": { "a": 0.28, "d": 0.8, "s": 0.88, "r": 0.9, "curve": 1.4 },
+  "lfo": [
+    { "rate": 4.5, "shape": "sine", "depth": 5, "target": "pitch", "delay": 1.1 }
+  ],
+  "analog": { "drift": 7, "slop": 0.6 },
+  "fx": [
+    { "type": "formant", "vowel": 1, "shift": 0.86, "bandwidth": 1.3, "mix": 0.9 },
+    {
+      "type": "eq",
+      "hp": 70,
+      "peaks": [
+        [220, 2, 1.2]
+      ],
+      "highShelf": [4500, -4]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Deep in the chest (0) to forward and resonant (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "filter.cutoff", "from": 1000, "to": 4500, "curve": "exp" },
+        {
+          "path": "fx[1].highShelf[1]",
+          "from": -9,
+          "to": 1
+        }
+      ]
+    },
+    "softness": {
+      "description": "How the voices enter: a firm intoned start (0) to a slow swell (1).",
+      "default": 0.4,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.06, "to": 1.6, "curve": "exp" }
+      ]
+    },
+    "vowel": {
+      "description": "The sung vowel: a closed hum-like 'oo' (0) through 'oh' (0.5) to an open 'ah' (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].vowel",
+          "from": 0,
+          "to": 2
+        }
+      ]
+    },
+    "ragged": {
+      "description": "How well the singers agree on the pitch: one trained voice (0) to a loose crowd (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "osc[0].spread",
+          "from": 2,
+          "to": 26
+        },
+        { "path": "analog.drift", "from": 1, "to": 14 }
+      ]
+    }
+  }
+}

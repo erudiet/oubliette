@@ -1,0 +1,90 @@
+{
+  "kind": "synth",
+  "description": "Harpsichord with two registers, the second sounding an octave above. Crisp and formal: courts, nobles, intrigue, clockwork precision.",
+  "articulation": "plucked",
+  "range": ["C2", "C6"],
+  "tags": ["synth", "accompaniment", "melody", "courtly", "arpeggio"],
+  "voices": 18,
+  "gain": -0.4,
+  "osc": [
+    {
+      "wave": "string",
+      "level": 0.6,
+      "string": { "decay": 2.6, "damp": 0.8, "pick": 0.07 }
+    },
+    {
+      "wave": "string",
+      "semis": 12,
+      "level": 0.26,
+      "detune": 3,
+      "string": { "decay": 1.8, "damp": 0.78, "pick": 0.06 }
+    }
+  ],
+  "filter": { "type": "lp", "cutoff": 9000, "q": 0.1, "keyTrack": 0.25 },
+  "ampEnv": { "a": 0.0005, "d": 2.8, "s": 0, "r": 0.12, "shape": "exp" },
+  "layers": [
+    {
+      "gain": -14,
+      "noise": { "level": 1, "color": "white" },
+      "filter": { "type": "bp", "cutoff": 4200, "q": 0.6 },
+      "ampEnv": { "a": 0.0003, "d": 0.008, "s": 0, "r": 0.01, "shape": "exp" }
+    }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 60,
+      "peaks": [
+        [250, -2, 1],
+        [1800, 2, 1.2]
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "A dark, lute-like stop (0) to a brilliant, jangling one (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "osc[0].string.damp",
+          "from": 0.5,
+          "to": 0.92
+        },
+        {
+          "path": "osc[1].string.damp",
+          "from": 0.5,
+          "to": 0.9
+        },
+        { "path": "filter.cutoff", "from": 4000, "to": 14000, "curve": "exp" }
+      ]
+    },
+    "ring": {
+      "description": "How long a held key sustains: short and clipped (0) to long (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "osc[0].string.decay",
+          "from": 1,
+          "to": 4.5
+        },
+        {
+          "path": "osc[1].string.decay",
+          "from": 0.7,
+          "to": 3.2
+        },
+        { "path": "ampEnv.d", "from": 1.1, "to": 5 }
+      ]
+    },
+    "octave": {
+      "description": "How much of the upper-octave register is drawn: one set of strings (0) to full octave doubling (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "osc[1].level",
+          "from": 0,
+          "to": 0.55
+        }
+      ]
+    }
+  }
+}

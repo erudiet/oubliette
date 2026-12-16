@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Oubliette · Adaptive score</title>
+  <link rel="stylesheet" href="style.css" />
+  <main>
+    <div id="cover" aria-hidden="true"></div>
+    <section>
+      <header>
+        <svg
+          width="35"
+          height="24"
+          viewBox="0 0 35 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M5 17 2 6l10 6 5-10 6 10 10-6-4 11ZM5 21h24M17 11v4" />
+        </svg>
+        Oubliette
+        <select id="theme" hidden aria-label="Score"></select>
+      </header>
+      <h1 id="title">Oubliette</h1>
+      <div id="meta">Adaptive score</div>
+      <div class="transport">
+        <button id="play" aria-label="Play" disabled>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 3v18l15-9Z" />
+          </svg>
+        </button>
+        <button id="reset" aria-label="Restart" title="Restart" disabled>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" />
+          </svg>
+        </button>
+        <div class="clock">
+          <output id="time">00:00</output>
+          <div id="progress"></div>
+        </div>
+        <label class="volume">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14" />
+          </svg>
+          <input
+            aria-label="Volume"
+            id="volume"
+            type="range"
+            min="0"
+            max="100"
+            value="80"
+          />
+        </label>
+      </div>
+      <div class="row">
+        <label for="mode">Playback</label
+        ><select id="mode">
+          <option value="">Interactive</option>
+        </select>
+      </div>
+      <div class="row">
+        <span>State</span>
+        <div id="states"></div>
+      </div>
+      <div class="row">
+        <label for="intensity">Intensity</label
+        ><input
+          id="intensity"
+          type="range"
+          value="75"
+          min="0"
+          max="100"
+        /><output id="level">75%</output>
+      </div>
+      <footer>
+        <div id="cues"></div>
+        <span id="status" role="status">Reading score…</span>
+      </footer>
+      <div id="layers"></div>
+    </section>
+  </main>
+  <script type="module" src="dist/web/main.js"></script>
+</html>

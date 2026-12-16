@@ -1,0 +1,91 @@
+{
+  "kind": "synth",
+  "description": "A low funeral knell: a tuned bronze strike whose fundamental stays clear while an FM sideband at 2.76 rings off it, with a quiet hum an octave below and a twelfth above. Long exponential decay, no noise and no distortion, so it tolls rather than crashes. Tune it to the root (C#2-F#2) and strike it on an odd-length cycle against the melody.",
+  "articulation": "struck",
+  "range": [
+    "C2",
+    "C4"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "bell",
+    "toll",
+    "percussion",
+    "ritual",
+    "dark",
+    "black-ambient",
+    "host"
+  ],
+  "source": "dsgen",
+  "voices": 4,
+  "gain": -7.3,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.6,
+      "fm": {
+        "ratio": 2.76,
+        "index": 2.4,
+        "decay": 1.6,
+        "floor": 0.12
+      }
+    },
+    {
+      "wave": "sine",
+      "semis": -12,
+      "level": 0.28
+    },
+    {
+      "wave": "sine",
+      "semis": 19.02,
+      "level": 0.16
+    },
+    {
+      "wave": "sine",
+      "semis": 27.4,
+      "level": 0.07
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 2600,
+    "q": 0.1
+  },
+  "ampEnv": {
+    "a": 0.004,
+    "d": 9,
+    "s": 0,
+    "r": 6,
+    "shape": "exp"
+  },
+  "pitchEnv": {
+    "amount": -0.3,
+    "a": 0.001,
+    "d": 3,
+    "s": 0,
+    "r": 0.5
+  },
+  "fx": [
+    {
+      "type": "filter",
+      "kind": "hp",
+      "cutoff": 55,
+      "slope": 24
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1040,
+          "to": 6500,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

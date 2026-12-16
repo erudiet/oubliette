@@ -1,0 +1,84 @@
+{
+  "kind": "synth",
+  "description": "Thin, hollow fifths pad. Deliberately cheap-sounding — the ROMpler-preset texture the genre is built on.",
+  "articulation": "sustained",
+  "range": [
+    "C2",
+    "C5"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "pad",
+    "dungeon-synth"
+  ],
+  "source": "dsgen",
+  "voices": 10,
+  "gain": -9,
+  "osc": [
+    {
+      "wave": "pulse",
+      "width": 0.5,
+      "level": 0.45,
+      "unison": 3,
+      "spread": 12,
+      "stereo": 0.6
+    },
+    {
+      "wave": "pulse",
+      "width": 0.5,
+      "semis": 7,
+      "level": 0.3,
+      "unison": 2,
+      "spread": 8,
+      "stereo": 0.4
+    },
+    {
+      "wave": "saw",
+      "semis": -12,
+      "level": 0.2
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 1050,
+    "q": 0.25,
+    "envAmount": 400,
+    "keyTrack": 0.3
+  },
+  "ampEnv": {
+    "a": 0.55,
+    "d": 1,
+    "s": 0.7,
+    "r": 1.4,
+    "curve": 1.5
+  },
+  "filterEnv": {
+    "a": 0.9,
+    "d": 1.5,
+    "s": 0.45,
+    "r": 1.2
+  },
+  "lfo": [
+    {
+      "rate": 0.11,
+      "shape": "sine",
+      "depth": 180,
+      "target": "filter"
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 420,
+          "to": 2625,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

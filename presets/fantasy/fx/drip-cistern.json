@@ -1,0 +1,102 @@
+{
+  "kind": "synth",
+  "description": "A drop of water falling into still water in a stone room. The written note sets its size: C7 a bead from the ceiling, C5 a heavy drop into a deep cistern. Scatter single notes with long gaps; it needs the hall to sound like a place.",
+  "articulation": "struck",
+  "range": [
+    "C5",
+    "C7"
+  ],
+  "tags": [
+    "synth",
+    "mesopotamian",
+    "atmosphere",
+    "water",
+    "accent"
+  ],
+  "voices": 6,
+  "gain": -3.1,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.8,
+      "fm": {
+        "ratio": 2,
+        "index": 0.6,
+        "decay": 0.03,
+        "floor": 0
+      }
+    }
+  ],
+  "ampEnv": {
+    "a": 0.001,
+    "d": 0.11,
+    "s": 0,
+    "r": 0.08,
+    "shape": "exp"
+  },
+  "pitchEnv": {
+    "amount": -9,
+    "a": 0.001,
+    "d": 0.05,
+    "s": 0,
+    "r": 0.02,
+    "shape": "exp"
+  },
+  "layers": [
+    {
+      "gain": -20,
+      "noise": {
+        "level": 1,
+        "color": "pink"
+      },
+      "filter": {
+        "type": "bp",
+        "cutoff": 1500,
+        "q": 0.5
+      },
+      "ampEnv": {
+        "a": 0.004,
+        "d": 0.05,
+        "s": 0,
+        "r": 0.04,
+        "shape": "exp"
+      }
+    }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 350
+    }
+  ],
+  "controls": {
+    "size": {
+      "description": "How far the pitch of the drop rises as it closes: a tick (0) to a round, hollow plop (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "pitchEnv.amount",
+          "from": -3,
+          "to": -16
+        },
+        {
+          "path": "pitchEnv.d",
+          "from": 0.025,
+          "to": 0.09
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the drop itself sounds: a tick (0) to a short ringing note (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "ampEnv.d",
+          "from": 0.05,
+          "to": 0.4,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

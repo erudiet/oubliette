@@ -1,0 +1,78 @@
+{
+  "kind": "sfz",
+  "description": "Violin section, bowed with vibrato. The singing top line of the orchestra; carries a theme or holds the highest note of a chord.",
+  "articulation": "sustained",
+  "range": ["G3", "D6"],
+  "tags": [
+    "sampled",
+    "melody",
+    "harmony"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/ViolinEnsSusVib.sfz",
+  "gain": 5.9,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["G3", 2.5],
+    ["A#3", 0],
+    ["C#4", 1.5],
+    ["E4", 1.5],
+    ["G4", 1.5],
+    ["A#4", -0.5],
+    ["C#5", -6],
+    ["E5", 1],
+    ["G5", -2],
+    ["A#5", 0],
+    ["C#6", -3],
+    ["D6", -2.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 150,
+      "highShelf": [4000, 0]
+    },
+    {
+      "type": "widen",
+      "amount": -0.35
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

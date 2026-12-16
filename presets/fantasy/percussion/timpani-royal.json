@@ -1,0 +1,58 @@
+{
+  "kind": "sfz",
+  "description": "Timpani, four dynamics with round robins. Tuned thunder on the tonic and fifth; soft for dread, loud for cadence points.",
+  "articulation": "struck",
+  "range": ["C2", "C4"],
+  "tags": [
+    "sampled",
+    "accent",
+    "bass"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/Timpani.sfz",
+  "gain": 3,
+  "release": 0.5,
+  "registerGain": [
+    ["C2", 3],
+    ["D#2", 0],
+    ["F#2", 3],
+    ["A2", -5.5],
+    ["C3", -1],
+    ["D#3", -1],
+    ["F#3", 0],
+    ["A3", 0.5],
+    ["C4", 0.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 30,
+      "highShelf": [3500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.8,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.3,
+          "to": 12,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "kind": "sfz",
+  "description": "A giant skin drum struck with a mallet. Slow, enormous hits: the war drum of an approaching army.",
+  "articulation": "struck",
+  "range": ["C4", "C4"],
+  "tags": [
+    "sampled",
+    "percussion",
+    "drum",
+    "low",
+    "war"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/oubliette/war-drum-mallet.sfz",
+  "gain": -10.8,
+  "release": 1,
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 28,
+      "highShelf": [3000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -10,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the hit is left to ring: hand-damped (0) to fully ringing (1).",
+      "default": 0.7,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.25,
+          "to": 5,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

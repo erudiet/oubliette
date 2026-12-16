@@ -1,0 +1,66 @@
+{
+  "kind": "synth",
+  "description": "A consort of viols: gut strings bowed gently with almost no vibrato. Thinner and older-sounding than the orchestral strings; chapels, manuscripts, a noble house in decline.",
+  "articulation": "sustained",
+  "range": ["C2", "C6"],
+  "tags": ["synth", "harmony", "bed", "medieval", "courtly"],
+  "voices": 10,
+  "gain": -6,
+  "osc": [
+    { "wave": "saw", "level": 0.5, "unison": 3, "spread": 9, "stereo": 0.5 },
+    { "wave": "pulse", "width": 0.42, "level": 0.16, "semis": 12 }
+  ],
+  "noise": { "level": 0.014, "color": "pink" },
+  "filter": { "type": "lp", "cutoff": 2100, "q": 0.15, "envAmount": 900, "keyTrack": 0.5, "velocity": 1200 },
+  "ampEnv": { "a": 0.16, "d": 0.6, "s": 0.82, "r": 0.45, "curve": 1.4 },
+  "filterEnv": { "a": 0.25, "d": 0.8, "s": 0.5, "r": 0.5 },
+  "lfo": [
+    { "rate": 4.4, "shape": "sine", "depth": 4, "target": "pitch", "delay": 0.8 }
+  ],
+  "analog": { "drift": 5, "slop": 0.4 },
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 55,
+      "peaks": [
+        [280, 2.5, 1.2],
+        [1100, 2, 1.5],
+        [3200, -3, 1]
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Bowed over the fingerboard, soft and dull (0) to near the bridge, thin and bright (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "filter.cutoff", "from": 1000, "to": 4800, "curve": "exp" },
+        {
+          "path": "osc[1].level",
+          "from": 0.04,
+          "to": 0.34
+        }
+      ]
+    },
+    "softness": {
+      "description": "How the bow starts the note: a firm stroke (0) to a slow swell from nothing (1).",
+      "default": 0.35,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.03, "to": 0.9, "curve": "exp" },
+        { "path": "filterEnv.a", "from": 0.05, "to": 1.2, "curve": "exp" }
+      ]
+    },
+    "ensemble": {
+      "description": "How many players are heard: a single viol (0) to a full, slightly ragged consort (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "osc[0].spread",
+          "from": 0,
+          "to": 20
+        },
+        { "path": "analog.drift", "from": 1, "to": 9 }
+      ]
+    }
+  }
+}

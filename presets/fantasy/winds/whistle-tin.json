@@ -1,0 +1,72 @@
+{
+  "kind": "synth",
+  "description": "Tin whistle: a bright, agile pipe with a spit of breath at the front of each note. Jigs, reels, sailors, a hopeful tune heard across a valley.",
+  "articulation": "sustained",
+  "range": ["D5", "D7"],
+  "tags": ["synth", "melody", "solo", "folk", "bright"],
+  "voices": 4,
+  "gain": -10.7,
+  "osc": [
+    { "wave": "sine", "level": 0.8 },
+    { "wave": "square", "level": 0.05 },
+    { "wave": "sine", "semis": 12, "level": 0.12 }
+  ],
+  "noise": { "level": 0.03, "color": "white" },
+  "filter": { "type": "lp", "cutoff": 5200, "q": 0.2, "keyTrack": 0.5 },
+  "ampEnv": { "a": 0.018, "d": 0.2, "s": 0.9, "r": 0.09, "curve": 1.2 },
+  "pitchEnv": { "amount": 0.6, "a": 0.001, "d": 0.04, "s": 0, "r": 0.02 },
+  "lfo": [
+    { "rate": 5.8, "shape": "sine", "depth": 10, "target": "pitch", "delay": 0.35 }
+  ],
+  "layers": [
+    {
+      "gain": -11,
+      "noise": { "level": 1, "color": "white" },
+      "filter": { "type": "bp", "cutoff": 5200, "q": 0.5 },
+      "ampEnv": { "a": 0.001, "d": 0.045, "s": 0, "r": 0.03, "shape": "exp" }
+    }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 400,
+      "highShelf": [8000, -2]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "A mellow wooden whistle (0) to a shrill metal one (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "filter.cutoff", "from": 2600, "to": 10000, "curve": "exp" },
+        {
+          "path": "osc[2].level",
+          "from": 0.02,
+          "to": 0.28
+        }
+      ]
+    },
+    "chiff": {
+      "description": "The spit of breath at the start of each note: smooth (0) to strongly tongued (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "layers[0].gain",
+          "from": -30,
+          "to": -3
+        }
+      ]
+    },
+    "vibrato": {
+      "description": "Depth of vibrato on held notes: none (0) to wide (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 26
+        }
+      ]
+    }
+  }
+}

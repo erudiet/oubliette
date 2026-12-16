@@ -1,0 +1,55 @@
+{
+  "kind": "synth",
+  "description": "A low, snarling brass-like blast with a slow bloom, the sound of something huge announcing itself. One or two notes (root, or root and the semitone above) held for a bar at a boss entrance or a moment of dread.",
+  "articulation": "sustained",
+  "range": ["C1", "C3"],
+  "tags": ["synth", "transition", "accent", "boss", "low"],
+  "voices": 4,
+  "gain": -5.4,
+  "osc": [
+    { "wave": "saw", "level": 0.5, "unison": 5, "spread": 18, "stereo": 0.7 },
+    { "wave": "saw", "semis": -12, "level": 0.3 },
+    { "wave": "pulse", "width": 0.25, "level": 0.15, "semis": 12 }
+  ],
+  "filter": { "type": "lp", "cutoff": 500, "q": 0.25, "envAmount": 2600, "keyTrack": 0.3, "drive": 1.6, "slope": 24 },
+  "ampEnv": { "a": 0.09, "d": 1.2, "s": 0.75, "r": 0.9, "curve": 1.3 },
+  "filterEnv": { "a": 0.35, "d": 1.6, "s": 0.3, "r": 0.8 },
+  "analog": { "drift": 6, "slop": 0.4 },
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 30,
+      "peaks": [
+        [160, 3, 1],
+        [1400, 2, 1.2]
+      ]
+    },
+    { "type": "drive", "amount": 0.5, "mix": 0.6 }
+  ],
+  "controls": {
+    "snarl": {
+      "description": "How far the tone opens at its peak: a dark swell (0) to a tearing, brassy blare (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "filter.envAmount", "from": 600, "to": 6500, "curve": "exp" },
+        { "path": "filter.drive", "from": 0.5, "to": 3 }
+      ]
+    },
+    "bloom": {
+      "description": "How long the blast takes to reach its peak: an immediate stab (0) to a slow, rising growl (1).",
+      "default": 0.4,
+      "targets": [
+        { "path": "filterEnv.a", "from": 0.03, "to": 1.8, "curve": "exp" },
+        { "path": "ampEnv.a", "from": 0.01, "to": 0.6, "curve": "exp" }
+      ]
+    },
+    "ring": {
+      "description": "How long the blast lingers after the note ends: cut off (0) to a long decay (1).",
+      "default": 0.4,
+      "targets": [
+        { "path": "ampEnv.r", "from": 0.1, "to": 4, "curve": "exp" },
+        { "path": "filterEnv.r", "from": 0.1, "to": 3, "curve": "exp" }
+      ]
+    }
+  }
+}

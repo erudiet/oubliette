@@ -1,0 +1,111 @@
+{
+  "kind": "kit",
+  "description": "War drums: an ensemble of huge skin drums for combat and boss music. Lanes: K giant drum with mallet (the slow, heaviest hit), d giant drum with sticks (the driving pattern), l the same drum tuned a fourth lower, r stick on the rim, n tenor drum, h tenor drum tuned up a fourth, b orchestral bass drum, a anvil, c clash cymbals, G gong. Build patterns from d, l and r; mark the bar with K.",
+  "tags": [
+    "kit",
+    "percussion",
+    "war",
+    "combat",
+    "rhythm"
+  ],
+  "voices": {
+    "K": {
+      "instrument": "preset:drum-war-mallet",
+      "note": "C4",
+      "gain": 4,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "d": {
+      "instrument": "preset:drum-war-sticks",
+      "note": "C4",
+      "pan": -0.12,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "l": {
+      "instrument": "preset:drum-war-sticks",
+      "note": "G3",
+      "pan": 0.15,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "r": {
+      "instrument": "preset:drum-war-rim",
+      "note": "C4",
+      "pan": -0.2,
+      "gain": -5,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "n": {
+      "instrument": "preset:drum-tenor",
+      "note": "C4",
+      "pan": 0.22,
+      "gain": -2,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "h": {
+      "instrument": "preset:drum-tenor",
+      "note": "F4",
+      "pan": 0.3,
+      "gain": -3,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "b": {
+      "instrument": "preset:drum-gran-cassa",
+      "note": "C4",
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "a": {
+      "instrument": "preset:anvil-forge",
+      "note": "C4",
+      "pan": 0.28,
+      "gain": -7,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "c": {
+      "instrument": "preset:cymbal-crash",
+      "note": "C4",
+      "pan": -0.2,
+      "gain": -4,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "G": {
+      "instrument": "preset:gong-temple",
+      "note": "C4",
+      "gain": -3,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    }
+  },
+  "controls": {
+    "brightness": {
+      "description": "The whole kit dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "voices.K.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.d.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.l.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.r.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.n.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.h.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.b.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.a.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.c.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.G.controls.brightness", "from": 0.1, "to": 0.9 }
+      ]
+    },
+    "ring": {
+      "description": "How long every drum and cymbal is left to ring: tight and damped (0) to open and resonant (1).",
+      "default": 0.6,
+      "targets": [
+        { "path": "voices.K.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.d.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.l.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.r.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.n.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.h.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.b.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.a.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.c.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.G.controls.ring", "from": 0.15, "to": 0.95 }
+      ]
+    }
+  }
+}

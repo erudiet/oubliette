@@ -1,0 +1,78 @@
+{
+  "kind": "sfz",
+  "description": "Violin section, bowed tremolo. Shivering held notes: the sound of tension before anything has happened.",
+  "articulation": "sustained",
+  "range": ["G3", "D6"],
+  "tags": [
+    "sampled",
+    "tension",
+    "harmony"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/ViolinEnsTrem.sfz",
+  "gain": 2.6,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["G3", 3.5],
+    ["A#3", 2.5],
+    ["C#4", 1.5],
+    ["E4", 5],
+    ["G4", 5],
+    ["A#4", -1.5],
+    ["C#5", 0],
+    ["E5", 2],
+    ["G5", -1],
+    ["A#5", -2.5],
+    ["C#6", -1],
+    ["D6", -1]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 150,
+      "highShelf": [4500, 0]
+    },
+    {
+      "type": "widen",
+      "amount": -0.5
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

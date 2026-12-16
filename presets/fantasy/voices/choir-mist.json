@@ -1,0 +1,80 @@
+{
+  "kind": "synth",
+  "description": "A wordless mixed choir heard from a distance, singing a soft 'ah'. A pad made of voices: awe, the sacred, the open sky, the memory of a kingdom. Write it as slow chords.",
+  "articulation": "sustained",
+  "range": ["C3", "C6"],
+  "tags": ["synth", "bed", "harmony", "sacred", "ethereal"],
+  "voices": 10,
+  "gain": -5.1,
+  "osc": [
+    { "wave": "saw", "level": 0.5, "unison": 5, "spread": 16, "stereo": 0.8 },
+    { "wave": "pulse", "width": 0.38, "level": 0.14, "unison": 3, "spread": 11, "stereo": 0.6 }
+  ],
+  "noise": { "level": 0.03, "color": "pink" },
+  "filter": { "type": "lp", "cutoff": 3200, "q": 0.1, "keyTrack": 0.35 },
+  "ampEnv": { "a": 0.7, "d": 1, "s": 0.85, "r": 1.6, "curve": 1.5 },
+  "lfo": [
+    { "rate": 4.8, "shape": "sine", "depth": 7, "target": "pitch", "delay": 0.9 },
+    { "rate": 0.13, "shape": "sine", "depth": 0.08, "target": "amp" }
+  ],
+  "analog": { "drift": 6, "slop": 0.5 },
+  "fx": [
+    { "type": "formant", "vowel": 2, "shift": 1, "bandwidth": 1.5, "gain": 13.5, "mix": 0.85 },
+    {
+      "type": "eq",
+      "hp": 110,
+      "highShelf": [6000, -3]
+    },
+    { "type": "chorus", "rate": 0.22, "depth": 4, "mix": 0.3, "voices": 3 }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "A hushed, covered tone (0) to an open, full-voiced one (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "filter.cutoff", "from": 1400, "to": 7000, "curve": "exp" },
+        {
+          "path": "fx[1].highShelf[1]",
+          "from": -8,
+          "to": 2
+        }
+      ]
+    },
+    "softness": {
+      "description": "How the choir enters: together on the beat (0) to swelling slowly out of silence (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.12, "to": 2.4, "curve": "exp" },
+        { "path": "ampEnv.r", "from": 0.6, "to": 3.2, "curve": "exp" }
+      ]
+    },
+    "vowel": {
+      "description": "The sung vowel: a dark 'oo' (0) through 'oh' and 'ah' (0.5) to a bright 'eh' (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].vowel",
+          "from": 0.2,
+          "to": 2.8
+        },
+        {
+          "path": "fx[0].mix",
+          "from": 0.9,
+          "to": 0.75
+        },
+        {
+          "path": "fx[0].gain",
+          "from": 9.5,
+          "to": 17.5
+        }
+      ]
+    },
+    "breath": {
+      "description": "How much breath is in the voices: pure tone (0) to a whispering, airy choir (1).",
+      "default": 0.35,
+      "targets": [
+        { "path": "noise.level", "from": 0.004, "to": 0.14, "curve": "exp" }
+      ]
+    }
+  }
+}

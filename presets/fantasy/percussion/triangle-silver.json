@@ -1,0 +1,48 @@
+{
+  "kind": "sfz",
+  "description": "Triangle, open. A single bright ping; magic, frost, a point of light.",
+  "articulation": "struck",
+  "range": ["C4", "C4"],
+  "tags": [
+    "sampled",
+    "percussion",
+    "metal",
+    "sparkle"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/oubliette/triangle.sfz",
+  "gain": 12.9,
+  "release": 1,
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 500,
+      "highShelf": [9000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -10,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the hit is left to ring: hand-damped (0) to fully ringing (1).",
+      "default": 0.8,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.2,
+          "to": 6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

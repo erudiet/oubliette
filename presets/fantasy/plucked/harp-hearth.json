@@ -1,0 +1,72 @@
+{
+  "kind": "synth",
+  "description": "A small lap harp with gut strings, plucked in the middle of the string so the tone is round and hollow. Softer and more intimate than harp-concert: firesides, lullabies, elven halls.",
+  "articulation": "plucked",
+  "range": ["C2", "C6"],
+  "tags": ["synth", "accompaniment", "arpeggio", "folk", "gentle"],
+  "voices": 18,
+  "gain": 0,
+  "osc": [
+    {
+      "wave": "string",
+      "level": 0.7,
+      "string": { "decay": 4.2, "damp": 0.3, "pick": 0.42 }
+    },
+    { "wave": "sine", "level": 0.16 }
+  ],
+  "filter": { "type": "lp", "cutoff": 4200, "q": 0.1, "keyTrack": 0.4, "velocity": 2400 },
+  "ampEnv": { "a": 0.002, "d": 4.5, "s": 0, "r": 0.9, "shape": "exp" },
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 50,
+      "peaks": [
+        [300, 1.5, 1.2]
+      ],
+      "highShelf": [6000, -2]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Soft and muffled (0) to clear and glassy (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "osc[0].string.damp",
+          "from": 0.14,
+          "to": 0.6
+        },
+        { "path": "filter.cutoff", "from": 2000, "to": 8500, "curve": "exp" }
+      ]
+    },
+    "ring": {
+      "description": "How long each string rings: damped (0) to long, overlapping resonance (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "osc[0].string.decay",
+          "from": 1.2,
+          "to": 8
+        },
+        { "path": "ampEnv.d", "from": 1.5, "to": 9 },
+        { "path": "ampEnv.r", "from": 0.25, "to": 2.2, "curve": "exp" }
+      ]
+    },
+    "warmth": {
+      "description": "The weight of the fundamental under the pluck: light (0) to full and bell-like (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "osc[1].level",
+          "from": 0,
+          "to": 0.32
+        },
+        {
+          "path": "osc[0].level",
+          "from": 0.85,
+          "to": 0.42
+        }
+      ]
+    }
+  }
+}

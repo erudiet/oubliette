@@ -1,0 +1,98 @@
+{
+  "kind": "synth",
+  "description": "A tolling low bell: darker and longer than tubular-bell, with a hum partial an octave down and a minor-third-ish strike tone. One hit every sixteen bars, soaked in a hall.",
+  "articulation": "struck",
+  "range": [
+    "C2",
+    "C5"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "bell",
+    "percussion",
+    "techno",
+    "hypnotic",
+    "ritual"
+  ],
+  "source": "dsgen",
+  "voices": 4,
+  "gain": -9.1,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.55
+    },
+    {
+      "wave": "sine",
+      "semis": -12,
+      "level": 0.3
+    },
+    {
+      "wave": "sine",
+      "semis": 15.2,
+      "level": 0.2,
+      "detune": 9
+    },
+    {
+      "wave": "sine",
+      "semis": 19.1,
+      "level": 0.16,
+      "detune": -11
+    },
+    {
+      "wave": "sine",
+      "semis": 27.6,
+      "level": 0.08
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 2600,
+    "q": 0.1,
+    "envAmount": 1800,
+    "keyTrack": 0.3
+  },
+  "filterEnv": {
+    "a": 0.001,
+    "d": 1.4,
+    "s": 0.12,
+    "r": 1.2,
+    "curve": 2.4
+  },
+  "ampEnv": {
+    "a": 0.003,
+    "d": 7.5,
+    "s": 0,
+    "r": 3.5,
+    "curve": 2.3
+  },
+  "pitchEnv": {
+    "amount": 0.35,
+    "a": 0.001,
+    "d": 0.06,
+    "s": 0,
+    "r": 0.02
+  },
+  "fx": [
+    {
+      "type": "widen",
+      "amount": 0.2,
+      "monoBelow": 200
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1040,
+          "to": 6500,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

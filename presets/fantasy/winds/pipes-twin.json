@@ -1,0 +1,171 @@
+{
+  "kind": "synth",
+  "description": "Twin reed pipes blown together: two narrow pipes a few cents apart, so every note beats against itself. Nasal, steady and without vibrato. One note at a time; give the second pipe's drone to a second track. A dance tune, a procession, a held tonic under a singer.",
+  "articulation": "sustained",
+  "range": [
+    "G3",
+    "D6"
+  ],
+  "tags": [
+    "synth",
+    "mesopotamian",
+    "melody",
+    "solo",
+    "drone",
+    "reed"
+  ],
+  "mono": true,
+  "glide": 0.025,
+  "voices": 1,
+  "gain": -9,
+  "registerGain": [
+    [
+      "G3",
+      3.5
+    ],
+    [
+      "D4",
+      1.5
+    ],
+    [
+      "G4",
+      0
+    ],
+    [
+      "F5",
+      0
+    ],
+    [
+      "A5",
+      -2.5
+    ],
+    [
+      "D6",
+      -1
+    ]
+  ],
+  "osc": [
+    {
+      "wave": "pulse",
+      "width": 0.18,
+      "level": 0.46
+    },
+    {
+      "wave": "pulse",
+      "width": 0.26,
+      "level": 0.4,
+      "detune": 9
+    }
+  ],
+  "noise": {
+    "level": 0.012,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 3600,
+    "q": 0.25,
+    "keyTrack": 0.5,
+    "drive": 1.2
+  },
+  "ampEnv": {
+    "a": 0.035,
+    "d": 0.15,
+    "s": 0.92,
+    "r": 0.09,
+    "curve": 1.2
+  },
+  "pitchEnv": {
+    "amount": -0.4,
+    "a": 0.001,
+    "d": 0.06,
+    "s": 0,
+    "r": 0.02
+  },
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 260,
+      "peaks": [
+        [
+          900,
+          5,
+          2.5
+        ],
+        [
+          1900,
+          4,
+          3
+        ],
+        [
+          3200,
+          3,
+          3
+        ],
+        [
+          450,
+          -3,
+          1
+        ]
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Soft cane reeds, heard from the next room (0) to hard reeds in the open (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1700,
+          "to": 7500,
+          "curve": "exp"
+        },
+        {
+          "path": "fx[0].peaks[2][1]",
+          "from": -1,
+          "to": 7
+        }
+      ]
+    },
+    "buzz": {
+      "description": "How hard the reeds are blown: clean (0) to rasping (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "filter.drive",
+          "from": 0.2,
+          "to": 3
+        },
+        {
+          "path": "osc[0].width",
+          "from": 0.3,
+          "to": 0.1
+        }
+      ]
+    },
+    "beat": {
+      "description": "How far apart the two pipes are tuned: as one (0) to a wide, rolling beat (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "osc[1].detune",
+          "from": 1,
+          "to": 22
+        }
+      ]
+    },
+    "softness": {
+      "description": "How a note starts: tongued (0) to breathed into (1).",
+      "default": 0.3,
+      "targets": [
+        {
+          "path": "ampEnv.a",
+          "from": 0.012,
+          "to": 0.4,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

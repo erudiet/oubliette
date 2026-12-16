@@ -1,0 +1,72 @@
+{
+  "kind": "synth",
+  "description": "A dark, hollow drone with a slow filter that never settles, and a layer of stale air. Dungeons, tombs, deep caves. Hold a single low note or an open fifth for the whole loop.",
+  "articulation": "sustained",
+  "range": ["G1", "C4"],
+  "tags": ["synth", "bed", "drone", "dark", "dungeon"],
+  "voices": 6,
+  "gain": -5.2,
+  "osc": [
+    { "wave": "saw", "level": 0.4, "unison": 3, "spread": 12, "stereo": 0.7 },
+    { "wave": "sine", "semis": -12, "level": 0.35 },
+    { "wave": "pulse", "width": 0.2, "level": 0.12, "detune": -9 }
+  ],
+  "noise": { "level": 0.05, "color": "brown" },
+  "filter": { "type": "lp", "cutoff": 320, "q": 0.45, "keyTrack": 0.2, "slope": 24 },
+  "ampEnv": { "a": 1.8, "d": 2, "s": 0.9, "r": 3.5, "curve": 1.6 },
+  "lfo": [
+    { "rate": 0.045, "shape": "sine", "depth": 170, "target": "filter" },
+    { "rate": 0.031, "shape": "tri", "depth": 6, "target": "pitch" }
+  ],
+  "analog": { "drift": 8, "slop": 0.5 },
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 28,
+      "peaks": [
+        [140, 2, 1]
+      ],
+      "highShelf": [3000, -4]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Almost only rumble (0) to a hollow, resonant moan (1).",
+      "default": 0.4,
+      "targets": [
+        { "path": "filter.cutoff", "from": 200, "to": 1100, "curve": "exp" }
+      ]
+    },
+    "air": {
+      "description": "The stale air in the room: silent (0) to a constant low roar (1).",
+      "default": 0.4,
+      "targets": [
+        { "path": "noise.level", "from": 0.004, "to": 0.22, "curve": "exp" }
+      ]
+    },
+    "motion": {
+      "description": "How much the drone shifts and sags over time: fixed (0) to slowly heaving (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 240
+        },
+        {
+          "path": "lfo[1].depth",
+          "from": 0,
+          "to": 16
+        }
+      ]
+    },
+    "softness": {
+      "description": "How the drone enters and leaves: within a second (0) to over many seconds (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.4, "to": 6, "curve": "exp" },
+        { "path": "ampEnv.r", "from": 1, "to": 8, "curve": "exp" }
+      ]
+    }
+  }
+}

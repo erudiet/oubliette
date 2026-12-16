@@ -1,0 +1,61 @@
+{
+  "kind": "sfz",
+  "description": "Trumpet, short notes. Fanfare rhythms and battle signals.",
+  "articulation": "short",
+  "range": ["E3", "C6"],
+  "tags": [
+    "sampled",
+    "rhythm",
+    "fanfare"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/TrumpetStac.sfz",
+  "gain": -2.2,
+  "release": 0.5,
+  "registerGain": [
+    ["E3", 16],
+    ["G3", 9.5],
+    ["A#3", 9.5],
+    ["C#4", 7.5],
+    ["E4", 13.5],
+    ["G4", 5],
+    ["A#4", 0],
+    ["C#5", 0],
+    ["E5", -2.5],
+    ["G5", -0.5],
+    ["A#5", -1.5],
+    ["C6", -5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 160,
+      "highShelf": [4500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.15,
+          "to": 1.2,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "kind": "sfz",
+  "description": "Oboe with vibrato. Plaintive and reedy: shepherds, loss, a melody that should hurt a little.",
+  "articulation": "sustained",
+  "range": ["Bb3", "F6"],
+  "tags": [
+    "sampled",
+    "melody",
+    "solo"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/OboeSusVib.sfz",
+  "gain": 6.6,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["A#3", 3.5],
+    ["C#4", 2.5],
+    ["E4", 0],
+    ["G4", 0],
+    ["A#4", -1],
+    ["C#5", 0.5],
+    ["E5", -6],
+    ["G5", -6],
+    ["A#5", 5.5],
+    ["C#6", 1.5],
+    ["E6", 0],
+    ["F6", 0]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 200,
+      "highShelf": [4500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

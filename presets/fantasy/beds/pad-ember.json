@@ -1,0 +1,65 @@
+{
+  "kind": "synth",
+  "description": "A reedy, glowing bed like a portable organ or a harmonium, with a gentle tremble. Hearths, inns, safe rooms, the warm side of a village theme.",
+  "articulation": "sustained",
+  "range": ["C2", "C6"],
+  "tags": ["synth", "bed", "harmony", "warm", "folk"],
+  "voices": 10,
+  "gain": -6.3,
+  "osc": [
+    { "wave": "pulse", "width": 0.36, "level": 0.4 },
+    { "wave": "tri", "level": 0.35, "detune": 5 },
+    { "wave": "pulse", "width": 0.5, "level": 0.1, "semis": 12, "detune": -4 }
+  ],
+  "noise": { "level": 0.01, "color": "pink" },
+  "filter": { "type": "lp", "cutoff": 1500, "q": 0.12, "keyTrack": 0.45 },
+  "ampEnv": { "a": 0.3, "d": 0.8, "s": 0.85, "r": 0.9, "curve": 1.4 },
+  "lfo": [
+    { "rate": 3.6, "shape": "sine", "depth": 0.09, "target": "amp", "delay": 0.4 },
+    { "rate": 0.19, "shape": "sine", "depth": 4, "target": "pitch" }
+  ],
+  "analog": { "drift": 4, "slop": 0.4 },
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 70,
+      "peaks": [
+        [600, 2.5, 1.2],
+        [2400, -2, 1]
+      ]
+    },
+    { "type": "chorus", "rate": 0.4, "depth": 2.5, "mix": 0.2 }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Closed and mellow (0) to reedy and buzzing (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "filter.cutoff", "from": 700, "to": 3800, "curve": "exp" },
+        {
+          "path": "osc[2].level",
+          "from": 0.02,
+          "to": 0.26
+        }
+      ]
+    },
+    "softness": {
+      "description": "How chords begin: keys pressed firmly (0) to bellows opening slowly (1).",
+      "default": 0.35,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.04, "to": 1.6, "curve": "exp" }
+      ]
+    },
+    "tremble": {
+      "description": "The flutter of the reeds: steady (0) to a pronounced tremolo (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 0.24
+        }
+      ]
+    }
+  }
+}

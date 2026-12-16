@@ -1,0 +1,65 @@
+{
+  "kind": "sfz",
+  "description": "Cello section, short bounced strokes with round robins. The classic low combat ostinato.",
+  "articulation": "short",
+  "range": ["C2", "F5"],
+  "tags": [
+    "sampled",
+    "ostinato",
+    "rhythm",
+    "bass"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/CelloEnsSpic.sfz",
+  "gain": 1.5,
+  "release": 0.5,
+  "registerGain": [
+    ["C2", -3.5],
+    ["D#2", 0],
+    ["F#2", 1],
+    ["A2", 0.5],
+    ["C3", 1],
+    ["D#3", -1],
+    ["F#3", -2.5],
+    ["A3", -3],
+    ["C4", 0.5],
+    ["D#4", 0.5],
+    ["F#4", -3.5],
+    ["A4", 0],
+    ["C5", -0.5],
+    ["D#5", -0.5],
+    ["F5", 1.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 55,
+      "highShelf": [3500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.15,
+          "to": 1.2,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

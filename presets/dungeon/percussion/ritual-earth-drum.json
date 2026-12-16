@@ -1,0 +1,91 @@
+{
+  "kind": "synth",
+  "description": "Crushed low skin drum; heavy membrane body with a short noisy beater and asymmetric inharmonic overtone.",
+  "articulation": "struck",
+  "range": [
+    "C1",
+    "C3"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "ritual",
+    "dark-ambient",
+    "industrial"
+  ],
+  "source": "dsgen",
+  "voices": 4,
+  "gain": -15.5,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.95,
+      "semis": 0
+    },
+    {
+      "wave": "tri",
+      "level": 0.3,
+      "semis": 12
+    },
+    {
+      "wave": "sine",
+      "level": 0.15,
+      "semis": 19.3
+    }
+  ],
+  "noise": {
+    "level": 0.32,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 280,
+    "q": 0.2,
+    "envAmount": 2600
+  },
+  "ampEnv": {
+    "a": 0.002,
+    "d": 0.95,
+    "s": 0,
+    "r": 0.15,
+    "curve": 2.2
+  },
+  "filterEnv": {
+    "a": 0.001,
+    "d": 0.022,
+    "s": 0,
+    "r": 0.06,
+    "curve": 3
+  },
+  "pitchEnv": {
+    "amount": 18,
+    "a": 0.001,
+    "d": 0.065,
+    "s": 0,
+    "r": 0.02,
+    "curve": 2.8
+  },
+  "fx": [
+    {
+      "type": "distort",
+      "mode": "tanh",
+      "amount": 3.8,
+      "tone": 2700,
+      "mix": 0.82
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 112,
+          "to": 700,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

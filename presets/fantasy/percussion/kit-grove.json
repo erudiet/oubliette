@@ -1,0 +1,105 @@
+{
+  "kind": "kit",
+  "description": "Wood and skin percussion for wild places and small hostile things: goblin camps, jungles, bone rituals. Lanes: L low log drum, H high log drum, d large hand drum, m small drum muted, h small drum high tone, c wooden sticks, r stick on a drum rim, t muted triangle tick, b bell tree. Interlock L and H in short repeating cells.",
+  "tags": [
+    "kit",
+    "percussion",
+    "tribal",
+    "rhythm",
+    "wild"
+  ],
+  "voices": {
+    "L": {
+      "instrument": "preset:log-drum-low",
+      "note": "C4",
+      "pan": -0.2,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "H": {
+      "instrument": "preset:log-drum-high",
+      "note": "C4",
+      "pan": 0.2,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "d": {
+      "instrument": "preset:drum-hand",
+      "note": "C4",
+      "gain": -1,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "m": {
+      "instrument": "preset:drum-hand-mute",
+      "note": "C4",
+      "pan": -0.1,
+      "gain": -4,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "h": {
+      "instrument": "preset:drum-hand-high",
+      "note": "C4",
+      "pan": 0.12,
+      "gain": -3,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "c": {
+      "instrument": "preset:wood-click",
+      "note": "C4",
+      "pan": 0.3,
+      "gain": -5,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "r": {
+      "instrument": "preset:drum-war-rim",
+      "note": "C4",
+      "pan": -0.3,
+      "gain": -6,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "t": {
+      "instrument": "preset:triangle-muted",
+      "note": "C4",
+      "pan": 0.35,
+      "gain": -10,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "b": {
+      "instrument": "preset:bell-tree",
+      "note": "C4",
+      "pan": -0.25,
+      "gain": -8,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    }
+  },
+  "controls": {
+    "brightness": {
+      "description": "The whole kit dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "voices.L.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.H.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.d.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.m.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.h.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.c.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.r.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.t.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.b.controls.brightness", "from": 0.1, "to": 0.9 }
+      ]
+    },
+    "ring": {
+      "description": "How long every drum and cymbal is left to ring: tight and damped (0) to open and resonant (1).",
+      "default": 0.6,
+      "targets": [
+        { "path": "voices.L.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.H.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.d.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.m.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.h.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.c.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.r.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.t.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.b.controls.ring", "from": 0.15, "to": 0.95 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "kind": "synth",
+  "description": "A very low, almost pure tone: felt in the chest more than heard. The foundation under a tension or boss state, or the only sound in an empty place. One note, usually the tonic.",
+  "articulation": "sustained",
+  "range": ["C1", "C3"],
+  "tags": ["synth", "bed", "drone", "bass", "tension"],
+  "voices": 4,
+  "gain": -5.8,
+  "osc": [
+    { "wave": "sine", "level": 0.75 },
+    { "wave": "saw", "level": 0.2, "unison": 2, "spread": 6, "stereo": 0.2 }
+  ],
+  "filter": { "type": "lp", "cutoff": 180, "q": 0.2, "keyTrack": 0.3, "slope": 24, "drive": 0.6 },
+  "ampEnv": { "a": 1.2, "d": 1.5, "s": 0.9, "r": 2.5, "curve": 1.5 },
+  "lfo": [
+    { "rate": 0.08, "shape": "sine", "depth": 0.1, "target": "amp" }
+  ],
+  "analog": { "drift": 3 },
+  "fx": [
+    { "type": "eq", "hp": 24, "lp": 2000 }
+  ],
+  "controls": {
+    "growl": {
+      "description": "How much edge the tone has: a clean sub (0) to a snarling low string (1).",
+      "default": 0.35,
+      "targets": [
+        { "path": "filter.cutoff", "from": 150, "to": 700, "curve": "exp" },
+        {
+          "path": "osc[1].level",
+          "from": 0.05,
+          "to": 0.5
+        },
+        { "path": "filter.drive", "from": 0.2, "to": 2.5 }
+      ]
+    },
+    "motion": {
+      "description": "A slow swell and ebb in the level: steady (0) to deep slow waves (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 0.32
+        }
+      ]
+    },
+    "softness": {
+      "description": "How the drone enters and leaves: within a second (0) to over many seconds (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.3, "to": 5, "curve": "exp" },
+        { "path": "ampEnv.r", "from": 0.8, "to": 7, "curve": "exp" }
+      ]
+    }
+  }
+}

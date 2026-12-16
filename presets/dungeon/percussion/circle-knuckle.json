@@ -1,0 +1,87 @@
+{
+  "kind": "synth",
+  "description": "Dry ironwood knock: purely tonal, a clear upper-mid transient that takes the place of hats.",
+  "articulation": "struck",
+  "range": [
+    "C3",
+    "C6"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "blackened-ritual",
+    "hypnotic",
+    "percussive"
+  ],
+  "source": "dsgen",
+  "voices": 4,
+  "gain": 0,
+  "osc": [
+    {
+      "wave": "tri",
+      "level": 0.58,
+      "semis": 0
+    },
+    {
+      "wave": "sine",
+      "level": 0.25,
+      "semis": 16.7
+    },
+    {
+      "wave": "sine",
+      "level": 0.17,
+      "semis": 28.2
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 4300,
+    "q": 0.12,
+    "envAmount": 700
+  },
+  "ampEnv": {
+    "a": 0.001,
+    "d": 0.095,
+    "s": 0,
+    "r": 0.025,
+    "curve": 2.1
+  },
+  "pitchEnv": {
+    "amount": 2,
+    "a": 0.001,
+    "d": 0.012,
+    "s": 0,
+    "r": 0.01,
+    "curve": 1.7
+  },
+  "fx": [
+    {
+      "type": "filter",
+      "kind": "hp",
+      "cutoff": 620,
+      "q": 0.1,
+      "slope": 24
+    },
+    {
+      "type": "distort",
+      "mode": "tanh",
+      "amount": 1.8,
+      "tone": 4800,
+      "mix": 0.3
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1720,
+          "to": 10750,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

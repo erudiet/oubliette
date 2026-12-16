@@ -1,0 +1,26 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+# sample libraries: everything under sfz/ except the maps that ship
+sfz/*
+!sfz/oubliette/
+sf2/*.sf2
+sf2/*.sf3
+.cache/
+out/
+godot/.godot/
+godot/tests/fixture_pack/
+godot/tests/click_pack/
+godot/override.cfg
+
+# audio and other large binaries never go in git: packs and renders are rebuilt from themes
+*.wav
+*.flac
+*.ogg
+*.mp3
+*.qoa
+*.f32
+*.sf2
+*.sf3
+*.pck

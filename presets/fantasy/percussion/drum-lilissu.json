@@ -1,0 +1,105 @@
+{
+  "kind": "sfz",
+  "description": "A bronze kettledrum struck with the hands: one great covered bowl, dark, slow to speak and long to die. Tuned; write it on the tonic and fifth. A stroke at the head of a phrase, a slow count, the drum of an eclipse.",
+  "articulation": "struck",
+  "range": [
+    "C2",
+    "C4"
+  ],
+  "tags": [
+    "sampled",
+    "mesopotamian",
+    "accent",
+    "bass",
+    "sacred"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/Timpani.sfz",
+  "gain": 1.4,
+  "release": 1.4,
+  "registerGain": [
+    [
+      "C2",
+      3
+    ],
+    [
+      "D#2",
+      0
+    ],
+    [
+      "F#2",
+      3
+    ],
+    [
+      "A2",
+      -5.5
+    ],
+    [
+      "C3",
+      -1
+    ],
+    [
+      "D#3",
+      -1
+    ],
+    [
+      "F#3",
+      0
+    ],
+    [
+      "A3",
+      0.5
+    ],
+    [
+      "C4",
+      0.5
+    ]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 30,
+      "peaks": [
+        [
+          85,
+          3,
+          1.1
+        ],
+        [
+          520,
+          -3,
+          1
+        ]
+      ],
+      "highShelf": [
+        1800,
+        -6
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Palms on a slack skin (0) to a harder stroke near the rim (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -14,
+          "to": 4
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the bowl is left to sound: hand-damped (0) to ringing out (1).",
+      "default": 0.7,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.2,
+          "to": 3.5,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

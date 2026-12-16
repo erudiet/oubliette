@@ -1,0 +1,113 @@
+{
+  "kind": "synth",
+  "description": "Gran cassa: the orchestral bass drum hit with a soft mallet. A 55 Hz head that sags a little as it rings for about a second and a half, one inharmonic mode above it and a felt thud on the attack. No click and no punch; it is a pressure wave in a hall. Every beat of a funeral march, beats 1 and 3 of a parade.",
+  "articulation": "struck",
+  "range": [
+    "A1",
+    "A1"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "drums",
+    "martial-industrial",
+    "percussion",
+    "kick",
+    "orchestral"
+  ],
+  "source": "dsgen",
+  "voices": 4,
+  "gain": -8.7,
+  "layers": [
+    {
+      "osc": [
+        {
+          "wave": "sine",
+          "level": 1
+        }
+      ],
+      "pitchEnv": {
+        "amount": 2.5,
+        "a": 0.0005,
+        "d": 0.14,
+        "s": 0,
+        "r": 0.05,
+        "shape": "exp"
+      },
+      "ampEnv": {
+        "a": 0.004,
+        "d": 1.5,
+        "s": 0,
+        "r": 0.4,
+        "shape": "exp"
+      }
+    },
+    {
+      "gain": -9,
+      "osc": [
+        {
+          "wave": "sine",
+          "semis": 7.9,
+          "level": 1
+        },
+        {
+          "wave": "sine",
+          "semis": 14.6,
+          "level": 0.5
+        }
+      ],
+      "ampEnv": {
+        "a": 0.003,
+        "d": 0.8,
+        "s": 0,
+        "r": 0.2,
+        "shape": "exp"
+      }
+    },
+    {
+      "gain": -10,
+      "noise": {
+        "level": 1,
+        "color": "pink"
+      },
+      "filter": {
+        "type": "lp",
+        "cutoff": 700,
+        "q": 0.2,
+        "slope": 12
+      },
+      "ampEnv": {
+        "a": 0.001,
+        "d": 0.06,
+        "s": 0,
+        "r": 0.03,
+        "shape": "exp"
+      }
+    }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 28,
+      "peak": [
+        260,
+        -3,
+        0.8
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "layers.2.filter.cutoff",
+          "from": 280,
+          "to": 1750,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

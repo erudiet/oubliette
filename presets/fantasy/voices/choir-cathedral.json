@@ -1,0 +1,28 @@
+{
+  "kind": "soundfont",
+  "description": "A sampled mixed choir singing 'aah'. More human than choir-mist and less malleable: use it when the voices are in the foreground, such as a sacred theme, a lament or the top of a boss cue. Needs fluidsynth installed; without it the track renders silent with a warning.",
+  "articulation": "sustained",
+  "range": ["C2", "C6"],
+  "tags": ["sampled", "harmony", "melody", "sacred", "needs-fluidsynth"],
+  "source": "MuseScore General soundfont (MIT)",
+  "sf2": "sf2/MuseScore_General.sf3",
+  "program": 52,
+  "bank": 0,
+  "gain": 4.4,
+  "fx": [
+    { "type": "eq", "hp": 80, "highShelf": [4500, 0] },
+    { "type": "widen", "amount": -0.3 }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [{ "path": "fx[0].highShelf[1]", "from": -9, "to": 5 }]
+    },
+    "width": {
+      "description": "How wide the choir stands across the stereo field: gathered in the centre (0) to spread wall to wall (1).",
+      "default": 0.45,
+      "targets": [{ "path": "fx[1].amount", "from": -0.7, "to": 0.2 }]
+    }
+  }
+}

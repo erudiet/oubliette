@@ -1,0 +1,53 @@
+{
+  "kind": "sfz",
+  "description": "A small hand drum, open high slap. An accent in a folk pattern.",
+  "articulation": "struck",
+  "range": ["C4", "C4"],
+  "tags": [
+    "sampled",
+    "percussion",
+    "drum",
+    "folk",
+    "accent"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/oubliette/small-drum-high-open.sfz",
+  "gain": 10.6,
+  "release": 1,
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 90,
+      "highShelf": [6000, 0]
+    },
+    {
+      "type": "widen",
+      "amount": -0.5
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -10,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the hit is left to ring: hand-damped (0) to fully ringing (1).",
+      "default": 0.6,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.15,
+          "to": 2.5,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

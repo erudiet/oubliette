@@ -1,0 +1,62 @@
+{
+  "kind": "synth",
+  "description": "A cymbal roll held at a steady level, for building a swell into a downbeat. Write one long note ending on the downbeat and shape the rise with a gain lane on the track (for example -30 dB at the start to 0 dB at the end); the written pitch has little effect.",
+  "articulation": "sustained",
+  "range": ["C4", "C4"],
+  "tags": ["synth", "transition", "swell", "metal", "noise"],
+  "voices": 2,
+  "gain": -8,
+  "osc": [
+    { "wave": "metal", "level": 0.5 }
+  ],
+  "noise": { "level": 0.6, "color": "white" },
+  "filter": { "type": "hp", "cutoff": 2600, "q": 0.1 },
+  "ampEnv": { "a": 0.25, "d": 0.5, "s": 1, "r": 1.8, "curve": 1.3 },
+  "lfo": [
+    { "rate": 9, "shape": "random", "depth": 0.25, "target": "amp" },
+    { "rate": 0.3, "shape": "sine", "depth": 0.4, "target": "pan" }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 900,
+      "peaks": [
+        [5200, 3, 1.2]
+      ],
+      "lp": 15000
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "A dark gong-like wash (0) to a bright sizzling cymbal (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "filter.cutoff", "from": 700, "to": 6000, "curve": "exp" },
+        {
+          "path": "fx[0].hp",
+          "from": 300,
+          "to": 2500,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the wash rings on after the note ends: choked on the downbeat (0) to a long decay over the next bars (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "ampEnv.r", "from": 0.08, "to": 6, "curve": "exp" }
+      ]
+    },
+    "roughness": {
+      "description": "The grain of the roll: a smooth wash (0) to audible individual strokes (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 0.6
+        }
+      ]
+    }
+  }
+}

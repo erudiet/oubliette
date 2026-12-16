@@ -1,0 +1,92 @@
+{
+  "kind": "synth",
+  "description": "A glass spell-bell for a fantasy leitmotif: a sine phase-modulated at a harmonic 4x whose index falls from bright to soft in half a second, so the attack sparkles but the note stays in tune and melodic, with a faint inharmonic 3.5x shimmer that fades first and a triangle an octave up for air. Exponential decay of about two and a half seconds, a little drift and a Dimension ensemble. Plays four- to eight-note motifs in A4-A6 over a pad; put a 3/16 ping-pong delay on the track and send it to the hall. Clearly a synthesizer, not a celesta.",
+  "articulation": "struck",
+  "range": [
+    "C4",
+    "C7"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "bell",
+    "fantasy",
+    "lead",
+    "motif",
+    "fm",
+    "glass",
+    "magic"
+  ],
+  "source": "dsgen",
+  "voices": 8,
+  "gain": -6.6,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.62,
+      "fm": {
+        "ratio": 4,
+        "index": 2.6,
+        "decay": 0.45,
+        "floor": 0.18
+      }
+    },
+    {
+      "wave": "sine",
+      "level": 0.16,
+      "fm": {
+        "ratio": 3.5,
+        "index": 1.4,
+        "decay": 0.12,
+        "floor": 0
+      }
+    },
+    {
+      "wave": "tri",
+      "semis": 12,
+      "level": 0.1
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 7000,
+    "q": 0.1,
+    "keyTrack": 0.3
+  },
+  "ampEnv": {
+    "a": 0.002,
+    "d": 2.6,
+    "s": 0,
+    "r": 1.4,
+    "shape": "exp"
+  },
+  "analog": {
+    "drift": 2,
+    "slop": 0.15
+  },
+  "fx": [
+    {
+      "type": "ensemble",
+      "mode": "dimension",
+      "mix": 0.35
+    },
+    {
+      "type": "eq",
+      "hp": 180
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 2800,
+          "to": 17500,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "kind": "synth",
+  "description": "choir-aah with its pitch movement tamed: vibrato cut to 4.5 cents and no tape wow or flutter, so held notes stay steady. Breathy massed choir. The dungeon synth workhorse — detuned saws behind a formant-ish bandpass, slow swell, heavy vibrato delay.",
+  "articulation": "sustained",
+  "range": [
+    "C2",
+    "C5"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "choir",
+    "dungeon-synth",
+    "epic-ambient",
+    "pad",
+    "steady"
+  ],
+  "source": "dsgen",
+  "voices": 12,
+  "gain": -3,
+  "osc": [
+    {
+      "wave": "saw",
+      "level": 0.5,
+      "unison": 5,
+      "spread": 16,
+      "stereo": 0.75
+    },
+    {
+      "wave": "saw",
+      "semis": -12,
+      "level": 0.3,
+      "unison": 3,
+      "spread": 9,
+      "stereo": 0.4
+    },
+    {
+      "wave": "tri",
+      "semis": 12,
+      "level": 0.12,
+      "unison": 2,
+      "spread": 6,
+      "stereo": 0.3
+    }
+  ],
+  "noise": {
+    "level": 0.012,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 900,
+    "q": 0.18,
+    "envAmount": 700,
+    "keyTrack": 0.35
+  },
+  "ampEnv": {
+    "a": 0.85,
+    "d": 1.2,
+    "s": 0.72,
+    "r": 1.9,
+    "curve": 1.6
+  },
+  "filterEnv": {
+    "a": 1.4,
+    "d": 2,
+    "s": 0.5,
+    "r": 1.8,
+    "curve": 1.4
+  },
+  "lfo": [
+    {
+      "rate": 4.6,
+      "shape": "sine",
+      "depth": 4.5,
+      "target": "pitch",
+      "delay": 1.1
+    },
+    {
+      "rate": 0.16,
+      "shape": "sine",
+      "depth": 260,
+      "target": "filter"
+    }
+  ],
+  "fx": [
+    {
+      "type": "chorus",
+      "rate": 0.35,
+      "depth": 5,
+      "mix": 0.4,
+      "voices": 3
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 360,
+          "to": 2250,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

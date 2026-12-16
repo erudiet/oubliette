@@ -1,0 +1,49 @@
+{
+  "kind": "sfz",
+  "description": "Bell tree strokes, four in rotation. A descending shimmer for reveals, treasure and spellcasting.",
+  "articulation": "struck",
+  "range": ["C4", "C4"],
+  "tags": [
+    "sampled",
+    "percussion",
+    "metal",
+    "sparkle",
+    "accent"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/oubliette/bell-tree.sfz",
+  "gain": 27.4,
+  "release": 1,
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 500,
+      "highShelf": [9000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -10,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the hit is left to ring: hand-damped (0) to fully ringing (1).",
+      "default": 0.8,
+      "targets": [
+        {
+          "path": "release",
+          "from": 1.2,
+          "to": 4,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

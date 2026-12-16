@@ -1,0 +1,97 @@
+{
+  "kind": "synth",
+  "description": "A single enormous low impact: a sub drop, a burst of air and a dark metallic ring. The downbeat of a boss entrance, a door slamming, a revelation. One hit; write it at C2 and let it ring.",
+  "articulation": "struck",
+  "range": ["C1", "C3"],
+  "tags": ["synth", "transition", "impact", "accent", "low"],
+  "voices": 2,
+  "gain": -7.8,
+  "layers": [
+    {
+      "osc": [
+        { "wave": "sine", "level": 1 }
+      ],
+      "pitchEnv": { "amount": 14, "a": 0.001, "d": 0.16, "s": 0, "r": 0.1, "shape": "exp" },
+      "ampEnv": { "a": 0.001, "d": 2.6, "s": 0, "r": 2, "shape": "exp" }
+    },
+    {
+      "gain": -7,
+      "noise": { "level": 1, "color": "brown" },
+      "filter": { "type": "lp", "cutoff": 900, "q": 0.1 },
+      "ampEnv": { "a": 0.001, "d": 0.9, "s": 0, "r": 0.8, "shape": "exp" }
+    },
+    {
+      "gain": -14,
+      "osc": [
+        {
+          "wave": "sine",
+          "semis": 19,
+          "level": 1,
+          "fm": { "ratio": 1.41, "index": 3, "decay": 1.2, "floor": 0.1 }
+        }
+      ],
+      "ampEnv": { "a": 0.002, "d": 3.5, "s": 0, "r": 3, "shape": "exp" }
+    }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 24,
+      "highShelf": [4000, -2]
+    },
+    { "type": "drive", "amount": 0.3, "mix": 0.5 }
+  ],
+  "controls": {
+    "weight": {
+      "description": "The length and depth of the low boom: a short thud (0) to a long sub-bass drop (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "layers[0].ampEnv.d",
+          "from": 0.7,
+          "to": 5,
+          "curve": "exp"
+        },
+        {
+          "path": "layers[0].pitchEnv.d",
+          "from": 0.07,
+          "to": 0.3
+        }
+      ]
+    },
+    "air": {
+      "description": "The burst of noise at the front: none (0) to an explosive blast (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "layers[1].gain",
+          "from": -26,
+          "to": 0
+        },
+        {
+          "path": "layers[1].filter.cutoff",
+          "from": 400,
+          "to": 2600,
+          "curve": "exp"
+        }
+      ]
+    },
+    "metal": {
+      "description": "The dark metallic ring after the hit: none (0) to a long, clanging toll (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "layers[2].gain",
+          "from": -34,
+          "to": -5
+        },
+        {
+          "path": "layers[2].ampEnv.d",
+          "from": 1,
+          "to": 7,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

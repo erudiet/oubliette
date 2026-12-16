@@ -1,0 +1,96 @@
+{
+  "kind": "synth",
+  "description": "A lute with doubled courses: two strings a few cents apart on every note, plucked over a small wooden body. The bard's instrument; song accompaniment, broken chords and quiet solo pieces.",
+  "articulation": "plucked",
+  "range": ["G2", "G5"],
+  "tags": ["synth", "accompaniment", "melody", "folk", "arpeggio"],
+  "voices": 14,
+  "gain": -1.9,
+  "osc": [
+    {
+      "wave": "string",
+      "level": 0.6,
+      "detune": -3,
+      "string": { "decay": 2.4, "damp": 0.42, "pick": 0.2 }
+    },
+    {
+      "wave": "string",
+      "level": 0.5,
+      "detune": 4,
+      "string": { "decay": 2.1, "damp": 0.46, "pick": 0.16 }
+    }
+  ],
+  "filter": { "type": "lp", "cutoff": 5200, "q": 0.1, "keyTrack": 0.3, "velocity": 2600 },
+  "ampEnv": { "a": 0.001, "d": 3.2, "s": 0, "r": 0.35, "shape": "exp" },
+  "layers": [
+    {
+      "gain": -15,
+      "noise": { "level": 1, "color": "pink" },
+      "filter": { "type": "bp", "cutoff": 1900, "q": 0.5 },
+      "ampEnv": { "a": 0.0005, "d": 0.022, "s": 0, "r": 0.02, "shape": "exp" }
+    }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 70,
+      "peaks": [
+        [210, 3, 1.4],
+        [420, 2, 1.8],
+        [2900, -2, 1.2]
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Gut strings plucked with the flesh of the finger (0) to bright wire and nail (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "osc[0].string.damp",
+          "from": 0.2,
+          "to": 0.7
+        },
+        {
+          "path": "osc[1].string.damp",
+          "from": 0.24,
+          "to": 0.74
+        },
+        { "path": "filter.cutoff", "from": 2600, "to": 9000, "curve": "exp" }
+      ]
+    },
+    "ring": {
+      "description": "How long the strings sustain: short and dry (0) to long and resonant (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "osc[0].string.decay",
+          "from": 0.9,
+          "to": 5
+        },
+        {
+          "path": "osc[1].string.decay",
+          "from": 0.8,
+          "to": 4.4
+        },
+        { "path": "ampEnv.d", "from": 1.2, "to": 6.5 }
+      ]
+    },
+    "body": {
+      "description": "The size of the wooden body behind the strings: thin (0) to deep and boxy (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].peaks[0][1]",
+          "from": -2,
+          "to": 8
+        },
+        {
+          "path": "fx[0].peaks[1][1]",
+          "from": -1,
+          "to": 5
+        }
+      ]
+    }
+  }
+}

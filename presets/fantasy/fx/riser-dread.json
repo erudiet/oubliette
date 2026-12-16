@@ -1,0 +1,79 @@
+{
+  "kind": "synth",
+  "description": "A tone that climbs without ever arriving, over a bed of rising noise. Hold it for the bar or two before a combat or boss entry and cut it dead on the downbeat. Shape the level with a gain lane; write it low (C2 to C3).",
+  "articulation": "sustained",
+  "range": ["C2", "C4"],
+  "tags": ["synth", "transition", "riser", "tension"],
+  "voices": 2,
+  "gain": -7.4,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.6,
+      "shepard": { "rate": 1.5, "octaves": 6 }
+    },
+    { "wave": "saw", "level": 0.15, "unison": 3, "spread": 30, "stereo": 0.8 }
+  ],
+  "noise": { "level": 0.12, "color": "pink" },
+  "filter": { "type": "lp", "cutoff": 1800, "q": 0.3, "keyTrack": 0.2 },
+  "ampEnv": { "a": 0.4, "d": 0.5, "s": 1, "r": 0.12, "curve": 1.3 },
+  "lfo": [
+    { "rate": 6.5, "shape": "sine", "depth": 0.15, "target": "amp" }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 60,
+      "highShelf": [5000, -2]
+    }
+  ],
+  "controls": {
+    "speed": {
+      "description": "How fast the pitch climbs: a slow, sickening creep (0) to a rapid ascent (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "osc[0].shepard.rate",
+          "from": 0.3,
+          "to": 6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "brightness": {
+      "description": "A dull pressure (0) to a harsh, screaming edge (1).",
+      "default": 0.45,
+      "targets": [
+        { "path": "filter.cutoff", "from": 600, "to": 7000, "curve": "exp" },
+        {
+          "path": "osc[1].level",
+          "from": 0.03,
+          "to": 0.4
+        }
+      ]
+    },
+    "tremor": {
+      "description": "A shudder in the tone: steady (0) to violently shaking (1).",
+      "default": 0.35,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 0.5
+        },
+        {
+          "path": "lfo[0].rate",
+          "from": 4,
+          "to": 13
+        }
+      ]
+    },
+    "ring": {
+      "description": "What happens when the note ends: cut dead (0) to a tail that hangs on (1).",
+      "default": 0.15,
+      "targets": [
+        { "path": "ampEnv.r", "from": 0.03, "to": 3, "curve": "exp" }
+      ]
+    }
+  }
+}

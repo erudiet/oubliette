@@ -1,0 +1,14 @@
+{
+  "name": "@oubliette/mcp",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "oubliette-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "dependencies": {
+    "@oubliette/engine": "0.1.0",
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  }
+}

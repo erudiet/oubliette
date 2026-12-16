@@ -1,0 +1,532 @@
+{
+ "$comment": "Director test vector: run the director on `theme` with `input` and compare the actions with `expected`, in order. Frames are at input.sampleRate. See docs/director.md.",
+ "name": "rule1-cancel-fall",
+ "rule": 1,
+ "description": "fight; the game wants calm at 1 s but fight again at 3 s, so the fall clock resets. Calm again at 6 s: after fight's 4 s linger a fall to tense is scheduled at 10 s for the bar at 12 s, and cancelled when the game wants fight again at 11 s.",
+ "theme": {
+  "samplesPerBeat": 24000,
+  "beatsPerBar": 4,
+  "phraseBars": 2,
+  "states": [
+   {
+    "name": "calm",
+    "loop": true,
+    "frames": 192000,
+    "layers": [
+     {
+      "name": "bed",
+      "intensity": [
+       0,
+       1
+      ],
+      "fadeIn": 2,
+      "fadeOut": 2
+     },
+     {
+      "name": "high",
+      "intensity": [
+       0.5,
+       1
+      ],
+      "fadeIn": 1,
+      "fadeOut": 2
+     }
+    ],
+    "director": {
+     "minBars": 0,
+     "linger": 0,
+     "enterDelay": 0,
+     "priority": 0
+    }
+   },
+   {
+    "name": "tense",
+    "loop": true,
+    "frames": 192000,
+    "layers": [
+     {
+      "name": "bed",
+      "intensity": [
+       0,
+       1
+      ],
+      "fadeIn": 2,
+      "fadeOut": 2
+     },
+     {
+      "name": "high",
+      "intensity": [
+       0.5,
+       1
+      ],
+      "fadeIn": 1,
+      "fadeOut": 2
+     }
+    ],
+    "director": {
+     "minBars": 1,
+     "linger": 2,
+     "enterDelay": 0,
+     "priority": 1
+    }
+   },
+   {
+    "name": "fight",
+    "loop": true,
+    "frames": 384000,
+    "layers": [
+     {
+      "name": "bed",
+      "intensity": [
+       0,
+       1
+      ],
+      "fadeIn": 2,
+      "fadeOut": 2
+     },
+     {
+      "name": "high",
+      "intensity": [
+       0.5,
+       1
+      ],
+      "fadeIn": 1,
+      "fadeOut": 2
+     }
+    ],
+    "director": {
+     "minBars": 2,
+     "linger": 4,
+     "enterDelay": 0.5,
+     "priority": 2,
+     "fallTo": "tense"
+    }
+   },
+   {
+    "name": "fight2",
+    "loop": true,
+    "frames": 384000,
+    "layers": [
+     {
+      "name": "bed",
+      "intensity": [
+       0,
+       1
+      ],
+      "fadeIn": 2,
+      "fadeOut": 2
+     },
+     {
+      "name": "high",
+      "intensity": [
+       0.5,
+       1
+      ],
+      "fadeIn": 1,
+      "fadeOut": 2
+     }
+    ],
+    "director": {
+     "minBars": 2,
+     "linger": 4,
+     "enterDelay": 0,
+     "priority": 2,
+     "fallTo": "tense"
+    }
+   },
+   {
+    "name": "win",
+    "loop": false,
+    "frames": 192000,
+    "layers": [
+     {
+      "name": "bed",
+      "intensity": [
+       0,
+       1
+      ],
+      "fadeIn": 2,
+      "fadeOut": 2
+     },
+     {
+      "name": "high",
+      "intensity": [
+       0.5,
+       1
+      ],
+      "fadeIn": 1,
+      "fadeOut": 2
+     }
+    ],
+    "director": {
+     "minBars": 0,
+     "linger": 0,
+     "enterDelay": 0,
+     "priority": 3
+    },
+    "next": "*"
+   },
+   {
+    "name": "boss",
+    "loop": true,
+    "frames": 384000,
+    "layers": [
+     {
+      "name": "bed",
+      "intensity": [
+       0,
+       1
+      ],
+      "fadeIn": 2,
+      "fadeOut": 2
+     },
+     {
+      "name": "high",
+      "intensity": [
+       0.5,
+       1
+      ],
+      "fadeIn": 1,
+      "fadeOut": 2
+     }
+    ],
+    "director": {
+     "minBars": 4,
+     "linger": 1,
+     "enterDelay": 0,
+     "priority": 4
+    }
+   }
+  ],
+  "cues": [
+   {
+    "name": "rise",
+    "kind": "bridge",
+    "landingFrame": 96000,
+    "cooldown": 0
+   },
+   {
+    "name": "hit",
+    "kind": "stinger",
+    "landingFrame": 0,
+    "cooldown": 10
+   },
+   {
+    "name": "fill",
+    "kind": "stinger",
+    "landingFrame": 12000,
+    "cooldown": 0
+   }
+  ],
+  "transitions": {
+   "moves": {
+    "calm": {
+     "tense": {
+      "leave": "phrase",
+      "enter": "start",
+      "fadeOut": 2,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "fight": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "overlay",
+      "bridge": "rise",
+      "stinger": "hit"
+     },
+     "fight2": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "win": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "fill"
+     },
+     "boss": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "hit"
+     }
+    },
+    "tense": {
+     "calm": {
+      "leave": "phrase",
+      "enter": "start",
+      "fadeOut": 4,
+      "fadeIn": 2,
+      "bridgeMode": "between"
+     },
+     "fight": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "hit"
+     },
+     "fight2": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "win": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "fill"
+     },
+     "boss": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "hit"
+     }
+    },
+    "fight": {
+     "calm": {
+      "leave": "phrase",
+      "enter": "start",
+      "fadeOut": 4,
+      "fadeIn": 2,
+      "bridgeMode": "between"
+     },
+     "tense": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 2,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "fight2": {
+      "leave": "bar",
+      "enter": "sync",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "win": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "fill"
+     },
+     "boss": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "hit"
+     }
+    },
+    "fight2": {
+     "calm": {
+      "leave": "phrase",
+      "enter": "start",
+      "fadeOut": 4,
+      "fadeIn": 2,
+      "bridgeMode": "between"
+     },
+     "tense": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 2,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "fight": {
+      "leave": "bar",
+      "enter": "sync",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "win": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "fill"
+     },
+     "boss": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "hit"
+     }
+    },
+    "win": {
+     "calm": {
+      "leave": "phrase",
+      "enter": "start",
+      "fadeOut": 4,
+      "fadeIn": 2,
+      "bridgeMode": "between"
+     },
+     "tense": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "fight": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "fight2": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "boss": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "hit"
+     }
+    },
+    "boss": {
+     "calm": {
+      "leave": "phrase",
+      "enter": "start",
+      "fadeOut": 4,
+      "fadeIn": 2,
+      "bridgeMode": "between"
+     },
+     "tense": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "fight": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "fight2": {
+      "leave": "bar",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between"
+     },
+     "win": {
+      "leave": "beat",
+      "enter": "start",
+      "fadeOut": 1,
+      "fadeIn": 0,
+      "bridgeMode": "between",
+      "stinger": "fill"
+     }
+    }
+   }
+  },
+  "director": {
+   "start": "fight",
+   "intensityRise": 0.5,
+   "intensityFall": 0.25,
+   "hysteresis": 0.05,
+   "stingerCooldown": 10
+  }
+ },
+ "input": {
+  "sampleRate": 48000,
+  "duration": 16,
+  "events": [
+   {
+    "at": 0,
+    "request": "fight"
+   },
+   {
+    "at": 1,
+    "request": "calm"
+   },
+   {
+    "at": 3,
+    "request": "fight"
+   },
+   {
+    "at": 6,
+    "request": "calm"
+   },
+   {
+    "at": 11,
+    "request": "fight"
+   }
+  ]
+ },
+ "expected": [
+  {
+   "frame": 0,
+   "type": "enter",
+   "state": "fight",
+   "offset": 0,
+   "layers": [
+    "bed"
+   ]
+  },
+  {
+   "frame": 480256,
+   "type": "schedule",
+   "id": 1,
+   "from": "fight",
+   "to": "tense",
+   "why": "fall",
+   "plan": {
+    "leave": "bar",
+    "boundary": 576000,
+    "destStart": 576000,
+    "destOffset": 0,
+    "audioStart": 576000,
+    "sourceExits": false,
+    "sourceFadeFrames": 48000,
+    "destFadeFrames": 0
+   },
+   "skipped": []
+  },
+  {
+   "frame": 528384,
+   "type": "cancel",
+   "id": 1,
+   "from": "fight",
+   "to": "tense",
+   "reason": "the game wants the current state again"
+  }
+ ]
+}

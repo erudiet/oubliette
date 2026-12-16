@@ -1,0 +1,178 @@
+{
+  "kind": "synth",
+  "description": "The great bull-headed lyre: long gut strings over a deep wooden chest, with a bridge that lets each string buzz against it. Low, slow and grave. Drones on the tonic and fifth, a bass line of two or three notes a bar, the tune an octave under everything else.",
+  "articulation": "plucked",
+  "range": [
+    "C1",
+    "D4"
+  ],
+  "tags": [
+    "synth",
+    "mesopotamian",
+    "bass",
+    "drone",
+    "accompaniment"
+  ],
+  "voices": 10,
+  "gain": 0.2,
+  "osc": [
+    {
+      "wave": "string",
+      "level": 0.7,
+      "string": {
+        "decay": 6,
+        "damp": 0.36,
+        "pick": 0.3
+      }
+    },
+    {
+      "wave": "string",
+      "semis": 12,
+      "detune": 3,
+      "level": 0.1,
+      "string": {
+        "decay": 3,
+        "damp": 0.5,
+        "pick": 0.1
+      }
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 3200,
+    "q": 0.1,
+    "keyTrack": 0.3,
+    "velocity": 2200
+  },
+  "ampEnv": {
+    "a": 0.001,
+    "d": 7,
+    "s": 0,
+    "r": 0.7,
+    "shape": "exp"
+  },
+  "layers": [
+    {
+      "gain": -16,
+      "osc": [
+        {
+          "wave": "string",
+          "level": 1,
+          "string": {
+            "decay": 2.2,
+            "damp": 0.8,
+            "pick": 0.06
+          }
+        }
+      ],
+      "ampEnv": {
+        "a": 0.001,
+        "d": 2.4,
+        "s": 0,
+        "r": 0.3,
+        "shape": "exp"
+      },
+      "fx": [
+        {
+          "type": "distort",
+          "amount": 5,
+          "mode": "fold",
+          "oversample": 2
+        },
+        {
+          "type": "eq",
+          "hp": 700,
+          "lp": 4200
+        }
+      ]
+    },
+    {
+      "gain": -14,
+      "noise": {
+        "level": 1,
+        "color": "pink"
+      },
+      "filter": {
+        "type": "bp",
+        "cutoff": 420,
+        "q": 0.4
+      },
+      "ampEnv": {
+        "a": 0.0005,
+        "d": 0.03,
+        "s": 0,
+        "r": 0.02,
+        "shape": "exp"
+      }
+    }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 32,
+      "peaks": [
+        [
+          105,
+          3,
+          1.2
+        ],
+        [
+          230,
+          2.5,
+          1.5
+        ],
+        [
+          1800,
+          -2,
+          1
+        ]
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Thumb and flesh on slack gut (0) to a plectrum on a tight string (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "osc[0].string.damp",
+          "from": 0.18,
+          "to": 0.62
+        },
+        {
+          "path": "filter.cutoff",
+          "from": 1400,
+          "to": 6500,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a string is left to sound: damped by the hand (0) to left ringing (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "osc[0].string.decay",
+          "from": 1.6,
+          "to": 9
+        },
+        {
+          "path": "ampEnv.d",
+          "from": 2,
+          "to": 10
+        }
+      ]
+    },
+    "buzz": {
+      "description": "How much the strings rattle on the bridge: a clean harp tone (0) to a sizzling, sitar-like edge (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "layers[0].gain",
+          "from": -40,
+          "to": -7
+        }
+      ]
+    }
+  }
+}

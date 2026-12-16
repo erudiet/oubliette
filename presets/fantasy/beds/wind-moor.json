@@ -1,0 +1,54 @@
+{
+  "kind": "synth",
+  "description": "Wind: filtered noise that gusts and falls on its own. Not pitched in the usual sense; the written note sets how high the wind whistles (C3 a low moan, C5 a thin whistle). Open country, mountain passes, ruins, the space between musical phrases.",
+  "articulation": "sustained",
+  "range": ["C2", "C6"],
+  "tags": ["synth", "bed", "atmosphere", "noise", "outdoor"],
+  "voices": 3,
+  "gain": -3,
+  "noise": { "level": 1, "color": "pink" },
+  "filter": { "type": "bp", "cutoff": 260, "q": 0.5, "keyTrack": 1 },
+  "ampEnv": { "a": 1.5, "d": 1, "s": 1, "r": 3, "curve": 1.4 },
+  "lfo": [
+    { "rate": 0.11, "shape": "random", "depth": 180, "target": "filter" },
+    { "rate": 0.07, "shape": "sine", "depth": 0.35, "target": "amp" },
+    { "rate": 0.05, "shape": "sine", "depth": 0.5, "target": "pan" }
+  ],
+  "fx": [
+    { "type": "eq", "hp": 80, "lp": 9000 }
+  ],
+  "controls": {
+    "whistle": {
+      "description": "How narrowly the wind is tuned: a broad rush of air (0) to a thin, singing whistle (1).",
+      "default": 0.4,
+      "targets": [
+        { "path": "filter.q", "from": 0.15, "to": 0.92 },
+        { "path": "noise.level", "from": 1, "to": 0.38 }
+      ]
+    },
+    "gusts": {
+      "description": "How much the wind rises and falls: a steady breeze (0) to strong irregular gusts (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 420
+        },
+        {
+          "path": "lfo[1].depth",
+          "from": 0,
+          "to": 0.7
+        }
+      ]
+    },
+    "softness": {
+      "description": "How the wind arrives and dies away: within a second (0) to over many seconds (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.3, "to": 6, "curve": "exp" },
+        { "path": "ampEnv.r", "from": 0.8, "to": 8, "curve": "exp" }
+      ]
+    }
+  }
+}

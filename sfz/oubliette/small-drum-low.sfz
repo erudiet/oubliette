@@ -1,0 +1,40 @@
+// small-drum-low: Oubliette map over VSCO 2 Community Edition samples (CC0, Versilian Studios).
+// Written at C4; other keys retune the instrument. Velocity layers soft to loud, round robins within a layer.
+
+<control>
+default_path=../VSCO-2-CE/
+
+<global>
+lokey=0
+hikey=127
+pitch_keycenter=60
+ampeg_attack=0.001
+ampeg_release=2
+amp_veltrack=35
+loop_mode=one_shot
+
+<group>
+lovel=1
+hivel=50
+seq_length=4
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/congo/open/ethnicLowOpen_hit_pp_1.wav seq_position=1
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/congo/open/ethnicLowOpen_hit_pp_2.wav seq_position=2
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/congo/open/ethnicLowOpen_hit_pp_3.wav seq_position=3
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/congo/open/ethnicLowOpen_hit_pp_4.wav seq_position=4
+
+<group>
+lovel=51
+hivel=90
+seq_length=2
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/congo/open/ethnicLowOpen_hit_mp_1.wav seq_position=1
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/congo/open/ethnicLowOpen_hit_mp_2.wav seq_position=2 volume=3.1
+
+<group>
+lovel=91
+hivel=127
+seq_length=4
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/congo/open/ethnicLowOpen_hit_f_1.wav seq_position=1 volume=-2.3
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/congo/open/ethnicLowOpen_hit_f_2.wav seq_position=2 volume=1.6
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/congo/open/ethnicLowOpen_hit_f_3.wav seq_position=3
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/congo/open/ethnicLowOpen_hit_f_4.wav seq_position=4
+

@@ -1,0 +1,57 @@
+{
+  "kind": "sfz",
+  "description": "Tubular bells. A church or town bell tolling: place one on a downbeat to mark an arrival or a death.",
+  "articulation": "struck",
+  "range": ["C4", "G5"],
+  "tags": [
+    "sampled",
+    "accent",
+    "sacred"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/TubularBells.sfz",
+  "gain": -3.9,
+  "release": 0.5,
+  "registerGain": [
+    ["C4", 0],
+    ["D#4", 0],
+    ["F#4", -3.5],
+    ["A4", -3.5],
+    ["C5", -4.5],
+    ["D#5", 1.5],
+    ["F#5", 1.5],
+    ["G5", 1.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 150,
+      "highShelf": [5000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.8,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.3,
+          "to": 12,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

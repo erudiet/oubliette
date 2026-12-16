@@ -1,0 +1,90 @@
+{
+  "kind": "synth",
+  "description": "Clash cymbals: a pair of hand plates struck together, darker and lower than a drum-kit crash, with a slight swell before the wash and a three-second exponential ring. Marks the downbeat of a new strain and the last bar of a piece. One per section at most.",
+  "articulation": "struck",
+  "range": [
+    "C4",
+    "C4"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "drums",
+    "martial-industrial",
+    "percussion",
+    "cymbal",
+    "orchestral"
+  ],
+  "source": "dsgen",
+  "voices": 3,
+  "gain": -10.4,
+  "osc": [
+    {
+      "wave": "metal",
+      "level": 0.6
+    },
+    {
+      "wave": "sine",
+      "semis": 26,
+      "level": 0.3,
+      "fm": {
+        "ratio": 2.76,
+        "index": 3.5,
+        "decay": 1.2,
+        "floor": 0.35
+      }
+    }
+  ],
+  "noise": {
+    "level": 0.45,
+    "color": "white"
+  },
+  "filter": {
+    "type": "hp",
+    "cutoff": 1100,
+    "q": 0.15,
+    "slope": 12
+  },
+  "ampEnv": {
+    "a": 0.006,
+    "d": 4.2,
+    "s": 0,
+    "r": 0.6,
+    "shape": "exp"
+  },
+  "fx": [
+    {
+      "type": "eq",
+      "peak": [
+        3200,
+        2,
+        0.7
+      ],
+      "highShelf": [
+        7000,
+        -4
+      ],
+      "lp": 10000
+    },
+    {
+      "type": "widen",
+      "amount": 0,
+      "monoBelow": 1200,
+      "haas": 14
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 440,
+          "to": 2750,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

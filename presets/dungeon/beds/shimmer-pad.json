@@ -1,0 +1,110 @@
+{
+  "kind": "synth",
+  "description": "Ethereal shimmer pad: a soft supersaw (0.15) over a triangle, drifting and panned card by card, through a strings ensemble and its own shimmer reverb, an FDN whose tail rises an octave on every pass so chords bloom upward into a halo. Very slow in and out. Epic ambient, the sky over a fantasy theme, a final chord. The reverb is built in, so keep the hall send modest.",
+  "articulation": "sustained",
+  "range": [
+    "C3",
+    "C6"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "pad",
+    "epic",
+    "ambient",
+    "epic-ambient",
+    "ethereal",
+    "shimmer"
+  ],
+  "source": "dsgen",
+  "voices": 10,
+  "gain": -9.5,
+  "osc": [
+    {
+      "wave": "saw",
+      "level": 0.5,
+      "supersaw": 0.15,
+      "stereo": 0.9
+    },
+    {
+      "wave": "tri",
+      "level": 0.4
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 1800,
+    "q": 0.1,
+    "envAmount": 900,
+    "keyTrack": 0.3,
+    "slope": 24
+  },
+  "filterEnv": {
+    "a": 2,
+    "d": 3,
+    "s": 0.7,
+    "r": 3
+  },
+  "ampEnv": {
+    "a": 1.6,
+    "d": 2,
+    "s": 0.9,
+    "r": 3.5,
+    "curve": 1.7
+  },
+  "lfo": [
+    {
+      "rate": 0.08,
+      "shape": "sine",
+      "depth": 300,
+      "target": "filter"
+    }
+  ],
+  "analog": {
+    "drift": 5,
+    "slop": 0.25
+  },
+  "voicePan": 0.5,
+  "fx": [
+    {
+      "type": "ensemble",
+      "mode": "strings",
+      "mix": 0.5
+    },
+    {
+      "type": "eq",
+      "hp": 160
+    },
+    {
+      "type": "reverb",
+      "algo": "fdn",
+      "decay": 9,
+      "size": 0.9,
+      "damp": 0.45,
+      "shift": 12,
+      "shiftMix": 0.45,
+      "predelay": 30,
+      "lowcut": 300,
+      "mix": 0.45
+    },
+    {
+      "type": "widen",
+      "amount": 0,
+      "monoBelow": 180
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 720,
+          "to": 4500,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

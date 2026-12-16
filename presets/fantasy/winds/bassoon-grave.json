@@ -1,0 +1,77 @@
+{
+  "kind": "sfz",
+  "description": "Bassoon. A dry, woody bass voice: old men, bog paths, the low line of a woodwind choir.",
+  "articulation": "sustained",
+  "range": ["Bb1", "Eb5"],
+  "tags": [
+    "sampled",
+    "bass",
+    "melody"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/BassoonSus.sfz",
+  "gain": -0.6,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["A#1", 7],
+    ["C#2", -2],
+    ["E2", 0.5],
+    ["G2", -1.5],
+    ["A#2", 0],
+    ["C#3", 0],
+    ["E3", 1.5],
+    ["G3", 1.5],
+    ["A#3", -6.5],
+    ["C#4", -6.5],
+    ["E4", -3.5],
+    ["G4", -4],
+    ["A#4", 2],
+    ["C#5", 1.5],
+    ["D#5", -5.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 50,
+      "highShelf": [3000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "kind": "synth",
+  "description": "liturgy-rot-organ without its tape wow and flutter, so held chords never drift in pitch. A cheap, reedy chapel organ for the hymn that gets corrupted: square and narrow pulse an octave apart over a quiet sub-octave saw, no vibrato, a little wow. Plain on purpose, so that the corruption is heard as damage, not as a sound. Play it in a pythagorean or meantone `tuning`, then sag it with a pitch lane (-0.3 to -0.7 st over a section) and cents offsets on individual voices. Hold chords; it has almost no attack.",
+  "articulation": "sustained",
+  "range": [
+    "A1",
+    "C6"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "black-ambient",
+    "dark",
+    "keys",
+    "liturgy",
+    "organ",
+    "ritual",
+    "steady"
+  ],
+  "source": "dsgen",
+  "voices": 12,
+  "gain": -11.8,
+  "osc": [
+    {
+      "wave": "square",
+      "level": 0.42
+    },
+    {
+      "wave": "pulse",
+      "semis": 12,
+      "width": 0.3,
+      "level": 0.24
+    },
+    {
+      "wave": "saw",
+      "semis": -12,
+      "level": 0.12
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 2400,
+    "q": 0.1,
+    "keyTrack": 0.25,
+    "slope": 24
+  },
+  "ampEnv": {
+    "a": 0.07,
+    "d": 0.4,
+    "s": 0.9,
+    "r": 0.45
+  },
+  "fx": [
+    {
+      "type": "tape",
+      "drive": 1.1,
+      "wow": 0,
+      "flutter": 0,
+      "rolloff": 9000
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 960,
+          "to": 6000,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

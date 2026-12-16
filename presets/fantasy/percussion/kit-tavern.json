@@ -1,0 +1,106 @@
+{
+  "kind": "kit",
+  "description": "Hand percussion for dances and folk tunes. Lanes: d large hand drum (the low beat), l small drum open low tone, m small drum muted, h small drum high tone, p small drum slap, t tambourine hit, j tambourine shake, c wooden sticks, s sleigh bells. A typical pattern puts d on the strong beats, h and m between them and t on the offbeats.",
+  "tags": [
+    "kit",
+    "percussion",
+    "folk",
+    "dance",
+    "rhythm"
+  ],
+  "voices": {
+    "d": {
+      "instrument": "preset:drum-hand",
+      "note": "C4",
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "l": {
+      "instrument": "preset:drum-hand-low",
+      "note": "C4",
+      "pan": -0.15,
+      "gain": -2,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "m": {
+      "instrument": "preset:drum-hand-mute",
+      "note": "C4",
+      "pan": -0.15,
+      "gain": -5,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "h": {
+      "instrument": "preset:drum-hand-high",
+      "note": "C4",
+      "pan": 0.18,
+      "gain": -3,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "p": {
+      "instrument": "preset:drum-hand-slap",
+      "note": "C4",
+      "pan": 0.18,
+      "gain": -3,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "t": {
+      "instrument": "preset:tambourine-hit",
+      "note": "C4",
+      "pan": 0.3,
+      "gain": -6,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "j": {
+      "instrument": "preset:tambourine-shake",
+      "note": "C4",
+      "pan": 0.3,
+      "gain": -4,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "c": {
+      "instrument": "preset:wood-click",
+      "note": "C4",
+      "pan": -0.3,
+      "gain": -7,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    },
+    "s": {
+      "instrument": "preset:sleigh-bells",
+      "note": "C4",
+      "pan": -0.25,
+      "gain": -9,
+      "controls": { "brightness": 0.5, "ring": 0.5 }
+    }
+  },
+  "controls": {
+    "brightness": {
+      "description": "The whole kit dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "voices.d.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.l.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.m.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.h.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.p.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.t.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.j.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.c.controls.brightness", "from": 0.1, "to": 0.9 },
+        { "path": "voices.s.controls.brightness", "from": 0.1, "to": 0.9 }
+      ]
+    },
+    "ring": {
+      "description": "How long every drum and cymbal is left to ring: tight and damped (0) to open and resonant (1).",
+      "default": 0.6,
+      "targets": [
+        { "path": "voices.d.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.l.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.m.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.h.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.p.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.t.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.j.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.c.controls.ring", "from": 0.15, "to": 0.95 },
+        { "path": "voices.s.controls.ring", "from": 0.15, "to": 0.95 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+// war-drum-sticks: Oubliette map over VSCO 2 Community Edition samples (CC0, Versilian Studios).
+// Written at C4; other keys retune the instrument. Velocity layers soft to loud, round robins within a layer.
+
+<control>
+default_path=../VSCO-2-CE/
+
+<global>
+lokey=0
+hikey=127
+pitch_keycenter=60
+ampeg_attack=0.001
+ampeg_release=3
+amp_veltrack=15
+loop_mode=one_shot
+
+<group>
+lovel=1
+hivel=24
+seq_length=2
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_ppp_1.wav seq_position=1
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_ppp_2.wav seq_position=2 volume=2.9
+
+<group>
+lovel=25
+hivel=44
+seq_length=1
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_pp_1.wav seq_position=1
+
+<group>
+lovel=45
+hivel=62
+seq_length=1
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_p_1.wav seq_position=1
+
+<group>
+lovel=63
+hivel=79
+seq_length=1
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_mp_1.wav seq_position=1
+
+<group>
+lovel=80
+hivel=95
+seq_length=2
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_mf_1.wav seq_position=1
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_mf_2.wav seq_position=2 volume=4.4
+
+<group>
+lovel=96
+hivel=111
+seq_length=2
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_f_1.wav seq_position=1
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_f_2.wav seq_position=2
+
+<group>
+lovel=112
+hivel=127
+seq_length=1
+<region> sample=VSCO 1 Percussion/drums/other/ethnic/giant/sticks/EthnicLargeSticks_hit_fff_1.wav seq_position=1
+

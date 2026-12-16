@@ -1,0 +1,86 @@
+{
+  "kind": "synth",
+  "description": "Bone-hard answering notes, with two detuned upper modes. Pure tonal knocks; no wind, noise, choir or bowed envelope.",
+  "articulation": "struck",
+  "range": [
+    "C3",
+    "C6"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "blackened-ritual",
+    "hypnotic",
+    "percussive"
+  ],
+  "source": "dsgen",
+  "voices": 3,
+  "gain": -5.4,
+  "osc": [
+    {
+      "wave": "tri",
+      "level": 0.56,
+      "semis": 0
+    },
+    {
+      "wave": "sine",
+      "level": 0.3,
+      "semis": 12.12
+    },
+    {
+      "wave": "sine",
+      "level": 0.18,
+      "semis": 23.8
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 3200,
+    "q": 0.26,
+    "envAmount": 1700
+  },
+  "ampEnv": {
+    "a": 0.002,
+    "d": 0.43,
+    "s": 0,
+    "r": 0.11,
+    "curve": 1.5
+  },
+  "filterEnv": {
+    "a": 0.001,
+    "d": 0.12,
+    "s": 0,
+    "r": 0.05,
+    "curve": 1.7
+  },
+  "fx": [
+    {
+      "type": "distort",
+      "mode": "tanh",
+      "amount": 2.1,
+      "tone": 4200,
+      "mix": 0.4
+    },
+    {
+      "type": "filter",
+      "kind": "hp",
+      "cutoff": 330,
+      "q": 0.1,
+      "slope": 24
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1280,
+          "to": 8000,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

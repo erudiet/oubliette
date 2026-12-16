@@ -1,0 +1,92 @@
+{
+  "kind": "synth",
+  "description": "Low cracked bronze punctuation, without the noise component. A short ominous bell for structural accents.",
+  "articulation": "struck",
+  "range": [
+    "C2",
+    "C5"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "blackened-ritual",
+    "hypnotic",
+    "percussive"
+  ],
+  "source": "dsgen",
+  "voices": 4,
+  "gain": -6.3,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.64,
+      "semis": 0
+    },
+    {
+      "wave": "sine",
+      "level": 0.38,
+      "semis": 10.1
+    },
+    {
+      "wave": "sine",
+      "level": 0.23,
+      "semis": 16.8
+    },
+    {
+      "wave": "sine",
+      "level": 0.18,
+      "semis": 23.4
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 2500,
+    "q": 0.16,
+    "envAmount": 900
+  },
+  "ampEnv": {
+    "a": 0.005,
+    "d": 2.5,
+    "s": 0,
+    "r": 0.6,
+    "curve": 1.6
+  },
+  "pitchEnv": {
+    "amount": 0.5,
+    "a": 0.001,
+    "d": 0.7,
+    "s": 0,
+    "r": 0.15,
+    "curve": 1.7
+  },
+  "fx": [
+    {
+      "type": "distort",
+      "mode": "tanh",
+      "amount": 1.7,
+      "tone": 3000,
+      "mix": 0.35
+    },
+    {
+      "type": "filter",
+      "kind": "hp",
+      "cutoff": 200,
+      "q": 0.1,
+      "slope": 24
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1000,
+          "to": 6250,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "kind": "sfz",
+  "description": "Double bass section, short strokes. Weight on the strong beats of an ostinato.",
+  "articulation": "short",
+  "range": ["C1", "C4"],
+  "tags": [
+    "sampled",
+    "ostinato",
+    "bass",
+    "rhythm"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/ContrabassSpic.sfz",
+  "gain": 3.4,
+  "release": 0.5,
+  "registerGain": [
+    ["C1", 0.5],
+    ["D#1", 1],
+    ["F#1", 1],
+    ["A1", -2],
+    ["C2", 0],
+    ["D#2", 2.5],
+    ["F#2", 0],
+    ["A2", -5],
+    ["C3", -5],
+    ["D#3", 0.5],
+    ["F#3", -3],
+    ["A3", 0],
+    ["C4", -3.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 28,
+      "highShelf": [2500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.15,
+          "to": 1.2,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

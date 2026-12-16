@@ -1,0 +1,87 @@
+{
+  "kind": "synth",
+  "description": "A high, glassy shimmer with no attack, like light through ice. Magic, sanctuaries, the fae, high altitude. Sits above everything else; write it an octave or two over the melody.",
+  "articulation": "sustained",
+  "range": ["C4", "C7"],
+  "tags": ["synth", "bed", "ethereal", "magic", "sparkle"],
+  "voices": 10,
+  "gain": -3.8,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.5,
+      "unison": 3,
+      "spread": 9,
+      "stereo": 0.9,
+      "fm": { "ratio": 2, "index": 0.5, "decay": 3, "floor": 0.2 }
+    },
+    { "wave": "sine", "semis": 12, "level": 0.22, "detune": 7 },
+    { "wave": "sine", "semis": 19, "level": 0.1, "detune": -6 }
+  ],
+  "noise": { "level": 0.012, "color": "white" },
+  "ampEnv": { "a": 1.6, "d": 2, "s": 0.8, "r": 3.5, "curve": 1.6 },
+  "lfo": [
+    { "rate": 0.17, "shape": "sine", "depth": 0.2, "target": "amp" },
+    { "rate": 0.09, "shape": "sine", "depth": 0.5, "target": "pan" }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 300,
+      "highShelf": [9000, 0]
+    },
+    { "type": "chorus", "rate": 0.18, "depth": 5, "mix": 0.45, "voices": 3 }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "A soft glow (0) to a hard crystalline glitter (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "osc[0].fm.index",
+          "from": 0,
+          "to": 1.6
+        },
+        {
+          "path": "osc[2].level",
+          "from": 0.02,
+          "to": 0.26
+        },
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -6,
+          "to": 4
+        }
+      ]
+    },
+    "softness": {
+      "description": "How the shimmer appears and fades: quickly (0) to over many seconds (1).",
+      "default": 0.5,
+      "targets": [
+        { "path": "ampEnv.a", "from": 0.3, "to": 5, "curve": "exp" },
+        { "path": "ampEnv.r", "from": 1, "to": 8, "curve": "exp" }
+      ]
+    },
+    "motion": {
+      "description": "How much the light flickers and wanders: fixed (0) to constantly shifting (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "lfo[0].depth",
+          "from": 0,
+          "to": 0.45
+        },
+        {
+          "path": "lfo[1].depth",
+          "from": 0,
+          "to": 0.9
+        },
+        {
+          "path": "fx[1].mix",
+          "from": 0.1,
+          "to": 0.7
+        }
+      ]
+    }
+  }
+}

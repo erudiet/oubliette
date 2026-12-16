@@ -1,0 +1,75 @@
+{
+  "kind": "sfz",
+  "description": "Concert flute without vibrato. Purer and more distant; older-sounding lines and held notes inside a chord.",
+  "articulation": "sustained",
+  "range": ["C4", "C7"],
+  "tags": [
+    "sampled",
+    "melody",
+    "harmony"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/FluteSusNV.sfz",
+  "gain": -0.1,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["C4", 18],
+    ["D#4", 9.5],
+    ["F#4", 9.5],
+    ["A4", 4.5],
+    ["C5", -1],
+    ["D#5", 1.5],
+    ["F#5", 1.5],
+    ["A5", 0],
+    ["C6", -2],
+    ["D#6", -5],
+    ["F#6", -5],
+    ["A6", -5],
+    ["C7", -12.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 220,
+      "highShelf": [5000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

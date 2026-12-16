@@ -1,0 +1,119 @@
+{
+  "kind": "synth",
+  "description": "A distant fantasy horn call for epic ambient: two softly detuned saws and a round sine an octave down through a ladder low-pass that swells open over 1.2 s, a slow amp attack, a tiny pitch scoop into each note and a late, gentle vibrato. Rounder and further away than cs80-brass or epic-synth-brass: it sits inside the hall rather than in front of it. Slow melodies and held fifths in D2-A4, 3-8 beat notes at 50-70 bpm.",
+  "articulation": "sustained",
+  "range": [
+    "D2",
+    "A4"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "brass",
+    "horn",
+    "epic-ambient",
+    "fantasy",
+    "lead",
+    "analog"
+  ],
+  "source": "dsgen",
+  "voices": 6,
+  "gain": -5.3,
+  "osc": [
+    {
+      "wave": "saw",
+      "level": 0.5,
+      "detune": -4
+    },
+    {
+      "wave": "saw",
+      "level": 0.35,
+      "detune": 5
+    },
+    {
+      "wave": "sine",
+      "semis": -12,
+      "level": 0.35
+    }
+  ],
+  "noise": {
+    "level": 0.008,
+    "color": "pink"
+  },
+  "filter": {
+    "model": "ladder",
+    "type": "lp",
+    "cutoff": 420,
+    "q": 0.22,
+    "envAmount": 1900,
+    "keyTrack": 0.45,
+    "velocity": 900,
+    "drive": 0.7
+  },
+  "filterEnv": {
+    "a": 1.2,
+    "d": 2.5,
+    "s": 0.55,
+    "r": 2,
+    "curve": 1.4
+  },
+  "ampEnv": {
+    "a": 0.9,
+    "d": 1.5,
+    "s": 0.85,
+    "r": 3,
+    "curve": 1.5
+  },
+  "pitchEnv": {
+    "amount": -0.3,
+    "a": 0.001,
+    "d": 0.3,
+    "s": 0,
+    "r": 0.05,
+    "shape": "exp"
+  },
+  "lfo": [
+    {
+      "rate": 4.4,
+      "shape": "sine",
+      "depth": 4,
+      "target": "pitch",
+      "delay": 1.6
+    }
+  ],
+  "analog": {
+    "drift": 5,
+    "slop": 0.35,
+    "drive": 1.1
+  },
+  "voicePan": 0.25,
+  "fx": [
+    {
+      "type": "ensemble",
+      "mode": "dimension",
+      "mix": 0.35
+    },
+    {
+      "type": "eq",
+      "hp": 90,
+      "highShelf": [
+        5500,
+        -4
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 168,
+          "to": 1050,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

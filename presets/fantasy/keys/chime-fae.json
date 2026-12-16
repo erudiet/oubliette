@@ -1,0 +1,80 @@
+{
+  "kind": "synth",
+  "description": "A small glass-and-silver bell with a long, clean ring. Magic, moonlight, fairy lights; single notes over a quiet bed, or a slow falling figure.",
+  "articulation": "struck",
+  "range": ["C4", "C7"],
+  "tags": ["synth", "sparkle", "magic", "melody"],
+  "voices": 16,
+  "gain": -8.8,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.7,
+      "fm": { "ratio": 3.53, "index": 2.2, "decay": 0.9, "floor": 0.12 }
+    },
+    {
+      "wave": "sine",
+      "semis": 12,
+      "level": 0.2,
+      "detune": 5,
+      "fm": { "ratio": 2.76, "index": 1.1, "decay": 0.4, "floor": 0 }
+    }
+  ],
+  "ampEnv": { "a": 0.001, "d": 4.5, "s": 0, "r": 2.5, "shape": "exp" },
+  "voicePan": 0.4,
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 200,
+      "highShelf": [8000, -1]
+    },
+    { "type": "chorus", "rate": 0.3, "depth": 2.5, "mix": 0.25 }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "A soft glass tone (0) to a hard, glittering strike (1).",
+      "default": 0.45,
+      "targets": [
+        {
+          "path": "osc[0].fm.index",
+          "from": 0.6,
+          "to": 4.5
+        },
+        {
+          "path": "osc[1].fm.index",
+          "from": 0.2,
+          "to": 2.6
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the bell rings: a short tick (0) to a ring that hangs in the air (1).",
+      "default": 0.6,
+      "targets": [
+        { "path": "ampEnv.d", "from": 0.8, "to": 9, "curve": "exp" },
+        { "path": "ampEnv.r", "from": 0.4, "to": 6, "curve": "exp" },
+        {
+          "path": "osc[0].fm.decay",
+          "from": 0.3,
+          "to": 1.8
+        }
+      ]
+    },
+    "shimmer": {
+      "description": "Slow movement in the ring: still (0) to a wavering halo (1).",
+      "default": 0.35,
+      "targets": [
+        {
+          "path": "fx[1].mix",
+          "from": 0,
+          "to": 0.6
+        },
+        {
+          "path": "osc[1].detune",
+          "from": 0,
+          "to": 14
+        }
+      ]
+    }
+  }
+}

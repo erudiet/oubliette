@@ -1,0 +1,64 @@
+// gran-cassa: Oubliette map over VSCO 2 Community Edition samples (CC0, Versilian Studios).
+// Written at C4; other keys retune the instrument. Velocity layers soft to loud, round robins within a layer.
+
+<control>
+default_path=../VSCO-2-CE/
+
+<global>
+lokey=0
+hikey=127
+pitch_keycenter=60
+ampeg_attack=0.001
+ampeg_release=4
+amp_veltrack=15
+loop_mode=one_shot
+
+<group>
+lovel=1
+hivel=24
+seq_length=2
+<region> sample=Percussion/BDrumNewhit_v1_rr1_Sum.wav seq_position=1 volume=1
+<region> sample=Percussion/BDrumNewhit_v1_rr2_Sum.wav seq_position=2
+
+<group>
+lovel=25
+hivel=44
+seq_length=2
+<region> sample=Percussion/BDrumNewhit_v2_rr1_Sum.wav seq_position=1
+<region> sample=Percussion/BDrumNewhit_v2_rr2_Sum.wav seq_position=2 volume=1.6
+
+<group>
+lovel=45
+hivel=62
+seq_length=2
+<region> sample=Percussion/BDrumNewhit_v3_rr1_Sum.wav seq_position=1
+<region> sample=Percussion/BDrumNewhit_v3_rr2_Sum.wav seq_position=2 volume=1.5
+
+<group>
+lovel=63
+hivel=79
+seq_length=2
+<region> sample=Percussion/BDrumNewhit_v4_rr1_Sum.wav seq_position=1
+<region> sample=Percussion/BDrumNewhit_v4_rr2_Sum.wav seq_position=2 volume=2.8
+
+<group>
+lovel=80
+hivel=95
+seq_length=2
+<region> sample=Percussion/BDrumNewhit_v5_rr1_Sum.wav seq_position=1
+<region> sample=Percussion/BDrumNewhit_v5_rr2_Sum.wav seq_position=2
+
+<group>
+lovel=96
+hivel=111
+seq_length=2
+<region> sample=Percussion/BDrumNewhit_v6_rr1_Sum.wav seq_position=1
+<region> sample=Percussion/BDrumNewhit_v6_rr2_Sum.wav seq_position=2
+
+<group>
+lovel=112
+hivel=127
+seq_length=2
+<region> sample=Percussion/BDrumNewhit_v7_rr1_Sum.wav seq_position=1
+<region> sample=Percussion/BDrumNewhit_v7_rr2_Sum.wav seq_position=2
+

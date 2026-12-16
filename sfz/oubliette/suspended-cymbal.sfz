@@ -1,0 +1,43 @@
+// suspended-cymbal: Oubliette map over VSCO 2 Community Edition samples (CC0, Versilian Studios).
+// Written at C4; other keys retune the instrument. Velocity layers soft to loud, round robins within a layer.
+
+<control>
+default_path=../VSCO-2-CE/
+
+<global>
+lokey=0
+hikey=127
+pitch_keycenter=60
+ampeg_attack=0.001
+ampeg_release=8
+amp_veltrack=35
+loop_mode=one_shot
+
+<group>
+lovel=1
+hivel=39
+seq_length=2
+<region> sample=Percussion/susCymb1-hit_pp_rr1.wav seq_position=1 volume=4
+<region> sample=Percussion/susCymb1-hit_pp_rr2.wav seq_position=2
+
+<group>
+lovel=40
+hivel=70
+seq_length=2
+<region> sample=Percussion/susCymb1-hit_mp_rr1.wav seq_position=1
+<region> sample=Percussion/susCymb1-hit_mp_rr2.wav seq_position=2
+
+<group>
+lovel=71
+hivel=99
+seq_length=2
+<region> sample=Percussion/susCymb1-hit_f_rr1.wav seq_position=1
+<region> sample=Percussion/susCymb1-hit_f_rr2.wav seq_position=2 volume=1
+
+<group>
+lovel=100
+hivel=127
+seq_length=2
+<region> sample=Percussion/susCymb1-hit_fff_rr1.wav seq_position=1
+<region> sample=Percussion/susCymb1-hit_fff_rr2.wav seq_position=2 volume=3.4
+

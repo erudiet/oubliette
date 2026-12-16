@@ -1,0 +1,47 @@
+{
+  "kind": "sfz",
+  "description": "Glockenspiel. Small bright bells for snow, starlight, magic and doubling a melody two octaves up.",
+  "articulation": "struck",
+  "range": ["G4", "C7"],
+  "tags": [
+    "sampled",
+    "sparkle",
+    "melody"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/Glockenspiel.sfz",
+  "gain": 11,
+  "release": 0.5,
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 400,
+      "highShelf": [7000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.8,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.3,
+          "to": 12,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

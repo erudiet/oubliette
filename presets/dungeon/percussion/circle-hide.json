@@ -1,0 +1,98 @@
+{
+  "kind": "synth",
+  "description": "Short ceremonial hide drum, tuned by lane. Hollow body with a brief rough attack and no long noise tail.",
+  "articulation": "struck",
+  "range": [
+    "C2",
+    "C5"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "blackened-ritual",
+    "hypnotic",
+    "percussive"
+  ],
+  "source": "dsgen",
+  "voices": 6,
+  "gain": -12.9,
+  "osc": [
+    {
+      "wave": "sine",
+      "level": 0.8,
+      "semis": 0
+    },
+    {
+      "wave": "tri",
+      "level": 0.32,
+      "semis": 12
+    },
+    {
+      "wave": "sine",
+      "level": 0.19,
+      "semis": 15.7
+    }
+  ],
+  "noise": {
+    "level": 0.12,
+    "color": "pink"
+  },
+  "filter": {
+    "type": "lp",
+    "cutoff": 850,
+    "q": 0.25,
+    "envAmount": 1900
+  },
+  "ampEnv": {
+    "a": 0.002,
+    "d": 0.34,
+    "s": 0,
+    "r": 0.07,
+    "curve": 1.7
+  },
+  "filterEnv": {
+    "a": 0.001,
+    "d": 0.035,
+    "s": 0,
+    "r": 0.02,
+    "curve": 1.7
+  },
+  "pitchEnv": {
+    "amount": 5,
+    "a": 0.001,
+    "d": 0.04,
+    "s": 0,
+    "r": 0.02,
+    "curve": 1.7
+  },
+  "fx": [
+    {
+      "type": "distort",
+      "mode": "tanh",
+      "amount": 2.7,
+      "tone": 2800,
+      "mix": 0.6
+    },
+    {
+      "type": "filter",
+      "kind": "hp",
+      "cutoff": 90,
+      "q": 0.1,
+      "slope": 24
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 340,
+          "to": 2125,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

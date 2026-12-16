@@ -1,0 +1,62 @@
+{
+  "kind": "sfz",
+  "description": "Trombone, short notes across six dynamics. Low brass stabs that mark the bar in a fight.",
+  "articulation": "short",
+  "range": ["Bb1", "Bb4"],
+  "tags": [
+    "sampled",
+    "rhythm",
+    "bass"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/TromboneStac.sfz",
+  "gain": -2.3,
+  "release": 0.5,
+  "registerGain": [
+    ["A#1", 13],
+    ["C#2", 11.5],
+    ["E2", 6],
+    ["G2", 6],
+    ["A#2", -4.5],
+    ["C#3", -4.5],
+    ["E3", 0],
+    ["G3", 0],
+    ["A#3", 4.5],
+    ["C#4", -0.5],
+    ["E4", -3.5],
+    ["G4", -2.5],
+    ["A#4", -3]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 45,
+      "highShelf": [3000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.15,
+          "to": 1.2,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

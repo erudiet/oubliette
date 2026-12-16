@@ -1,0 +1,75 @@
+{
+  "kind": "sfz",
+  "description": "Piccolo. Used low and plain it stands in for a fife on marches; high, it puts a glint on a tutti.",
+  "articulation": "sustained",
+  "range": ["G4", "G6"],
+  "tags": [
+    "sampled",
+    "melody",
+    "military"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/PiccoloSus.sfz",
+  "gain": -1,
+  "attack": 0.004,
+  "release": 0.5,
+  "registerGain": [
+    ["G4", 7],
+    ["A#4", 3],
+    ["C#5", 3],
+    ["E5", 0],
+    ["G5", 0],
+    ["A#5", -6],
+    ["C#6", -6],
+    ["E6", -3.5],
+    ["G6", -3.5]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 400,
+      "highShelf": [6000, 0]
+    },
+    {
+      "type": "widen",
+      "amount": -0.5
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "softness": {
+      "description": "How slowly a note speaks: an immediate attack (0) to a slow swell into the note (1).",
+      "default": 0.15,
+      "targets": [
+        {
+          "path": "attack",
+          "from": 0.004,
+          "to": 0.6,
+          "curve": "exp"
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.12,
+          "to": 1.6,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

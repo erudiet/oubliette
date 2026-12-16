@@ -1,0 +1,78 @@
+{
+  "kind": "synth",
+  "description": "reed-oboe with its pitch movement tamed: vibrato cut to 5 cents and no tape wow or flutter, so held notes stay steady. Nasal double-reed. Narrow pulse through a resonant bandpass — plaintive, slightly sour, good for counter-melody.",
+  "articulation": "sustained",
+  "range": [
+    "C3",
+    "C6"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "dungeon-synth",
+    "fantasy",
+    "lead",
+    "steady",
+    "wind"
+  ],
+  "source": "dsgen",
+  "voices": 4,
+  "gain": -4.2,
+  "osc": [
+    {
+      "wave": "pulse",
+      "width": 0.16,
+      "level": 0.7
+    },
+    {
+      "wave": "saw",
+      "level": 0.2,
+      "detune": -6
+    }
+  ],
+  "noise": {
+    "level": 0.02
+  },
+  "filter": {
+    "type": "bp",
+    "cutoff": 1100,
+    "q": 0.55,
+    "envAmount": 1200,
+    "keyTrack": 0.7
+  },
+  "ampEnv": {
+    "a": 0.06,
+    "d": 0.3,
+    "s": 0.8,
+    "r": 0.35
+  },
+  "filterEnv": {
+    "a": 0.1,
+    "d": 0.4,
+    "s": 0.5,
+    "r": 0.3
+  },
+  "lfo": [
+    {
+      "rate": 5.8,
+      "shape": "sine",
+      "depth": 5,
+      "target": "pitch",
+      "delay": 0.4
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 440,
+          "to": 2750,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

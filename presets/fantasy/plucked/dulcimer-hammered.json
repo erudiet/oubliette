@@ -1,0 +1,96 @@
+{
+  "kind": "synth",
+  "description": "Hammered dulcimer: paired wire strings struck with light wooden hammers near the bridge. A bright, shimmering wash when played in running notes; markets, festivals, travelling music.",
+  "articulation": "struck",
+  "range": ["D3", "D6"],
+  "tags": ["synth", "arpeggio", "folk", "sparkle", "melody"],
+  "voices": 20,
+  "gain": -4.9,
+  "osc": [
+    {
+      "wave": "string",
+      "level": 0.55,
+      "detune": -5,
+      "string": { "decay": 3.2, "damp": 0.66, "pick": 0.09 }
+    },
+    {
+      "wave": "string",
+      "level": 0.55,
+      "detune": 6,
+      "string": { "decay": 3.5, "damp": 0.62, "pick": 0.11 }
+    }
+  ],
+  "filter": { "type": "lp", "cutoff": 7500, "q": 0.1, "keyTrack": 0.3, "velocity": 3500 },
+  "ampEnv": { "a": 0.0005, "d": 3.6, "s": 0, "r": 1.2, "shape": "exp" },
+  "voicePan": 0.35,
+  "layers": [
+    {
+      "gain": -12,
+      "noise": { "level": 1, "color": "white" },
+      "filter": { "type": "bp", "cutoff": 3400, "q": 0.4 },
+      "ampEnv": { "a": 0.0003, "d": 0.012, "s": 0, "r": 0.01, "shape": "exp" }
+    }
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 110,
+      "peaks": [
+        [520, 2, 1.5]
+      ],
+      "highShelf": [7000, 1]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Felt-covered hammers (0) to bare wood on wire (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "osc[0].string.damp",
+          "from": 0.4,
+          "to": 0.85
+        },
+        {
+          "path": "osc[1].string.damp",
+          "from": 0.36,
+          "to": 0.82
+        },
+        { "path": "filter.cutoff", "from": 3500, "to": 12000, "curve": "exp" }
+      ]
+    },
+    "ring": {
+      "description": "How long the strings are left to ring into each other: damped (0) to a full wash (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "osc[0].string.decay",
+          "from": 1,
+          "to": 6
+        },
+        {
+          "path": "osc[1].string.decay",
+          "from": 1.1,
+          "to": 6.5
+        },
+        { "path": "ampEnv.d", "from": 1.2, "to": 7 }
+      ]
+    },
+    "shimmer": {
+      "description": "How far apart the two strings of each pair are tuned: a single clean string (0) to a wide, beating chorus (1).",
+      "default": 0.4,
+      "targets": [
+        {
+          "path": "osc[0].detune",
+          "from": 0,
+          "to": -13
+        },
+        {
+          "path": "osc[1].detune",
+          "from": 0,
+          "to": 14
+        }
+      ]
+    }
+  }
+}

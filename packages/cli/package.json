@@ -1,0 +1,13 @@
+{
+  "name": "@oubliette/cli",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "oubliette": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "dependencies": {
+    "@oubliette/engine": "0.1.0"
+  }
+}

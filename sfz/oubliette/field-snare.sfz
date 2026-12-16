@@ -1,0 +1,50 @@
+// field-snare: Oubliette map over VSCO 2 Community Edition samples (CC0, Versilian Studios).
+// Written at C4; other keys retune the instrument. Velocity layers soft to loud, round robins within a layer.
+
+<control>
+default_path=../VSCO-2-CE/
+
+<global>
+lokey=0
+hikey=127
+pitch_keycenter=60
+ampeg_attack=0.001
+ampeg_release=1.5
+amp_veltrack=15
+loop_mode=one_shot
+
+<group>
+lovel=1
+hivel=32
+seq_length=2
+<region> sample=Percussion/Snare2-HitSN_v1_rr1_Sum.wav seq_position=1
+<region> sample=Percussion/Snare2-HitSN_v1_rr2_Sum.wav seq_position=2
+
+<group>
+lovel=33
+hivel=58
+seq_length=2
+<region> sample=Percussion/Snare2-HitSN_v3_rr1_Sum.wav seq_position=1 volume=1.2
+<region> sample=Percussion/Snare2-HitSN_v3_rr2_Sum.wav seq_position=2
+
+<group>
+lovel=59
+hivel=82
+seq_length=2
+<region> sample=Percussion/Snare2-HitSN_v5_rr1_Sum.wav seq_position=1
+<region> sample=Percussion/Snare2-HitSN_v5_rr2_Sum.wav seq_position=2
+
+<group>
+lovel=83
+hivel=105
+seq_length=2
+<region> sample=Percussion/Snare2-HitSN_v7_rr1_Sum.wav seq_position=1
+<region> sample=Percussion/Snare2-HitSN_v7_rr2_Sum.wav seq_position=2 volume=1.4
+
+<group>
+lovel=106
+hivel=127
+seq_length=2
+<region> sample=Percussion/Snare2-HitSN_v9_rr1_Sum.wav seq_position=1
+<region> sample=Percussion/Snare2-HitSN_v9_rr2_Sum.wav seq_position=2
+

@@ -1,0 +1,64 @@
+{
+  "kind": "sfz",
+  "description": "Bassoon, short tongued notes. Plodding or comic bass figures.",
+  "articulation": "short",
+  "range": ["Bb1", "C5"],
+  "tags": [
+    "sampled",
+    "bass",
+    "rhythm",
+    "light"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/BassoonStac.sfz",
+  "gain": 1.5,
+  "release": 0.5,
+  "registerGain": [
+    ["A#1", -8.5],
+    ["C#2", -9],
+    ["E2", -1.5],
+    ["G2", 0],
+    ["A#2", 0],
+    ["C#3", 0.5],
+    ["E3", 1],
+    ["G3", 1],
+    ["A#3", -1.5],
+    ["C#4", -2.5],
+    ["E4", 2],
+    ["G4", -0.5],
+    ["A#4", 0],
+    ["C5", 1]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 50,
+      "highShelf": [3000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note is left to ring: damped (0) to fully ringing (1).",
+      "default": 0.55,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.15,
+          "to": 1.2,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

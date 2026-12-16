@@ -1,0 +1,115 @@
+{
+  "kind": "synth",
+  "description": "A big rope-tensioned field drum or floor tom struck with a stick: a skin that drops a few semitones as it speaks, a woody knock and about 900 ms of body. Lower and longer than a synth tom, shorter than the bass drum. Tuned per lane in kit-martial (t low, u high); unison hits with the bass drum make the 'booming war drum'.",
+  "articulation": "struck",
+  "range": [
+    "G1",
+    "D2"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "drums",
+    "martial-industrial",
+    "neofolk",
+    "percussion",
+    "tom"
+  ],
+  "source": "dsgen",
+  "voices": 6,
+  "gain": -9.1,
+  "layers": [
+    {
+      "osc": [
+        {
+          "wave": "sine",
+          "level": 1
+        },
+        {
+          "wave": "tri",
+          "semis": 12,
+          "level": 0.12
+        }
+      ],
+      "pitchEnv": {
+        "amount": 5,
+        "a": 0.0004,
+        "d": 0.09,
+        "s": 0,
+        "r": 0.03,
+        "shape": "exp"
+      },
+      "ampEnv": {
+        "a": 0.0008,
+        "d": 0.9,
+        "s": 0,
+        "r": 0.2,
+        "shape": "exp"
+      }
+    },
+    {
+      "gain": -6,
+      "osc": [
+        {
+          "wave": "sine",
+          "semis": 8.6,
+          "level": 1
+        }
+      ],
+      "ampEnv": {
+        "a": 0.0008,
+        "d": 0.25,
+        "s": 0,
+        "r": 0.08,
+        "shape": "exp"
+      }
+    },
+    {
+      "gain": -8,
+      "noise": {
+        "level": 1,
+        "color": "pink"
+      },
+      "filter": {
+        "type": "bp",
+        "cutoff": 900,
+        "q": 0.3,
+        "slope": 12
+      },
+      "ampEnv": {
+        "a": 0.0005,
+        "d": 0.05,
+        "s": 0,
+        "r": 0.03,
+        "shape": "exp"
+      }
+    }
+  ],
+  "fx": [
+    {
+      "type": "distort",
+      "amount": 1.4,
+      "mode": "tanh",
+      "tone": 5000,
+      "mix": 0.35
+    },
+    {
+      "type": "eq",
+      "hp": 38
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "layers.2.filter.cutoff",
+          "from": 360,
+          "to": 2250,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

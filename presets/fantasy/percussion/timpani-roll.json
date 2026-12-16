@@ -1,0 +1,58 @@
+{
+  "kind": "sfz",
+  "description": "Timpani roll. Hold a note for a sustained rumble; with a rising velocity lane it is the swell into a downbeat.",
+  "articulation": "sustained",
+  "range": ["C2", "C4"],
+  "tags": [
+    "sampled",
+    "tension",
+    "swell"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/VSCO-2-CE/TimpaniRolls.sfz",
+  "gain": 8.3,
+  "release": 0.5,
+  "registerGain": [
+    ["C2", 0],
+    ["D#2", 0],
+    ["F#2", 0],
+    ["A2", -3],
+    ["C3", -4.5],
+    ["D#3", -3.5],
+    ["F#3", 1.5],
+    ["A3", 2],
+    ["C4", 2]
+  ],
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 30,
+      "highShelf": [3500, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and present (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -9,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long a note lingers after it is released: clipped (0) to a long, hall-like release (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.15,
+          "to": 1.5,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

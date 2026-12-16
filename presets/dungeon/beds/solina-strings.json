@@ -1,0 +1,86 @@
+{
+  "kind": "synth",
+  "description": "String machine (Solina / ARP String Ensemble): divide-down saws at 8' and 4', perfectly in tune as the organ circuits were, with a soft top, a slow bowed attack and release, and the three-phase ensemble that makes the sound. Shimmering and huge rather than detuned. Oxygène, Jarre, early Tangerine Dream, the Italo string line. Slow chords; it fills a lot of space, so keep the other pads out of its register.",
+  "articulation": "sustained",
+  "range": [
+    "C2",
+    "C6"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "strings",
+    "pad",
+    "ensemble",
+    "epic",
+    "70s",
+    "berlin-school",
+    "italo-disco"
+  ],
+  "source": "dsgen",
+  "voices": 12,
+  "gain": -4.5,
+  "osc": [
+    {
+      "wave": "saw",
+      "level": 0.5
+    },
+    {
+      "wave": "saw",
+      "semis": 12,
+      "level": 0.3
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 3200,
+    "q": 0.1,
+    "keyTrack": 0.2,
+    "slope": 12
+  },
+  "ampEnv": {
+    "a": 0.9,
+    "d": 1,
+    "s": 1,
+    "r": 1.6,
+    "curve": 1.6
+  },
+  "fx": [
+    {
+      "type": "ensemble",
+      "mode": "strings",
+      "mix": 0.6,
+      "shimmer": 0.08
+    },
+    {
+      "type": "eq",
+      "lowShelf": [
+        300,
+        -6
+      ],
+      "peak": [
+        1200,
+        1.5,
+        0.7
+      ],
+      "highShelf": [
+        7000,
+        -3
+      ]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 1280,
+          "to": 8000,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

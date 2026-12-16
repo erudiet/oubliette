@@ -1,0 +1,116 @@
+{
+  "kind": "synth",
+  "description": "Trailer-scale synth brass, the low blast under a cinematic hit: saws in unison and a square an octave down through a ladder that swells open over 350 ms, with hot voice cards and a parallel drive for grit. Slow and massive. Play low root-fifth or root-octave chords (C2 to C3), two or three per phrase, long enough for the swell to land; layer it under a choir or the string section and send it to the biggest hall in the score.",
+  "articulation": "sustained",
+  "range": [
+    "C2",
+    "C4"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "brass",
+    "epic",
+    "cinematic",
+    "trailer",
+    "low",
+    "analog"
+  ],
+  "source": "dsgen",
+  "voices": 8,
+  "gain": -8.7,
+  "osc": [
+    {
+      "wave": "saw",
+      "level": 0.6,
+      "unison": 3,
+      "spread": 16,
+      "stereo": 0.6
+    },
+    {
+      "wave": "square",
+      "semis": -12,
+      "level": 0.4,
+      "detune": -5
+    }
+  ],
+  "filter": {
+    "model": "ladder",
+    "type": "lp",
+    "cutoff": 260,
+    "q": 0.25,
+    "envAmount": 3000,
+    "keyTrack": 0.3,
+    "velocity": 1500,
+    "drive": 1.2
+  },
+  "filterEnv": {
+    "a": 0.35,
+    "d": 1.6,
+    "s": 0.45,
+    "r": 1.2,
+    "curve": 1.4
+  },
+  "ampEnv": {
+    "a": 0.08,
+    "d": 1,
+    "s": 0.9,
+    "r": 1.4
+  },
+  "pitchEnv": {
+    "amount": -0.5,
+    "a": 0.001,
+    "d": 0.25,
+    "s": 0,
+    "r": 0.05,
+    "shape": "exp"
+  },
+  "analog": {
+    "drift": 4,
+    "slop": 0.3,
+    "drive": 2.2
+  },
+  "voicePan": 0.3,
+  "fx": [
+    {
+      "type": "distort",
+      "amount": 2.2,
+      "mode": "tanh",
+      "tone": 5000,
+      "mix": 0.35,
+      "oversample": 2
+    },
+    {
+      "type": "eq",
+      "hp": 35,
+      "peak": [
+        180,
+        1.5,
+        0.8
+      ],
+      "highShelf": [
+        6000,
+        -3
+      ]
+    },
+    {
+      "type": "widen",
+      "amount": 0,
+      "monoBelow": 120
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 104,
+          "to": 650,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

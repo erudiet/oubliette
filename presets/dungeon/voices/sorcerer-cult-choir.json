@@ -1,0 +1,89 @@
+{
+  "kind": "synth",
+  "description": "A circle of low voices answering the incantor: detuned saws through a dark throat whose vowel moves slowly (a 250 ms formant glide), a slow swell, 3 cents of vibrato and no noise. Two- or three-note chords in D3-E4, one per bar or longer, with part `syllables` (\"u o a o\") so each chord change is a new vowel rather than a new pad. Quieter and darker than vox-synth-choir; send it wet to the hall.",
+  "articulation": "sustained",
+  "range": [
+    "C2",
+    "E4"
+  ],
+  "tags": [
+    "synth",
+    "dungeon",
+    "choir",
+    "pad",
+    "voice",
+    "formant",
+    "dark",
+    "dungeon-synth",
+    "ritual",
+    "sorcerer"
+  ],
+  "source": "dsgen",
+  "voices": 8,
+  "gain": -6.7,
+  "osc": [
+    {
+      "wave": "saw",
+      "level": 0.6,
+      "unison": 3,
+      "spread": 10,
+      "stereo": 0.6
+    },
+    {
+      "wave": "pulse",
+      "width": 0.36,
+      "semis": -12,
+      "level": 0.16
+    }
+  ],
+  "filter": {
+    "type": "lp",
+    "cutoff": 2400,
+    "q": 0.14,
+    "keyTrack": 0.3
+  },
+  "ampEnv": {
+    "a": 0.8,
+    "d": 1.2,
+    "s": 0.88,
+    "r": 2.2,
+    "curve": 1.5
+  },
+  "lfo": [
+    {
+      "rate": 4.4,
+      "shape": "sine",
+      "depth": 3,
+      "target": "pitch",
+      "delay": 1.2
+    }
+  ],
+  "fx": [
+    {
+      "type": "formant",
+      "vowel": "u",
+      "shift": 0.9,
+      "bandwidth": 1.5,
+      "glide": 0.25,
+      "mix": 0.92
+    },
+    {
+      "type": "eq",
+      "hp": 140
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dark and covered (0) to bright and open (1); 0.5 is the patch as written.",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "filter.cutoff",
+          "from": 960,
+          "to": 6000,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}

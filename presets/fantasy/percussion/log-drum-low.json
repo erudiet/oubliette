@@ -1,0 +1,49 @@
+{
+  "kind": "sfz",
+  "description": "Low wooden log drum, three dynamics. Hollow and tribal: goblin camps, jungles, bone-and-wood rituals.",
+  "articulation": "struck",
+  "range": ["C4", "C4"],
+  "tags": [
+    "sampled",
+    "percussion",
+    "wood",
+    "rhythm",
+    "tribal"
+  ],
+  "source": "VSCO 2 Community Edition (CC0)",
+  "sfz": "sfz/oubliette/log-drum-low.sfz",
+  "gain": 4.3,
+  "release": 1,
+  "fx": [
+    {
+      "type": "eq",
+      "hp": 60,
+      "highShelf": [5000, 0]
+    }
+  ],
+  "controls": {
+    "brightness": {
+      "description": "Dull and distant (0) to bright and close (1).",
+      "default": 0.5,
+      "targets": [
+        {
+          "path": "fx[0].highShelf[1]",
+          "from": -10,
+          "to": 5
+        }
+      ]
+    },
+    "ring": {
+      "description": "How long the hit is left to ring: hand-damped (0) to fully ringing (1).",
+      "default": 0.7,
+      "targets": [
+        {
+          "path": "release",
+          "from": 0.1,
+          "to": 1.5,
+          "curve": "exp"
+        }
+      ]
+    }
+  }
+}
