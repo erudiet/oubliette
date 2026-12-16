@@ -27,6 +27,14 @@ Do the steps in order. Each ends when its last sentence is true.
 6. **Export**: `new pack` (once), `validate` the pack, `export`. Done when export finishes without warnings and
    the pack loads in the Godot demo (`godot/demo`).
 
-You cannot hear the result. The numbers catch level, seam and timing faults; they do not tell you whether the
-tune is any good. Report what the audit measured, name the WAVs worth a listen (the flagged transitions, the
-`flicker` scenario, each state's lowest layer alone), and leave the verdict on the music to the user.
+**Listen when you can.** The audit catches level, seam and timing faults; whether the tune is any good is a
+listening question. The WAVs worth a listen are the flagged transitions, the `flicker` scenario, each state's
+lowest layer alone, and one full loop of each state.
+
+- If you take audio input, listen to them. Cut 10–30 s excerpts around each seam
+  (`ffmpeg -ss <start> -t <seconds> -i <in.wav> <out.wav>`) rather than whole stems, and give a verdict per
+  excerpt.
+- If you don't, say so and hand the user that list.
+
+Either way, report which judgements come from listening and which from the audit's numbers, and when the
+user's ear disagrees with yours, theirs wins.

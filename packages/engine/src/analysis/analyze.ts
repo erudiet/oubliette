@@ -1,9 +1,9 @@
 /**
  * Objective analysis of a render.
  *
- * The agent has no ears. This module is its feedback channel: numbers it can
- * reason about, plus a spectrogram PNG it can actually look at. Without this
- * the agent is composing blind and every iteration is a guess.
+ * Numbers an agent can reason about, plus a spectrogram PNG it can look at.
+ * An agent that cannot take audio composes by these alone; one that can still
+ * uses them to find what to listen to and to check a change did what it meant.
  */
 
 import { deflateSync } from "node:zlib";
