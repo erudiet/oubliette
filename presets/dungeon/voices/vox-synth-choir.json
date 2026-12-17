@@ -1,6 +1,6 @@
 {
   "kind": "synth",
-  "description": "Synthetic choir in the Vangelis and Fairlight mould: a wide detuned saw stack and a thin pulse sung through a formant filter on an open 'oh-ah' vowel, then a strings ensemble so it reads as many throats. Slow attack, delayed vibrato, every card drifting a little apart. Big, unearthly and clearly a machine. Slow chords for the epic moment; double the top line with a lead for a sung melody.",
+  "description": "A wide synthetic choir. Detuned saws and a thin pulse pass through a formant filter on an open 'oh-ah' vowel. A string ensemble effect spreads the voices, each with a slow attack, delayed vibrato and slight pitch drift. Play slow chords for a big entrance and double the top line with a lead for a sung melody.",
   "articulation": "sustained",
   "range": [
     "C2",
@@ -14,7 +14,7 @@
     "vox",
     "epic",
     "cinematic",
-    "vangelis",
+    "formant",
     "80s"
   ],
   "source": "dsgen",

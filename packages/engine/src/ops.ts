@@ -16,17 +16,19 @@ import { validatePack, validateTheme, type ValidationIssue } from "./adaptive/va
 import { linToDb, makeBuffer, type StereoBuffer } from "./dsp.js";
 import { PresetLibrary, type PresetInfo } from "./presets/library.js";
 import type { Pack, Theme } from "./types/index.js";
+import { scoreFiles, type MusicProject } from "./util/music-project.js";
 import { loadJson } from "./util/project.js";
 import { prewarmer } from "./render/prewarm.js";
 import { decodeWav, encodeWav } from "./util/wav.js";
 
 export class Project {
   readonly presets: PresetLibrary;
-  constructor(readonly root: string) {
+  constructor(readonly root: string, readonly music?: MusicProject, readonly workspace = music?.dir ?? root) {
     this.presets = new PresetLibrary(join(root, "presets"), root);
   }
-  get cacheDir(): string { return join(this.root, ".cache", "stems"); }
-  out(...parts: string[]): string { return join(this.root, "out", ...parts); }
+  get workDir(): string { return this.music ? join(this.music.dir, ".oubliette") : this.workspace; }
+  get cacheDir(): string { return join(this.workDir, ".cache", "stems"); }
+  out(...parts: string[]): string { return join(this.workDir, "out", ...parts); }
 }
 
 const r2 = (x: number) => (Number.isFinite(x) ? Math.round(x * 100) / 100 : null);
@@ -274,8 +276,17 @@ export function exportPackFile(p: Project, file: string, opts: { out?: string; c
   if (errors.length) {
     throw new Error(`${file} has ${errors.length} error(s):\n` + errors.map((e) => `  ${e.path}: ${e.message}`).join("\n"));
   }
+  const outDir = opts.out ?? (p.music ? join(p.music.output, pack.name) : p.out("packs", pack.name));
+  // An inferred destination must never clear an existing game asset directory.
+  if (!opts.out && p.music && existsSync(outDir) && readdirSync(outDir).length) {
+    const manifest = join(outDir, "manifest.json");
+    const previous = existsSync(manifest) ? loadJson<{ format?: string; pack?: { name: string } }>(manifest) : null;
+    if (previous?.format !== "oubliette-pack" || previous.pack?.name !== pack.name) {
+      throw Error("Refusing to replace unrelated files in " + outDir);
+    }
+  }
   return exportPack(pack, {
-    presets: p.presets, projectRoot: p.root, outDir: opts.out ?? p.out("packs", pack.name), packDir: dirname(path),
+    presets: p.presets, projectRoot: p.root, outDir, packDir: dirname(path),
     loadTheme: (f) => loadJson<Theme>(f), cacheDir: opts.cache === false ? undefined : p.cacheDir, progress: opts.progress,
     prewarm: opts.cache === false ? undefined : prewarmer(p.root, p.cacheDir, pack.sampleRate ?? DEFAULT_SAMPLE_RATE, opts.progress),
   });
@@ -285,7 +296,7 @@ export function exportPackFile(p: Project, file: string, opts: { out?: string; c
 
 export function newTheme(p: Project, name: string, opts: { dir?: string; key?: string; bpm?: number } = {}): string {
   if (!/^[a-z0-9][a-z0-9_-]*$/.test(name)) throw new Error(`"${name}" must be lowercase letters, digits, - and _`);
-  const dir = resolve(opts.dir ?? join(p.root, "themes"));
+  const dir = resolve(opts.dir ?? p.music?.themes ?? join(p.workspace, "themes"));
   const file = join(dir, `${name}.theme.json`);
   if (existsSync(file)) throw new Error(`${file} already exists`);
   mkdirSync(dir, { recursive: true });
@@ -294,15 +305,15 @@ export function newTheme(p: Project, name: string, opts: { dir?: string; key?: s
     phraseBars: 4, tail: 4,
     reverb: { algo: "fdn", decay: 2.6, size: 0.75, lowcut: 180 },
     tracks: [
-      { id: "bed", instrument: "preset:violins-hush", controls: { brightness: 0.35 }, gain: -6, reverbSend: -8 },
-      { id: "melody", instrument: "preset:flute-concert", gain: -4, pan: 0.15, reverbSend: -12 },
+      { id: "bed", instrument: "preset:pad-crypt", controls: { brightness: 0.35 }, gain: -6, reverbSend: -8 },
+      { id: "melody", instrument: "preset:harp-hearth", gain: -10, pan: 0.15, reverbSend: -12 },
     ],
     layers: { bed: { tracks: ["bed"] }, melody: { tracks: ["melody"] } },
     states: {
       explore: {
         bars: 8,
         parts: {
-          bed: [{ notes: [{ t: 0, d: 15.75, p: "D4", v: 0.4 }, { t: 16, d: 15.75, p: "C4", v: 0.4 }] }],
+          bed: [{ notes: [{ t: 0, d: 15.75, p: "D3", v: 0.4 }, { t: 16, d: 15.75, p: "C3", v: 0.4 }] }],
           melody: [{ notes: [{ t: 0, d: 2, p: "A4" }, { t: 2, d: 2, p: "B4" }, { t: 4, d: 4, p: "D5" }] }],
         },
         layers: { melody: { intensity: [0.3, 1] } },
@@ -317,13 +328,15 @@ export function newTheme(p: Project, name: string, opts: { dir?: string; key?: s
 
 export function newPack(p: Project, name: string, themes: string[], opts: { dir?: string; title?: string } = {}): string {
   if (!/^[a-z0-9][a-z0-9_-]*$/.test(name)) throw new Error(`"${name}" must be lowercase letters, digits, - and _`);
-  const dir = resolve(opts.dir ?? join(p.root, "packs"));
+  const dir = resolve(opts.dir ?? p.music?.packs ?? join(p.workspace, "packs"));
   const file = join(dir, `${name}.pack.json`);
   if (existsSync(file)) throw new Error(`${file} already exists`);
   mkdirSync(dir, { recursive: true });
+  if (!themes.length && p.music) themes = scoreFiles(p.music.themes);
+  if (!themes.length) throw Error("No themes found. Create one with oubliette new theme <name> or list theme files.");
   const pack: Pack = {
     name, title: opts.title ?? name, version: "1.0.0",
-    themes: themes.map((t) => relative(dir, resolve(t))),
+    themes: themes.map((t) => relative(dir, resolve(t)).replaceAll("\\", "/")),
     loudness: { target: DEFAULT_LOUDNESS_TARGET, ceiling: DEFAULT_CEILING },
   };
   writeFileSync(file, JSON.stringify(pack, null, 2) + "\n");
@@ -334,14 +347,21 @@ export function newPack(p: Project, name: string, themes: string[], opts: { dir?
 
 export interface DocEntry { name: string; title: string }
 
-/** Markdown documents under `skills/`, by name without the extension. */
-/** Agent docs: `skills/*.md`, plus the specs in `docs/` that theme authors need. */
+/** Specs outside skills/ that theme authors need. */
 const SHARED_SPECS = ["director"];
 
 function docFiles(p: Project): Map<string, string> {
   const out = new Map<string, string>();
-  const dir = join(p.root, "skills");
-  if (existsSync(dir)) for (const f of readdirSync(dir)) if (f.endsWith(".md")) out.set(basename(f, ".md"), join(dir, f));
+  const guides = join(p.root, "skills");
+  const folders = [[guides, ""], [join(guides, "genres"), "genres/"]];
+  if (p.music) folders.push([p.music.genres, "genres/"]);
+  for (const [dir, prefix] of folders) {
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir, { withFileTypes: true })) {
+      if (p.music && dir === join(guides, "genres") && dir !== p.music.genres && f.name !== "fantasy.md") continue;
+      if (f.isFile() && f.name.endsWith(".md")) out.set(prefix + basename(f.name, ".md"), join(dir, f.name));
+    }
+  }
   for (const n of SHARED_SPECS) {
     const f = join(p.root, "docs", `${n}.md`);
     if (existsSync(f) && !out.has(n)) out.set(n, f);
@@ -357,8 +377,10 @@ export function listDocs(p: Project): DocEntry[] {
 }
 
 export function readDoc(p: Project, name: string): string {
-  const safe = basename(name).replace(/\.md$/, "");
-  const file = docFiles(p).get(safe);
+  const key = name.replace(/\.md$/, "");
+  const files = docFiles(p);
+  // Keep short names such as "fantasy" working. Shared docs win a name collision.
+  const file = files.get(key) ?? files.get(`genres/${key}`);
   if (!file) {
     throw new Error(`no document "${name}". Available: ${listDocs(p).map((d) => d.name).join(", ")}`);
   }

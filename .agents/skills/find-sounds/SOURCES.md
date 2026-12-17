@@ -1,8 +1,7 @@
-# Sources
+# Sample library leads
 
-A starting list, checked in December 2026. Sizes are the repository's download size. Each licence is the one
-its repository or page declares; read it again on the page before recommending, since terms change. Search
-past this list whenever the genre wants something it lacks.
+Treat sizes and licence labels as starting points. [Verify the selected downloads](EVALUATE.md)
+before recommending them.
 
 Most libraries below are SFZ under [github.com/sfzinstruments](https://github.com/sfzinstruments), whose
 [site](https://sfzinstruments.github.io/) lists more. Download one as a zip from its GitHub page (Code →
@@ -12,7 +11,7 @@ Download ZIP) or with `git clone --depth 1`.
 
 | Source | Licence | Size, format | Where it goes | Played by |
 |---|---|---|---|---|
-| [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) 1.1.0 | CC0 | 3 GB, WAV | `sfz/VSCO-2-CE/` | 78 presets: orchestra, sampled percussion, every `sfz/oubliette` map |
+| [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) 1.1.0 | CC0 | 3 GB, WAV | `sfz/VSCO-2-CE/` | orchestra, sampled percussion and `sfz/oubliette` maps |
 | [MuseScore General](https://ftp.osuosl.org/pub/musescore/soundfont/MuseScore_General/MuseScore_General.sf3) | MIT | 38 MB, SF3 | `sf2/MuseScore_General.sf3` | `choir-cathedral`, with `fluidsynth` |
 
 VSCO: take the [1.1.0 zip](https://github.com/sgossner/VSCO-2-CE/archive/refs/tags/1.1.0.zip) and rename its

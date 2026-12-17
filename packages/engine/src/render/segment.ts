@@ -31,7 +31,7 @@ import { barBeats } from "../util/theory.js";
 import {
   applyDbCurve, applyGainCurve, buildDuckEnvelope, duckTriggers, localSample, renderLane, type PassLayout,
 } from "./automation.js";
-import { contentDigest, fileDigest, loadStemCache, rendererFingerprint, saveStemCache } from "./cache.js";
+import { contentDigest, fileDigest, hasStemCache, loadStemCache, rendererFingerprint, saveStemCache } from "./cache.js";
 import { beatToSample, hash, scheduleTrack, type ScheduleWarning, type SegmentTiming } from "./schedule.js";
 import { resolve } from "node:path";
 
@@ -53,6 +53,7 @@ export interface RenderContext {
   sampleRate: number;
   /** persistent stem cache directory; omit to render everything */
   cacheDir?: string;
+  progress?: (message: string) => void;
   warnings: string[];
 }
 
@@ -206,6 +207,10 @@ function withFilterInsert(fx: FxSpec[] | undefined, curves: FxCurves): FxSpec[] 
 function addSend(
   buf: StereoBuffer, spec: ReverbSpec, staticDb: number, curve: Float32Array | undefined, period?: number,
 ): void {
+  // An empty send (e.g. unavailable samples) leaves the initially silent hall silent.
+  let start = 0;
+  while (start < buf.length && buf.left[start] === 0 && buf.right[start] === 0) start++;
+  if (start === buf.length) return;
   const rv = makeReverb(spec, buf.sampleRate, period);
   const flat = dbToLin(staticDb);
   for (let i = 0; i < buf.length; i++) {
@@ -304,19 +309,20 @@ function firstPass(buf: StereoBuffer, L: number, warmup: number): StereoBuffer {
 }
 
 /** What the stem cache keys an instrument on: its patch and the files it reads. */
-function patchDependencies(patch: Patch, projectRoot: string): unknown {
+export function patchDependencies(patch: Patch, projectRoot: string, onFile?: (path: string) => void): unknown {
   if (patch.kind === "soundfont") {
-    const sf = patch as SoundfontPatch;
-    return { patch, asset: fileDigest(resolve(projectRoot, sf.sf2)), fluidsynth: fluidsynthFingerprint() };
+    const path = resolve(projectRoot, (patch as SoundfontPatch).sf2);
+    onFile?.(path);
+    return { patch, asset: fileDigest(path), fluidsynth: fluidsynthFingerprint() };
   }
-  if (patch.kind === "sfz") return { patch, asset: sfzDigest((patch as SfzPatch).sfz, projectRoot) };
+  if (patch.kind === "sfz") return { patch, asset: sfzDigest((patch as SfzPatch).sfz, projectRoot, onFile) };
   if (patch.kind === "kit") {
     const kit = patch as KitPatch;
     return {
       patch,
       lanes: Object.keys(kit.voices ?? {}).sort().map((n) => {
         const inst = kit.voices[n].instrument;
-        return typeof inst === "string" ? inst : patchDependencies(inst, projectRoot);
+        return typeof inst === "string" ? inst : patchDependencies(inst, projectRoot, onFile);
       }),
     };
   }
@@ -418,6 +424,17 @@ export function renderSegment(ctx: RenderContext, spec: SegmentSpec, opts: Segme
         exit,
       })
       : undefined);
+    if (opts.probe) {
+      const check = (name: string, length: number, exit?: number) => {
+        const key = keyOf(exit);
+        if (!key || !hasStemCache(ctx.cacheDir!, name, key, sampleRate, length)) {
+          missing.push({ trackId: id, what: exit ?? "main" });
+        }
+      };
+      if (!opts.skipMain) check(slot, keptLen);
+      for (const x of exitFrames) check(`${slot}@exit${x.beat}`, exitKept, x.beat);
+      continue;
+    }
     const save = (name: string, key: string | undefined, kept: StereoBuffer, clean: boolean) => {
       if (!key || !clean) return;
       try {
@@ -433,7 +450,6 @@ export function renderSegment(ctx: RenderContext, spec: SegmentSpec, opts: Segme
       const key = keyOf();
       const hit = key ? loadStemCache(ctx.cacheDir!, slot, key, sampleRate, keptLen) : undefined;
       if (hit) main = split(hit);
-      else if (opts.probe) missing.push({ trackId: id, what: "main" });
       else {
         cached = false;
         const before = warnings.length;
@@ -461,7 +477,6 @@ export function renderSegment(ctx: RenderContext, spec: SegmentSpec, opts: Segme
       const name = `${slot}@exit${x.beat}`;
       let kept = key ? loadStemCache(ctx.cacheDir!, name, key, sampleRate, exitKept) : undefined;
       if (!kept) {
-        if (opts.probe) { missing.push({ trackId: id, what: x.beat }); continue; }
         cached = false;
         const at = keepFrom + x.frame;
         const stopped = new Map([...tiled].map(([tid, n]) => [tid, stopAt(n, at)] as const));
@@ -475,7 +490,6 @@ export function renderSegment(ctx: RenderContext, spec: SegmentSpec, opts: Segme
       }
       exits.push({ beat: x.beat, frame: x.frame, lead: part(kept, 0, leadLen), buffer: part(kept, leadLen, T) });
     }
-    if (opts.probe) continue;
     const silent = makeBuffer(0, sampleRate);
     results.push({
       trackId: id, ...(main ?? { buffer: silent }), ...(exitFrames.length ? { exits } : {}),
@@ -505,6 +519,7 @@ function renderTrack(job: TrackJob): StereoBuffer {
   const { ctx, track, patch, notes, layout, total, period, trackSeed, seed, timing } = job;
   const { theme, sampleRate, warnings } = ctx;
   const bpm = theme.bpm;
+  ctx.progress?.(`Rendering track · ${track.id}`);
   const curves = buildCurves(job.lanes, track.id, timing, total, layout, period, warnings);
   if (!curves.fx.vowel) curves.fx.vowel = syllableCurve(job.heard.get(track.id) ?? [], total);
   if (curves.pitch && patch && (patch.kind ?? "synth") !== "synth") {

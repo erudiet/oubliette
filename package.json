@@ -1,8 +1,11 @@
 {
-  "name": "oubliette",
+  "name": "@erudiet/oubliette",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/erudiet/oubliette.git"
+  },
   "version": "0.1.0",
   "license": "MIT",
-  "private": true,
   "type": "module",
   "description": "Adaptive music packs for games, generated from theme files",
   "workspaces": [
@@ -16,7 +19,12 @@
     "oubliette": "node packages/cli/dist/index.js",
     "mcp": "node packages/mcp/dist/index.js",
     "test": "node --test test/*.test.mjs",
-    "check-samples": "node scripts/check-samples.mjs"
+    "check-samples": "node scripts/check-samples.mjs",
+    "prepreview": "npm run build && npm --prefix web run build",
+    "preview": "node desktop/launch.mjs",
+    "test:preview": "npm run build && npm --prefix web test && node --test desktop/*.test.mjs",
+    "smoke:preview": "npm run preview -- --smoke",
+    "prepack": "npm run build && npm --prefix web run build"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -24,5 +32,53 @@
   },
   "engines": {
     "node": ">=26"
+  },
+  "bin": {
+    "oubliette": "packages/cli/dist/index.js",
+    "oubliette-mcp": "packages/mcp/dist/index.js"
+  },
+  "files": [
+    "packages/engine/dist/**/*.js",
+    "packages/cli/dist/*.js",
+    "packages/mcp/dist/*.js",
+    "desktop/*.js",
+    "desktop/*.mjs",
+    "!desktop/*.test.mjs",
+    "!desktop/smoke.mjs",
+    "desktop/*.cjs",
+    "desktop/index.html",
+    "desktop/style.css",
+    "desktop/fonts",
+    "web/dist/web/mixer.js",
+    "web/dist/web/worklet.js",
+    "web/dist/packages/engine/dist/adaptive/*.js",
+    "presets/**/*.json",
+    "sfz/oubliette/*.sfz",
+    "scripts/check-samples.mjs",
+    "docs/*.md",
+    "docs/art/*.png",
+    "NOTICE.md",
+    "test/fixtures/pack.json",
+    "test/fixtures/crypt.theme.json",
+    ".agents/skills/compose-theme",
+    ".agents/skills/find-sounds",
+    ".agents/skills/research-genre",
+    ".agents/skills/review-mix",
+    "skills/adaptive-music.md",
+    "skills/genres.md",
+    "skills/instruments.md",
+    "skills/mixing.md",
+    "skills/theme-format.md",
+    "skills/theme-parts.md",
+    "skills/theme-patches.md",
+    "skills/theme-effects.md",
+    "skills/theme-automation.md",
+    "skills/transitions.md",
+    "skills/genres/fantasy.md"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "electron": "^45.8.0",
+    "smol-toml": "^1.9.1"
   }
 }

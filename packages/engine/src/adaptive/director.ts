@@ -2,8 +2,7 @@
  * The director: decides when the conductor acts on what the game asks for.
  *
  * A pure, deterministic function of a theme (in its manifest shape) and a
- * list of timed game events, returning a timeline of actions. The Godot
- * addon implements the same function (godot/addons/oubliette/director.gd);
+ * list of timed game events, returning a timeline of actions.
  * `test/director/vectors/*.json` are the shared test vectors and
  * `docs/director.md` is the prose specification. Where they disagree, fix
  * the disagreement in all of them.

@@ -1,5 +1,4 @@
-// The director against the shared test vectors in test/director/vectors/,
-// which the GDScript director must reproduce too. Regenerate them with
+// Regenerate the director vectors with
 // `node test/director/make-vectors.mjs` (which checks each rule first).
 import { test } from "node:test";
 import assert from "node:assert/strict";

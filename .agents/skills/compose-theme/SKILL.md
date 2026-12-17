@@ -1,40 +1,50 @@
 ---
 name: compose-theme
-description: Compose or revise an Oubliette theme or pack. Use when asked to write music, a theme, a state, a cue or a transition, to fix a seam or flip-flopping, or to export a pack.
+description: Compose or revise Oubliette tracks, states and cues, fix loop seams or repeated transitions, or export a music pack.
 ---
 
-A theme is one JSON file under `themes/`; you compose by editing it and running the CLI
-(`node packages/cli/dist/index.js <command>`, after `npm run build`). `test/fixtures/crypt.theme.json` is a
-small complete theme: three states, three cues, transitions and a scenario.
+# Compose an adaptive theme
 
-Do the steps in order. Each ends when its last sentence is true.
+**No wind.**
 
-1. **Read the three documents**, whole: `skills/adaptive-music.md` (structure), `skills/fantasy.md` (sound),
-   `skills/theme-format.md` (the file); `docs/director.md` when a timing rule is in question. Done when you can say which states the theme needs and what the game is
-   doing in each.
-2. **Design before notes.** Follow "Design the theme before writing notes" in `adaptive-music`, and show the
-   user the result: grid, harmonic plan per state, transition map, intensity ladder per state, director values.
-   Done when all six of its steps meet their own criteria.
-3. **Choose the band** with `presets` (`presets <name>` prints a preset's controls and range). Done when every
-   track has a preset, a register of its own, and its controls set for this theme.
-4. **Write one state at a time**, calmest first. After each: `validate`, `density`, `render --only <state>`,
-   `balance`. Done when the state validates without warnings, `balance` shows its lowest layer within 10 dB of
-   the full mix and no layer more than 12 dB under it, and no register is crowded by two tracks doing the same
-   job.
-5. **Write the cues and the transition list**, then `audit`. Read every row and fix the theme, then audit again.
-   Done when the audit reports 0 problems, or each remaining one is a choice you can defend to the user in one
-   sentence.
-6. **Export**: `new pack` (once), `validate` the pack, `export`. Done when export finishes without warnings and
-   the pack loads in the Godot demo (`godot/demo`).
+Read the music project's instructions. Edit its JSON files directly. Read `oubliette.json` for project paths.
+Prefer the `oubliette` MCP tools for the operations below when connected. Use `new_theme`
+and `new_pack` for scaffolding. For CLI-only commands such as `preview`, or when MCP is
+unavailable, run `npx --offline @erudiet/oubliette <command>` from a game with a local
+dependency or `oubliette <command>` for a global install. In the engine checkout use
+`npm run oubliette -- <command>` after `npm run build`. A [complete example](../../../test/fixtures/crypt.theme.json)
+shows states, layers, cues and a scenario.
 
-**Listen when you can.** The audit catches level, seam and timing faults; whether the tune is any good is a
-listening question. The WAVs worth a listen are the flagged transitions, the `flicker` scenario, each state's
-lowest layer alone, and one full loop of each state.
+## Choose the starting point
 
-- If you take audio input, listen to them. Cut 10–30 s excerpts around each seam
-  (`ffmpeg -ss <start> -t <seconds> -i <in.wav> <out.wav>`) rather than whole stems, and give a verdict per
-  excerpt.
-- If you don't, say so and hand the user that list.
+- **Write or change music.** Automatically use [research-genre](../research-genre/SKILL.md) first.
+  If it already selected guides for this brief, use those. Apply their musical choices to original phrases.
+- **Fix a seam or repeated entrance.** Reproduce the problem with `audit <theme>`. For a loop check
+  [loop closure](../../../skills/theme-effects.md#loop-closure). For a handoff check
+  [Transitions](../../../skills/transitions.md). Consult the [director rules](../../../docs/director.md)
+  for exact timing or custom scenarios. Use genre lookup if the fix needs new music.
+- **Export only.** Go directly to delivery. Preserve the existing music.
 
-Either way, report which judgements come from listening and which from the audit's numbers, and when the
-user's ear disagrees with yours, theirs wins.
+## Write and check the requested change
+
+1. **New theme or structural change.** Follow the [design steps](../../../skills/adaptive-music.md#design-the-theme-before-writing-notes).
+   Show the states, grid, harmony, moves, layers and director settings. For a new file run
+   `new theme <name>` (add `--dir` for a custom location). See [Theme format](../../../skills/theme-format.md) for the JSON.
+   For a revision, keep unaffected choices intact.
+2. **Band.** Check [instrument choice](../../../skills/instruments.md) and `presets <name>` for range,
+   controls and availability. Open [Patches](../../../skills/theme-patches.md) for custom voices or kits.
+3. **Parts.** Write one state at a time, calmest first. Use [Parts](../../../skills/theme-parts.md)
+   for notes and patterns, [Effects](../../../skills/theme-effects.md) for inserts and
+   [Automation](../../../skills/theme-automation.md) for lanes, sends and ducking.
+   Run `validate <theme>`, `density <theme>`, `render <theme> --only <state>` and `balance <theme>`.
+   Check [layer balance](../../../skills/mixing.md#locate-the-change) and resolve unexpected silence.
+4. **Cues and moves.** Check [cue and transition fields](../../../skills/theme-format.md#cues).
+   Run `audit <theme>` after changes. Fix flagged rows and repeat until each passes or has an
+   intentional musical reason. Check the [listening examples](../../../skills/mixing.md#listen-and-report).
+
+## Delivery
+
+For a requested export, use the existing pack or run `new pack <name> <theme.json>...`.
+Run `validate <pack>` and `export <pack>`. Use `--out` only for a dedicated export folder that can be replaced.
+For interactive listening, open the export with `oubliette preview <dir>`.
+Report the changed files, checks run, unresolved warnings and any playback checks still needed.

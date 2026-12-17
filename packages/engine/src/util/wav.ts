@@ -7,8 +7,7 @@ export type BitDepth = 16 | 24 | 32;
 
 export interface WavOptions {
   /**
-   * A loop written to a `smpl` chunk: `[start, end)` in frames. Godot's WAV
-   * loader reads `end` as exclusive, which is what is written here (the RIFF
+   * A loop written to a `smpl` chunk: `[start, end)` in frames. The end is exclusive (the RIFF
    * spec calls it inclusive); the pack manifest carries the same numbers.
    */
   loop?: [number, number];

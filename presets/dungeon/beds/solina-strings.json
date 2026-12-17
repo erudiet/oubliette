@@ -1,6 +1,6 @@
 {
   "kind": "synth",
-  "description": "String machine (Solina / ARP String Ensemble): divide-down saws at 8' and 4', perfectly in tune as the organ circuits were, with a soft top, a slow bowed attack and release, and the three-phase ensemble that makes the sound. Shimmering and huge rather than detuned. Oxygène, Jarre, early Tangerine Dream, the Italo string line. Slow chords; it fills a lot of space, so keep the other pads out of its register.",
+  "description": "String machine with divide-down saws at 8' and 4', a soft top, a slow bowed attack and release, and a three-phase ensemble. The oscillators stay in tune while the ensemble adds a wide shimmer. Hold slow chords above a running sequence or play a high Italo string line. Keep other pads out of its register.",
   "articulation": "sustained",
   "range": [
     "C2",

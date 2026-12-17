@@ -2,7 +2,7 @@
 
 import { createHash } from "node:crypto";
 import {
-  closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync,
+  closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readdirSync, readSync, renameSync, rmSync, writeFileSync,
 } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -68,6 +68,26 @@ function slotName(trackId: string): string {
   return `${readable}-${contentDigest(trackId).slice(0, 10)}.dsc`;
 }
 
+function matches(header: Buffer, size: number, key: string, sampleRate: number, length: number): boolean {
+  return size === HEADER_BYTES + length * Float32Array.BYTES_PER_ELEMENT * 2
+    && header.toString("ascii", 0, 8) === MAGIC && header.toString("ascii", 8, 72) === key
+    && header.readUInt32LE(72) === sampleRate && header.readUInt32LE(76) === length;
+}
+
+/** Planning parallel work needs only the header, even for multi-minute stems. */
+export function hasStemCache(cacheDir: string, trackId: string, key: string, sampleRate: number, length: number): boolean {
+  let fd: number | undefined;
+  try {
+    fd = openSync(join(cacheDir, slotName(trackId)), "r");
+    const header = Buffer.alloc(HEADER_BYTES);
+    return readSync(fd, header) === HEADER_BYTES && matches(header, fstatSync(fd).size, key, sampleRate, length);
+  } catch {
+    return false;
+  } finally {
+    if (fd !== undefined) closeSync(fd);
+  }
+}
+
 /** Load an exact Float32 stem buffer, or return undefined on any stale/corrupt entry. */
 export function loadStemCache(
   cacheDir: string, trackId: string, key: string, sampleRate: number, length: number,
@@ -77,10 +97,7 @@ export function loadStemCache(
   try {
     const data = readFileSync(path);
     const bytesPerChannel = length * Float32Array.BYTES_PER_ELEMENT;
-    if (data.length !== HEADER_BYTES + bytesPerChannel * 2) return undefined;
-    if (data.toString("ascii", 0, 8) !== MAGIC) return undefined;
-    if (data.toString("ascii", 8, 72) !== key) return undefined;
-    if (data.readUInt32LE(72) !== sampleRate || data.readUInt32LE(76) !== length) return undefined;
+    if (!matches(data, data.length, key, sampleRate, length)) return undefined;
 
     const out = makeBuffer(length, sampleRate);
     data.copy(

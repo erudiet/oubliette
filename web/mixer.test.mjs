@@ -249,3 +249,20 @@ test("a one-beat bridge lands at the loop boundary across irregular render sizes
   assert.equal(m.status().state, "b");
   assert.equal(m.status().beat, (m.frame - loop) / beat);
 });
+
+test("monitor mute and solo ramp across callbacks without changing the director clock", () => {
+  const m = mixer();
+  audio(m, 1024);
+  m.monitor(["bed"], []);
+  const down = [...audio(m, 137), ...audio(m, 376)];
+  assert.equal(down[0], 0.25);
+  assert.equal(down[512], 0);
+  assert.equal(m.status().levels.bed, 0);
+  m.monitor([], ["other"]);
+  assert.ok(audio(m, 128).every(sample => sample === 0));
+  m.monitor([], ["bed"]);
+  const up = audio(m, 513);
+  assert.equal(up[0], 0);
+  assert.equal(up[512], 0.125);
+  assert.equal(m.status().beat, (1024 + 513 + 128 + 513) / 512);
+});

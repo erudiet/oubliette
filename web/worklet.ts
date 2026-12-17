@@ -27,6 +27,8 @@ class Conductor extends AudioWorkletProcessor {
           data.scenario,
         );
         this.report = 0;
+      } else if (data.monitor) {
+        this.mixer?.monitor(data.monitor.muted, data.monitor.solo);
       } else this.mixer?.send(data);
     };
   }

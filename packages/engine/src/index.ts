@@ -16,6 +16,7 @@ export { analyzeBuffer, integratedLoudness, spectrogramPng, peaks, type AudioMet
 export { encodeWav, decodeWav } from "./util/wav.js";
 export { Rng } from "./util/rng.js";
 export { noteToMidi, midiToNote, midiToHz, barBeats } from "./util/theory.js";
+export * from "./util/music-project.js";
 export { findProjectRoot, resolveProjectRoot, isProjectRoot, loadJson } from "./util/project.js";
 export { renderTheme, type RenderedTheme, type RenderedState, type RenderedCue } from "./adaptive/render-theme.js";
 export { exportPack, writeTheme, MANIFEST_FORMAT, MANIFEST_VERSION, EXIT_LEAD, EXIT_GAP, type PackManifest, type ThemeManifest } from "./adaptive/export.js";

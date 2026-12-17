@@ -1,7 +1,5 @@
 /**
- * The conductor's rules, defined once. The Godot addon implements the same
- * arithmetic from the manifest; the audit uses this module to play exactly
- * what the addon would. `docs/conductor.md` is the prose version.
+ * The players and offline audit share these mixing rules. `docs/conductor.md` is the prose version.
  *
  * Time is counted in frames at the pack's sample rate. A state's clock starts
  * at the frame its first loop sample plays; a beat `k` of a state is frame
@@ -22,7 +20,7 @@ export function preRollFrames(sampleRate: number): number {
   return Math.round((sampleRate * 25) / 128);
 }
 
-/** Silence after every file's last sample: Godot fades the last 64 frames of a stream. */
+/** Silence after every file's last sample to protect the tail from device fades. */
 export const POST_ROLL = 256;
 
 export interface Clock {

@@ -1,8 +1,7 @@
 // Generates the director test vectors in test/director/vectors/. Each vector
 // is self-contained: a small theme in the manifest's shape, a scenario of
 // game events, and the expected timeline of actions. The TypeScript director
-// (test/director.test.mjs) and the GDScript director (stage 3) must both
-// reproduce `expected` exactly.
+// (test/director.test.mjs) must reproduce `expected` exactly.
 //
 // Every vector carries a check of the rule it covers, run here before the
 // file is written, so regenerating after a change to the director cannot

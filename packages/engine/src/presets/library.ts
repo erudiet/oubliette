@@ -12,6 +12,7 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
+import { fileRevision } from "../util/project.js";
 import { fluidsynthAvailable } from "../instruments/soundfont.js";
 import type {
   Articulation, KitPatch, Patch, PresetControl, PresetFile, SfzPatch, SoundfontPatch,
@@ -60,8 +61,10 @@ export interface ResolveOptions {
 
 export class PresetLibrary {
   readonly projectRoot: string;
+  /** Observe the files actually read, including presets used by kit lanes. */
+  onRead?: (path: string) => void;
   private entries = new Map<string, PresetEntry>();
-  private raw = new Map<string, PresetFile>();
+  private raw = new Map<string, { revision: string; data: PresetFile }>();
   /** duplicate names and unreadable files, found while indexing */
   readonly problems: string[] = [];
 
@@ -95,20 +98,22 @@ export class PresetLibrary {
 
   /** The preset file as written, metadata and controls included. */
   file(name: string): PresetFile {
-    const cached = this.raw.get(name);
-    if (cached) return structuredClone(cached);
     const e = this.entries.get(name);
     if (!e) {
       throw new Error(`preset "${name}" not found` + suggest(name, this.names()));
     }
     const path = join(this.dir, e.file);
+    this.onRead?.(path);
+    const revision = fileRevision(path);
+    const cached = this.raw.get(name);
+    if (cached?.revision === revision) return structuredClone(cached.data);
     let data: PresetFile;
     try {
       data = JSON.parse(readFileSync(path, "utf8")) as PresetFile;
     } catch (err) {
       throw new Error(`preset "${name}" (${e.file}) is not valid JSON: ${(err as Error).message}`);
     }
-    this.raw.set(name, data);
+    this.raw.set(name, { revision, data });
     return structuredClone(data);
   }
 

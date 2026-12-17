@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { join } from "node:path";
-import { existsSync } from "node:fs";
-import { E, ROOT, SR, makeProject, rms } from "./helpers.mjs";
+import { existsSync, rmSync, writeFileSync } from "node:fs";
+import { E, ROOT, SR, makeProject, rms, sineWav, tinyTheme, writeJson } from "./helpers.mjs";
 
 test("registerGain interpolates linearly in semitones and holds beyond the ends", () => {
   const pts = [["C3", -6], ["C5", 0], ["C4", -2]];
@@ -37,6 +37,30 @@ test("sfz #define, #include and default_path resolve", () => {
   const buf = E.renderSfz(toneSfz, [{ start: 0, end: SR, midi: 60, velocity: 1 }], SR, SR, project, warnings);
   assert.deepEqual(warnings, []);
   assert.ok(rms(buf, 0.2, 0.8) > 0.05);
+});
+
+test("successive renders in one process pick up edited WAVs, included regions and presets", t => {
+  const root = makeProject({ "tone.json": toneSfz });
+  t.after(() => rmSync(root, { force: true, recursive: true }));
+  const project = new E.Project(root);
+  const theme = tinyTheme({
+    tracks: [{ id: "pad", instrument: "preset:tone" }],
+    layers: { bed: { tracks: ["pad"] } },
+    states: { calm: { bars: 1, parts: { pad: [{ notes: [{ t: 0, d: 1, p: "C4" }] }] } } },
+  });
+  const ctx = { theme, presets: project.presets, projectRoot: root, sampleRate: SR, cacheDir: project.cacheDir, warnings: [] };
+  const render = () => E.encodeWav(E.renderTheme(ctx).states[0].layers[0].buffer);
+  const original = render();
+  assert.ok(original.equals(render()));
+  sineWav(join(root, "samples/tone.wav"), 1, 440);
+  const swapped = render();
+  assert.ok(!original.equals(swapped));
+  writeFileSync(join(root, "sfz/parts/region.sfz"), "<region> sample=tone.wav pitch_keycenter=72\n");
+  const retuned = render();
+  assert.ok(!swapped.equals(retuned));
+  writeJson(join(root, "presets/tone.json"), { ...toneSfz, gain: -12 });
+  assert.ok(!retuned.equals(render()));
+  assert.deepEqual(ctx.warnings, []);
 });
 
 test("a one-shot sfz kit lane rings for its sample, past the written note", () => {

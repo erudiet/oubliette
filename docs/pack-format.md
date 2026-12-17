@@ -16,7 +16,6 @@ with it are in `conductor.md`.
     cues/<cue>.wav               16-bit conductor cues: pre-roll, body, tail, post-roll
     mix/<state>.wav              16-bit full mix at intensity 1: first pass then the loop (smpl chunk), or a one-shot; no padding
   masters/
-    .gdignore                    keeps Godot from importing the masters when the pack sits in a project
     <theme>/states/<state>/<layer>.wav   24-bit lossless masters of the same audio, no pre- or post-roll
     <theme>/cues/<cue>.wav
 ```
@@ -73,7 +72,7 @@ A looping stem, in file frames:
   on. Each is trimmed to where it ends. The lead lets a second player take
   over from the looping one in phase before the boundary. The file has no
   pre-roll (it is never started from its top) and no master.
-- The `mix/` files are for engines without the addon: the first pass, then a
+- The `mix/` files are for simple loop players: the first pass, then a
   loop any player that honours the `smpl` chunk repeats. A player that loops
   the whole file instead hears the first pass at each repeat.
 - The state gain is baked into every file. A player mixes everything at unity.
@@ -199,6 +198,6 @@ A looping stem, in file frames:
   an `exitGrid`). A version-2 player would cut the source across one mix
   block there. A version-2 manifest reads as version 3 with no `exits`: its
   only moves without a fade leave on `loop`.
-- Added within version 1: `themes[].scenarios`, `masters/.gdignore`.
+- Added within version 1: `themes[].scenarios`.
 - Planned additive fields:
   - `layers[].variants`: alternate stems per layer

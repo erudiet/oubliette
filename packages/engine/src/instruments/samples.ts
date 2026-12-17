@@ -1,24 +1,21 @@
-/**
- * Sample files, read once per process. Nothing here is random, so the same
- * file always decodes to the same buffer.
- */
-
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { resolve as resolvePath } from "node:path";
 import type { StereoBuffer } from "../dsp.js";
+import { fileRevision } from "../util/project.js";
 import { decodeWav } from "../util/wav.js";
 
-const cache = new Map<string, StereoBuffer>();
+const cache = new Map<string, { revision: string; buf: StereoBuffer }>();
 
-/** Loads and caches a WAV. Cleared between processes, not between renders. */
+/** Reuse decoded samples until their files change, even in a long-lived MCP server. */
 export function loadSample(file: string, projectRoot: string): StereoBuffer {
   const path = resolvePath(projectRoot, file);
+  const revision = fileRevision(path);
   const hit = cache.get(path);
-  if (hit) return hit;
-  if (!existsSync(path)) throw new Error(`sample not found: ${file} (looked in ${path})`);
+  if (hit?.revision === revision) return hit.buf;
+  if (revision === "missing") throw new Error(`sample not found: ${file} (looked in ${path})`);
   if (/\.flac$/i.test(path)) throw new Error(`FLAC samples are not supported yet: ${file}`);
   const buf = decodeWav(readFileSync(path));
-  cache.set(path, buf);
+  cache.set(path, { revision, buf });
   return buf;
 }
 

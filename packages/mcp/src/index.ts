@@ -12,7 +12,7 @@ import { resolve } from "node:path";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
-import { Project, isProjectRoot, ops, resolveProjectRoot } from "@oubliette/engine";
+import { Project, isProjectRoot, musicProject, ops, resolveProjectRoot } from "../../engine/dist/index.js";
 
 const ROOT = resolveProjectRoot({ env: process.env.OUBLIETTE_ROOT, moduleUrl: import.meta.url, cwd: process.cwd() });
 if (!isProjectRoot(ROOT)) {
@@ -23,8 +23,9 @@ if (!isProjectRoot(ROOT)) {
   );
   process.exit(1);
 }
-const project = new Project(ROOT);
-const at = (p: unknown) => resolve(ROOT, String(p));
+const music = musicProject();
+const project = new Project(ROOT, music, music?.dir ?? process.cwd());
+const at = (p: unknown) => resolve(project.workspace, String(p));
 const opt = (p: unknown) => (p === undefined ? undefined : at(p));
 
 type Json = Record<string, unknown>;
@@ -41,9 +42,12 @@ const outDir = { type: "string", description: "output folder (default under out/
 const TOOLS: Record<string, Tool> = {
   docs: {
     description:
-      "Reference documentation from skills/. Call with no name for the list. Read `theme-format` before writing a theme: " +
-      "it covers tracks, presets and controls, parts, automation, effects, states, layers, cues and transitions.",
-    properties: { name: { type: "string", description: "document name, e.g. theme-format" } },
+      "Lists the project's guides when called without a name. Read `genres` for style lookup or `genres/index` " +
+      "for the project's local library if listed. Use the full listed name for a genre. " +
+      "Use `adaptive-music` for structure and `transitions` for handoffs. Read `theme-format` for the file, " +
+      "or open `theme-parts`, `theme-patches`, `theme-effects` or `theme-automation` directly. " +
+      "Use `instruments` and `mixing` for sound.",
+    properties: { name: { type: "string", description: "document name, e.g. theme-format or genres/fantasy" } },
     run: (a) => (a.name ? ops.readDoc(project, String(a.name)) : ops.listDocs(project)),
   },
   presets: {
@@ -59,7 +63,7 @@ const TOOLS: Record<string, Tool> = {
   new_theme: {
     description: "Writes a small, valid starter theme to edit: two tracks, two layers, one looping state.",
     properties: {
-      name: { type: "string" }, dir: { type: "string", description: "default themes/" },
+      name: { type: "string" }, dir: { type: "string", description: "default project themes directory" },
       key: { type: "string" }, bpm: { type: "number" },
     },
     required: ["name"],
@@ -69,7 +73,7 @@ const TOOLS: Record<string, Tool> = {
     description: "Writes a pack file that lists theme files, with the default loudness target.",
     properties: {
       name: { type: "string" }, themes: { type: "array", items: { type: "string" } },
-      dir: { type: "string", description: "default packs/" }, title: { type: "string" },
+      dir: { type: "string", description: "default project packs directory" }, title: { type: "string" },
     },
     required: ["name", "themes"],
     run: (a) => ({ file: ops.newPack(project, String(a.name), (a.themes as string[]).map(at), { dir: opt(a.dir), title: a.title as string }) }),
@@ -124,7 +128,7 @@ const TOOLS: Record<string, Tool> = {
   },
   export: {
     description: "Exports a pack: conductor stems and cues, 24-bit masters, full-mix loops and manifest.json.",
-    properties: { file: file("pack file"), out: outDir },
+    properties: { file: file("pack file"), out: { type: "string", description: "dedicated output directory, defaults to the project output plus the pack name" } },
     required: ["file"],
     run: (a) => {
       const r = ops.exportPackFile(project, at(a.file), { out: opt(a.out) });

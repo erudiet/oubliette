@@ -1,15 +1,21 @@
 #!/usr/bin/env node
 /**
  * `oubliette`: a thin front end over the engine's operations (engine/src/ops.ts).
- * Every command takes `--json` to print the operation's result as JSON.
+ * Engine commands take `--json` to print the operation's result as JSON.
  */
 
-import { Project, ops, resolveProjectRoot, type ValidationIssue } from "@oubliette/engine";
+import { spawnSync } from "node:child_process";
+import { join, resolve } from "node:path";
+import { Project, musicProject, ops, resolveProjectRoot, scoreFiles, type ValidationIssue } from "../../engine/dist/index.js";
+import { init } from "./init.js";
 
 const USAGE = `oubliette — adaptive music packs for games
 
+  oubliette init [--no-skills] [--no-mcp]
+  oubliette preview [theme.json | pack.json | manifest.json | export-directory]
+  oubliette check-samples
   oubliette new theme <name> [--dir themes] [--key D] [--bpm 90]
-  oubliette new pack  <name> <theme.json>... [--dir packs] [--title "..."]
+  oubliette new pack  <name> [theme.json...] [--dir packs] [--title "..."]
   oubliette validate  <theme.json | pack.json>
   oubliette render    <theme.json> [--only state,cue] [--out dir] [--spectrogram] [--no-cache] [--target -16]
   oubliette analyze   <file.wav> [--spectrogram out.png]
@@ -17,11 +23,13 @@ const USAGE = `oubliette — adaptive music packs for games
   oubliette density   <theme.json>
   oubliette presets   [<name> | <family> | <tag>]
   oubliette audit     <theme.json> [--out dir] [--intensity 1] [--target -16] [--timeline]
-  oubliette export    <pack.json> [--out dir] [--no-cache]
+  oubliette export    [pack.json] [--out dir] [--no-cache]
   oubliette docs      [<name>]
 
-Every command takes --json. Output goes under out/ in the project unless --out
-is given; rendered stems are cached in .cache/stems.`;
+Run oubliette without arguments to open the desktop player.
+Run init in a game to configure project paths in oubliette.json. With no file
+arguments, new pack includes all project themes and export selects the only pack.
+Use --json for machine-readable results.`;
 
 interface Args { _: string[]; flags: Record<string, string | boolean> }
 
@@ -69,13 +77,33 @@ function printIssues(issues: ValidationIssue[], label: string) {
 
 function main(): void {
   const args = parseArgs(process.argv.slice(2));
-  const cmd = args._[0];
+  const cmd = process.argv.length === 2 ? "preview" : args._[0];
   const json = args.flags.json === true;
   const root = resolveProjectRoot({ env: process.env.OUBLIETTE_ROOT, moduleUrl: import.meta.url });
-  const p = new Project(root);
+  const tool = resolve(import.meta.dirname, "../../..");
+  const music = musicProject();
+  const p = new Project(root, music, music?.dir ?? process.cwd());
   const out = (value: unknown, human: () => void) => (json ? console.log(JSON.stringify(value, null, 2)) : human());
 
   switch (cmd) {
+    case "init": {
+      const result = init(tool, { skills: !args.flags["no-skills"], mcp: !args.flags["no-mcp"] });
+      return out(result, () => {
+        console.log("Ready " + result.file);
+        for (const path of result.installed) console.log("Installed " + path);
+        for (const path of result.skipped) console.log("Kept existing " + path);
+        if (!args.flags["no-mcp"]) console.log("Open a new agent session in this project and approve Oubliette if prompted.");
+      });
+    }
+    case "preview":
+    case "check-samples": {
+      const script = cmd === "preview" ? "desktop/launch.mjs" : "scripts/check-samples.mjs";
+      const paths = cmd === "preview" && args._[1] ? [resolve(args._[1])] : [];
+      const child = spawnSync(process.execPath, [join(tool, script), ...paths], { stdio: "inherit" });
+      if (child.error) throw child.error;
+      process.exitCode = child.status ?? 1;
+      return;
+    }
     case "new": {
       const what = need(args, 1, '"theme" or "pack"');
       const name = need(args, 2, "a name");
@@ -214,7 +242,15 @@ function main(): void {
       });
     }
     case "export": {
-      const r = ops.exportPackFile(p, need(args, 1, "a pack file"), {
+      let pack = args._[1];
+      if (!pack) {
+        if (!music) fail("Specify a pack file or run oubliette init first.");
+        const packs = scoreFiles(music.packs);
+        if (!packs.length) fail("No packs found. Run oubliette new pack <name> first.");
+        if (packs.length > 1) fail("Multiple packs found. Specify a pack file:\n" + packs.join("\n"));
+        pack = packs[0];
+      }
+      const r = ops.exportPackFile(p, pack, {
         out: str(args, "out"), cache: args.flags["no-cache"] !== true, progress: json ? undefined : (m) => console.log(`  ${m}`),
       });
       return out(r, () => {
@@ -225,8 +261,15 @@ function main(): void {
     }
     case "docs": {
       const name = args._[1];
-      if (!name) return out(ops.listDocs(p), () => { for (const d of ops.listDocs(p)) console.log(`  ${d.name.padEnd(20)} ${d.title}`); });
-      return out({ name, text: ops.readDoc(p, name) }, () => console.log(ops.readDoc(p, name)));
+      if (!name) {
+        const docs = ops.listDocs(p);
+        return out(docs, () => {
+          const width = Math.max(20, ...docs.map(d => d.name.length));
+          for (const d of docs) console.log(`  ${d.name.padEnd(width)} ${d.title}`);
+        });
+      }
+      const text = ops.readDoc(p, name);
+      return out({ name, text }, () => console.log(text));
     }
     default:
       console.log(USAGE);

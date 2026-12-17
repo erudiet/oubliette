@@ -3,8 +3,7 @@
 The director decides **when** the music acts on what the game asks for. The
 transition rules (`theme-format`, *Transitions*) decide **how**. This page is
 the specification. The TypeScript implementation
-(`packages/engine/src/adaptive/director.ts`) and the Godot addon
-(`godot/addons/oubliette/director.gd`) both follow it, and both must reproduce the test vectors in `test/director/vectors/`.
+(`packages/engine/src/adaptive/director.ts`) must reproduce the vectors in `test/director/vectors/`.
 
 The director is a pure, deterministic function:
 
@@ -58,7 +57,7 @@ Starting values for a fantasy theme:
 - victory and defeat: a one-shot priority above combat, so they interrupt
   it.
 
-`adaptive-music` explains why.
+`docs transitions` explains how to choose these values.
 
 ## Game inputs
 
@@ -141,7 +140,7 @@ its destination.
 
 ## Decisions the rules leave open
 
-These are fixed here, and both implementations follow them.
+Every implementation must follow these decisions.
 
 - **Ticks.**
   - The director decides once per mix block: at frames 0, 512, 1024 and so
@@ -360,23 +359,13 @@ fight an `enterDelay` against false alarms.
 
 ## Running it live
 
-The function above is what both implementations compute. A player that runs
-it against a live game adds three decisions of its own, which the Godot addon
-makes as follows:
+The web and desktop players use the same director in the audio worklet.
 
-- **Lookahead.** The player runs the director 2048 frames (43 ms at 48 kHz)
-  ahead of the mixer, so that every start the director decides is known
-  before its file must be started. A game event is stamped with the mixer's
-  frame when it arrives. It is applied at the first tick the director has
-  not run yet, so a live request reaches the director at most 43 ms plus one
-  tick late. Scenario events carry their own frames, so a scenario played
-  live makes exactly the decisions the audit made.
-- **Pause.** The director's clock stops with the music. Ticks, linger and
-  cooldowns count music time, not wall time.
-- **Bypass** (for auditioning). Every request acts as a force that never
-  expires: the rules are skipped, and the move happens at the next boundary
-  its transition allows. One-shots still hand over when they end. Bypass is
-  not part of the function above, and no vector covers it.
+- **Lookahead.** The mixer runs the director one mix block ahead. It assigns a live request to
+  the next unprocessed tick. Scenario events carry their own frames.
+- **Pause.** The director's clock stops with the music. Linger and cooldowns count music time.
+- **Manual requests.** A player can send `force` to bypass waiting rules. The transition still
+  uses its musical boundary. A scenario uses the events written in the score.
 
 ## Test vectors
 

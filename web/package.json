@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc -b ../packages/engine && tsc && mkdir -p dist/packages/engine/dist/adaptive && cp ../packages/engine/dist/adaptive/director.js ../packages/engine/dist/adaptive/conductor.js dist/packages/engine/dist/adaptive/",
+    "build": "tsc -b ../packages/engine && tsc && node copy-runtime.mjs",
     "test": "npm run build && node --test mixer.test.mjs"
   }
 }

@@ -12,3 +12,6 @@ The sample libraries some presets play are not part of this repository:
 A preset whose samples are missing renders silence and a warning; the synth presets in `presets/dungeon/` need
 no downloads. The presets marked `"source": "dsgen"` come from dsgen, an earlier dungeon synth generator by the
 same authors, and are released here under the same MIT licence.
+
+The desktop app bundles Jacquard 24, Newsreader and DM Sans under the SIL Open Font License 1.1.
+Each font's copyright notice and licence are included alongside it in `desktop/fonts/`.

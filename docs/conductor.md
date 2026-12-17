@@ -1,8 +1,6 @@
 # Conductor mixing rules
 
-The rules every player of an Oubliette pack follows: the Godot addon
-(`godot/addons/oubliette/`), the transition audit (`packages/engine/src/adaptive/audit.ts`) and anything
-written later. They are defined once in code, in
+The web and desktop players and the transition audit use these rules. They are defined once in code, in
 `packages/engine/src/adaptive/conductor.ts`. This page describes them in
 prose, and `manifest.json` (see `pack-format.md`) carries every number they
 need. Where this page and the code disagree, the code is right and this page
@@ -33,11 +31,9 @@ Cues and one-shot states have no first pass (`introFrames` 0, no loop region).
   The player starts the file `preRoll` frames before the musical start, so
   the start is sample-accurate even though the audio thread only reacts once
   per mix block. 25/128 s is exact in binary, so seeking by seconds is exact.
-- `postRoll` is 256 frames of silence. Godot fades out the last 64 frames of
-  a stream, and this keeps that fade off the audio.
+- `postRoll` is 256 frames of silence.
 - A looping stem's loop region is `[loopStart, loopEnd)`, with loopEnd
-  exclusive. It is also written to a WAV `smpl` chunk, and Godot reads that
-  end as exclusive too. While the state plays, the player loops this region.
+  exclusive. It is also written to a WAV `smpl` chunk. While the state plays, the player loops this region.
   When the state is left with `leave: "loop"`, the last pass plays on into
   the tail instead of wrapping.
 - The loop's first samples already contain the ring from the end of the
@@ -70,7 +66,7 @@ the file frame `preRoll + f`, where `f` is (`stemFrame` in the code):
   to the loop, at the same `rel`, a few mix blocks before the exit (a
   one-block crossfade) and let the loop play into the tail: the first pass's
   end and the loop's end agree to within the loop's own seam error, which
-  the audit holds under -40 dB. The Godot addon does this.
+  the audit holds under -40 dB.
 
 `rel` is negative before the voice's start. A voice with `offset` 0 is
 started up to `preRoll` frames early, inside the pre-roll's silence.
@@ -100,8 +96,7 @@ a hall. Nothing is faded and nothing is crossfaded.
 - The join is exact: the ring-out is the same render as the loop up to the
   boundary. A player that cannot switch files on a sample starts a second
   voice on the region's lead, in phase, and crossfades to it across one mix
-  block before the boundary, where the two carry the same samples. The Godot
-  addon does this, as it does for the tail.
+  block before the boundary, where the two carry the same samples.
 - A voice still in its first pass rings out from the same regions. They were
   rendered from the loop, so in the first bar or two they also hold what
   rings over the loop point from a pass that never played. That is under
@@ -125,8 +120,7 @@ start would begin mid-waveform:
   other gains, and the audit plays it.
 - A player that starts a voice late (after a hitch, past the pre-roll) seeks
   in by *Positions* and ramps it in the same way from the next block.
-- A paused player resumes with a one-block ramp up from silence. Godot does
-  this itself: a stream that was faded out to pause resumes from volume 0.
+- A paused player resumes with a one-block ramp up from silence.
 - A forced move with no fade is a sync entry or a start at the top: covered
   above.
 
@@ -154,7 +148,7 @@ start would begin mid-waveform:
   rule 9). A fade of 0 is a cut on that frame.
 - A planned switch's frame can be up to one tick (511 frames) before the
   tick that reports it, so a player must run the director at least that far
-  ahead of its mixer. The Godot addon runs 2048 frames ahead.
+  ahead of its mixer.
 - A layer's enter or exit cue is an ordinary `cue` action (`via: "layer"`)
   and plays like any other cue, below. `layer-plan` and `layer-cancel` change
   nothing in the mix; they are there for tools that show what is coming.
@@ -220,13 +214,8 @@ mixing as specified here.
 - **A sync entry loses up to one block.** The entry ramp holds a voice
   silent until the next mix block boundary, so up to 511 frames of its
   start are not heard. Sync entries usually fade in, which hides this.
-- **A player's volumes move with its audio clock.** A real-time player can
-  only change a volume when its output buffer turns over. The hand-over from
-  a loop to its tail or ring-out must be finished by the boundary, or the
-  loop's next downbeat is heard under the ring-out for a buffer's length. The
-  Godot player places the hand-over two clock steps before the boundary
-  (measured, up to 2048 frames), inside the 8192-frame lead. With buffers
-  above about 3500 frames the lead is too short to guarantee it.
+- **Ring-outs.** A player handing off to another stream must complete the handoff within
+  the 8192-frame lead or the next downbeat may sound under the tail.
 - **No per-layer variants.** A layer has one stem per state. The manifest
   keeps each layer an object with a `file`, so a later version can add a
   `variants` list without breaking older players.

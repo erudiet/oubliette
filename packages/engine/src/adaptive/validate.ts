@@ -489,7 +489,7 @@ export function validatePack(input: unknown, loadTheme: (rel: string) => unknown
   if (!pack.title) err("title", "required");
   if (!Array.isArray(pack.themes) || !pack.themes.length) err("themes", "a list of theme files, relative to the pack file");
   const sr = pack.sampleRate ?? DEFAULT_SAMPLE_RATE;
-  if (![44100, 48000].includes(sr)) issues.push({ level: "warning", path: "sampleRate", message: "Godot mixes at 44100 or 48000; anything else is resampled on playback" });
+  if (![44100, 48000].includes(sr)) issues.push({ level: "warning", path: "sampleRate", message: "Use 44100 or 48000 Hz for broad playback compatibility" });
   if (pack.loudness?.target !== undefined && !(pack.loudness.target < 0 && pack.loudness.target > -40)) err("loudness.target", "LUFS, e.g. -16");
   if (pack.loudness?.ceiling !== undefined && !(pack.loudness.ceiling <= 0)) err("loudness.ceiling", "dBFS, 0 or below");
   const seen = new Set<string>();

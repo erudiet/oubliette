@@ -2,7 +2,7 @@
  * Pack export: themes in, a self-contained folder out.
  *
  *   <out>/
- *     manifest.json                        everything the Godot addon needs
+ *     manifest.json                        timing and playback metadata
  *     <theme>/states/<state>/<layer>.wav   conductor stems: 16-bit, pre-roll, first pass, loop, tail, post-roll
  *     <theme>/states/<state>/<layer>.exits.wav   ring-outs of a loop left on a boundary with no fade
  *     <theme>/cues/<cue>.wav               conductor cues: pre-roll, body, tail, post-roll
@@ -219,30 +219,26 @@ function join2(a: StereoBuffer | undefined, b: StereoBuffer): StereoBuffer {
 }
 
 /**
- * A conductor file and its master, written to disk; returns the manifest
+ * A conductor file, written to disk; returns the playback
  * entry. `audio` is the first pass (`intro` frames, loops only), then the
  * loop or body, then the tail.
  */
 function writeConductorFile(
-  outDir: string, rel: string, masterRel: string, audio: StereoBuffer, intro: number, body: number, loop: boolean, pre: number,
-): ConductorFile {
+  outDir: string, rel: string, audio: StereoBuffer, intro: number, body: number, loop: boolean, pre: number,
+): Omit<ConductorFile, "loudness" | "master"> {
   const file = padded(audio, pre);
   const loopRange: [number, number] | undefined = loop ? [pre + intro, pre + intro + body] : undefined;
   const seed = hash(rel);
   mkdirSync(dirname(join(outDir, rel)), { recursive: true });
   writeFileSync(join(outDir, rel), encodeWav(file, 16, { loop: loopRange, dither: seed }));
-  mkdirSync(dirname(join(outDir, masterRel)), { recursive: true });
-  writeFileSync(join(outDir, masterRel), encodeWav(audio, 24, { loop: loop ? [intro, intro + body] : undefined, dither: seed ^ 0x24 }));
   return {
     path: rel,
     frames: file.length,
-    loudness: loudness(loop ? slice(audio, intro, intro + body) : audio),
     preRoll: pre,
     introFrames: intro,
     loopStart: loopRange?.[0],
     loopEnd: loopRange?.[1],
     tailFrames: audio.length - intro - body,
-    master: masterRel,
   };
 }
 
@@ -251,7 +247,7 @@ function writeConductorFile(
  * A layer's ring-outs, written as one file. Each region holds the loop's own
  * samples up to its boundary, then the ring-out from the boundary on.
  */
-function writeExitsFile(outDir: string, rel: string, s: RenderedState, l: RenderedLayer): ExitsFile {
+function writeExitsFile<E>(outDir: string, rel: string, s: RenderedState, l: RenderedLayer, details: (audio: StereoBuffer) => E) {
   const exits = l.exits ?? [];
   const total = exits.reduce((n, x) => n + EXIT_LEAD + x.buffer.length + EXIT_GAP, 0) + POST_ROLL;
   const out = makeBuffer(total, l.buffer.sampleRate);
@@ -271,16 +267,64 @@ function writeExitsFile(outDir: string, rel: string, s: RenderedState, l: Render
   const scaled = scale(out, s.gainDb);
   mkdirSync(dirname(join(outDir, rel)), { recursive: true });
   writeFileSync(join(outDir, rel), encodeWav(scaled, 16, { dither: hash(rel) }));
-  return { path: rel, frames: total, loudness: loudness(scaled), lead: EXIT_LEAD, gap: EXIT_GAP, regions };
+  return { path: rel, frames: total, ...details(scaled), lead: EXIT_LEAD, gap: EXIT_GAP, regions };
 }
 
-/** Writes one rendered theme into the pack folder and returns its manifest entry. */
+/** Full exports add masters, per-file measurements and standalone mixes. */
 export function writeTheme(outDir: string, rt: RenderedTheme): ThemeManifest {
+  return themeFiles(outDir, rt, (rel, audio, intro, body, loop) => {
+    const master = `masters/${rel}`;
+    mkdirSync(dirname(join(outDir, master)), { recursive: true });
+    writeFileSync(join(outDir, master), encodeWav(audio, 24, { loop: loop ? [intro, intro + body] : undefined, dither: hash(rel) ^ 0x24 }));
+    return { master, loudness: loudness(loop ? slice(audio, intro, intro + body) : audio) };
+  }, (audio) => ({ loudness: loudness(audio) }), (s) => {
+    const base = rt.theme.name;
+    // The preview: the first pass, then a loop exactly one pass long, which
+    // loops seamlessly in any player that honours the smpl loop; a one-shot
+    // with its tail.
+    const mixIntro = s.loop && s.fullIntro ? s.fullIntro.length : 0;
+    const mix = s.loop ? scale(join2(s.fullIntro, slice(s.full, 0, s.length)), s.gainDb) : scale(s.full, s.gainDb);
+    const mixLoop: [number, number] | undefined = s.loop ? [mixIntro, mixIntro + s.length] : undefined;
+    const mixRel = `${base}/mix/${s.name}.wav`;
+    mkdirSync(dirname(join(outDir, mixRel)), { recursive: true });
+    writeFileSync(join(outDir, mixRel), encodeWav(mix, 16, { loop: mixLoop, dither: hash(mixRel) }));
+    return {
+      mix: {
+        path: mixRel, frames: mix.length, loudness: loudness(mixLoop ? slice(mix, mixLoop[0], mixLoop[1]) : mix),
+        loopStart: mixLoop?.[0], loopEnd: mixLoop?.[1],
+      },
+    };
+  });
+}
+
+/** Private desktop playback data. Never written as a distributable pack manifest. */
+export function writePreviewTheme(outDir: string, rt: RenderedTheme, progress: (message: string) => void) {
+  const count = rt.states.reduce((n, state) => n + state.layers.length, rt.cues.length);
+  let done = 0;
+  return themeFiles(outDir, rt, () => {
+    progress(`Preparing audio · ${++done} / ${count}`);
+    return {};
+  }, () => ({}), () => ({}));
+}
+
+function themeFiles<F, E, M>(
+  outDir: string, rt: RenderedTheme,
+  details: (rel: string, audio: StereoBuffer, intro: number, body: number, loop: boolean) => F,
+  exitDetails: (audio: StereoBuffer) => E,
+  mix: (state: RenderedState) => M,
+) {
   const { theme, sampleRate } = rt;
   const pre = preRollFrames(sampleRate);
   const spb = (60 / theme.bpm) * sampleRate;
   const bpb = beatsPerBar(theme);
   const base = theme.name;
+
+  function conductor(rel: string, audio: StereoBuffer, intro: number, body: number, loop: boolean) {
+    return {
+      ...writeConductorFile(outDir, rel, audio, intro, body, loop, pre),
+      ...details(rel, audio, intro, body, loop),
+    };
+  }
 
   const states = rt.states.map((s) => {
     const layers = s.layers.map((l) => ({
@@ -291,22 +335,12 @@ export function writeTheme(outDir: string, rt: RenderedTheme): ThemeManifest {
       at: l.at,
       ...(l.enterCue !== undefined ? { enterCue: l.enterCue } : {}),
       ...(l.exitCue !== undefined ? { exitCue: l.exitCue } : {}),
-      file: writeConductorFile(
-        outDir, `${base}/states/${s.name}/${l.name}.wav`, `masters/${base}/states/${s.name}/${l.name}.wav`,
-        scale(join2(l.intro, l.buffer), s.gainDb), l.intro?.length ?? 0, s.length, s.loop, pre,
+      file: conductor(
+        `${base}/states/${s.name}/${l.name}.wav`,
+        scale(join2(l.intro, l.buffer), s.gainDb), l.intro?.length ?? 0, s.length, s.loop,
       ),
-      ...(l.exits?.length ? { exits: writeExitsFile(outDir, `${base}/states/${s.name}/${l.name}.exits.wav`, s, l) } : {}),
+      ...(l.exits?.length ? { exits: writeExitsFile(outDir, `${base}/states/${s.name}/${l.name}.exits.wav`, s, l, exitDetails) } : {}),
     }));
-    // The preview: the first pass, then a loop exactly one pass long, which
-    // loops seamlessly in any player that honours the smpl loop; a one-shot
-    // with its tail.
-    const full = scale(s.full, s.gainDb);
-    const mixIntro = s.loop && s.fullIntro ? s.fullIntro.length : 0;
-    const mix = s.loop ? scale(join2(s.fullIntro, slice(s.full, 0, s.length)), s.gainDb) : full;
-    const mixLoop: [number, number] | undefined = s.loop ? [mixIntro, mixIntro + s.length] : undefined;
-    const mixRel = `${base}/mix/${s.name}.wav`;
-    mkdirSync(dirname(join(outDir, mixRel)), { recursive: true });
-    writeFileSync(join(outDir, mixRel), encodeWav(mix, 16, { loop: mixLoop, dither: hash(mixRel) }));
     return {
       name: s.name,
       loop: s.loop,
@@ -319,10 +353,7 @@ export function writeTheme(outDir: string, rt: RenderedTheme): ThemeManifest {
       gainDb: round(s.gainDb),
       loudness: { lufs: Number.isFinite(s.lufs) ? round(s.lufs) : null, peakDb: Number.isFinite(s.peakDb) ? round(s.peakDb) : null },
       layers,
-      mix: {
-        path: mixRel, frames: mix.length, loudness: loudness(mixLoop ? slice(mix, mixLoop[0], mixLoop[1]) : mix),
-        loopStart: mixLoop?.[0], loopEnd: mixLoop?.[1],
-      },
+      ...mix(s),
       director: stateDirector(theme, s.name),
     };
   });
@@ -337,8 +368,8 @@ export function writeTheme(outDir: string, rt: RenderedTheme): ThemeManifest {
     landingBeat: c.landing / spb,
     tailFrames: c.tail,
     cooldown: cueCooldown(theme, theme.cues![c.name]),
-    file: writeConductorFile(
-      outDir, `${base}/cues/${c.name}.wav`, `masters/${base}/cues/${c.name}.wav`, scale(c.buffer, c.gainDb), 0, c.length, false, pre,
+    file: conductor(
+      `${base}/cues/${c.name}.wav`, scale(c.buffer, c.gainDb), 0, c.length, false,
     ),
   }));
 
@@ -354,7 +385,7 @@ export function writeTheme(outDir: string, rt: RenderedTheme): ThemeManifest {
     name: theme.name,
     title: theme.title,
     bpm: theme.bpm,
-    timeSignature: theme.timeSignature ?? [4, 4],
+    timeSignature: theme.timeSignature ?? [4, 4] as [number, number],
     beatsPerBar: bpb,
     samplesPerBeat: spb,
     phraseBars: phraseBars(theme),
@@ -432,8 +463,5 @@ export function exportPack(pack: Pack, opts: ExportOptions): ExportResult {
     themes,
   };
   writeFileSync(join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
-  // keeps Godot from importing the 24-bit masters when the pack sits in a project
-  mkdirSync(join(outDir, "masters"), { recursive: true });
-  writeFileSync(join(outDir, "masters", ".gdignore"), "");
   return { outDir, manifest, warnings, notes, rendered, cached };
 }

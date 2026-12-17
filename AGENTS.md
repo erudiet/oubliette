@@ -8,6 +8,9 @@ of themes into stems and a manifest that a game-side conductor plays.
 This repository is the engine and its runtimes. Musical taste belongs to the
 project that holds the themes: keep house rules (banned timbres, pacing, naming)
 in that project's own `AGENTS.md`, not in `skills/` or here.
+Describe musical styles through audible features. Keep artist names and
+recording titles out of public examples, skill instructions and preset
+metadata. Preserve source credits and licence notices.
 
 ## Layout
 
@@ -28,36 +31,42 @@ in that project's own `AGENTS.md`, not in `skills/` or here.
   - `ops.ts`: the operations the front ends expose.
 - `packages/cli` (`oubliette`) and `packages/mcp`: thin front ends over
   `ops.ts`.
-- `presets/fantasy/<family>/<name>.json`: instrument presets. They are
+- `presets/<collection>/<family>/<name>.json`: instrument presets. They are
   referenced as `preset:<name>`, and names are unique across folders.
 - `sfz/oubliette/*.sfz`: sample maps. `sfz/VSCO-2-CE` and `sf2/` are
   gitignored links to sample libraries.
 - `skills/*.md`: documentation for agents writing themes, served by the MCP
-  `docs` tool. `theme-format.md` is the reference for the file.
-- `.agents/skills/` (linked from `.claude/skills/`): agent skills,
-  `compose-theme` and `find-sounds` (user-invoked, takes a genre).
+  `docs` tool. Start with `genres.md` for sound and `theme-format.md` for the file.
+  Keep genre descriptions under `skills/genres/` in the user's music project.
+  Index local guides in `skills/genres/index.md`. Only the bundled fantasy
+  reference ships from this folder. This checkout also ignores compositions
+  in `themes/` and `packs/`.
+- `.agents/skills/` (linked from `.claude/skills/`) holds agent skills.
+  When writing tracks, `compose-theme` uses `research-genre` for every style.
+  Search existing project guides first, then research gaps and add or expand
+  local pages as needed. Never create per-genre skills or Claude links.
+  Use `review-mix` for mix checks and
+  `find-sounds` (user-invoked) to scout libraries.
 - `docs/`: specs for people building players:
   - `conductor.md`: the mixing rules
   - `director.md`: when the music acts on the game's requests. It is the
     single source for the director, and the MCP `docs` tool serves it too.
   - `pack-format.md`: the export layout and manifest
   - `flac.md`: the plan for FLAC samples
-- `godot/`: the Godot project. `addons/oubliette/` is the addon (player and
-  director in GDScript), `demo/` is the pack previewer, and `tests/` holds
-  the headless checks.
-- `test/`: `node --test` suites and `test/fixtures/` (a small theme and pack).
-  `test/director/vectors/` are shared by the TS and GDScript directors.
+- `oubliette init` sets up a game project. Its `oubliette.json` paths are relative
+  to the game root. Use `util/music-project.ts` for discovery. The engine's
+  installation supplies presets and guides. Keep local research, cache and
+  output in the game. Only add public references to the npm `files` list.
+- `examples/the-hollow-pass/`: the README's example score and the two
+  recordings it links to. The `.gitignore` lets only these files through.
+- `desktop/`: Electron app for auditioning themes and packs. Run `npm run preview`.
+- `web/`: the embeddable player and AudioWorklet mixer shared with the desktop app.
+- `test/`: `node --test` suites, fixtures and director vectors.
 
 ## Working on this repo
 
-- `npm run build`, then `npm test`. Tests run against `dist/`. Where Godot
-  is installed, `npm test` also runs the GDScript director on the vectors.
-  `godot/tests/run.sh` runs the real-time checks: the click-track timing
-  ruler and the end-to-end scenario capture against the offline render.
-- The GDScript director (`godot/addons/oubliette/director.gd`) and conductor
-  maths (`conductor.gd`) are ports of `director.ts` and `conductor.ts`. Change
-  them together. A change to the director's behaviour regenerates the
-  vectors (`node test/director/make-vectors.mjs`), and both must pass them.
+- `npm run build`, then `npm test`. Tests run against `dist/`. Run `npm run test:preview`
+  for the mixer and desktop tests.
 - The engine must stay **deterministic**: no `Math.random` and no `Date.now`
   in the render path. Use the seeded `Rng`. A render is a pure function of
   the theme, its presets and its seed, and an export is byte-reproducible.
@@ -93,10 +102,8 @@ in that project's own `AGENTS.md`, not in `skills/` or here.
   rendered a stem.
 - **The director is a pure function** of a manifest theme entry and timed
   game events (`adaptive/director.ts`, specified in `docs/director.md`).
-  The Godot addon mirrors it; `test/director/vectors/*.json` are the shared
-  test vectors. A change in behaviour changes the spec, the vectors (regenerate
-  with `node test/director/make-vectors.mjs`, which checks each rule first)
-  and the addon together.
+  A behaviour change updates the spec and `test/director/vectors/*.json`.
+  Regenerate them with `node test/director/make-vectors.mjs`, which checks each rule first.
 - **The manifest is the contract.** The mixing rules live once, in
   `adaptive/conductor.ts`. The audit uses them, and `docs/conductor.md`
   describes them. If you change what export writes, update

@@ -22,12 +22,13 @@
  * notes instead: they sound for the written length and then release.
  */
 
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, resolve as resolvePath } from "node:path";
 import { Adsr, clamp, dbToLin, makeBuffer, type StereoBuffer } from "../dsp.js";
 import { loadSample } from "./samples.js";
 import type { ScheduledNote } from "./synth.js";
+import { fileRevision } from "../util/project.js";
 import { noteToMidi } from "../util/theory.js";
 import type { SfzPatch } from "../types/index.js";
 
@@ -115,8 +116,10 @@ function num(v: string | undefined, fallback: number): number {
  * comments removed. Included paths resolve against the top-level file's
  * folder (as sfizz does), falling back to the including file's own folder.
  */
-function preprocess(path: string, rootDir: string, defines: Map<string, string>, depth = 0, seen: string[] = []): string[] {
-  if (depth > 16) throw new Error(`#include nested too deeply at ${path}`);
+function preprocess(
+  path: string, rootDir: string, defines: Map<string, string>, onFile?: (path: string) => void, seen: string[] = [],
+): string[] {
+  if (seen.length > 16) throw new Error(`#include nested too deeply at ${path}`);
   if (seen.includes(path)) throw new Error(`#include cycle: ${[...seen, path].join(" -> ")}`);
   const text = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const out: string[] = [];
@@ -128,9 +131,13 @@ function preprocess(path: string, rootDir: string, defines: Map<string, string>,
     if (inc) {
       const name = inc[1].replace(/\$\w+/g, (m) => defines.get(m) ?? m).replace(/\\/g, "/");
       let target = resolvePath(rootDir, name);
-      if (!existsSync(target)) target = resolvePath(dirname(path), name);
+      onFile?.(target);
+      if (!existsSync(target)) {
+        target = resolvePath(dirname(path), name);
+        onFile?.(target);
+      }
       if (!existsSync(target)) throw new Error(`#include not found: "${name}" (from ${path})`);
-      out.push(...preprocess(target, rootDir, defines, depth + 1, [...seen, path]));
+      out.push(...preprocess(target, rootDir, defines, onFile, [...seen, path]));
       continue;
     }
     // longest names first, so $VEL does not eat the start of $VELHI
@@ -165,13 +172,33 @@ function tokenize(lines: string[]): { header: string; opcodes: Opcodes }[] {
   return out;
 }
 
-const parsed = new Map<string, SfzInstrument>();
+interface ParsedSfz {
+  inst: SfzInstrument;
+  source: string;
+  inputs: Map<string, string>;
+}
+
+const parsed = new Map<string, ParsedSfz>();
 
 /** Reads and caches an .sfz file. Relative sample paths resolve against it. */
 export function loadSfz(file: string, projectRoot: string): SfzInstrument {
+  return readSfz(file, projectRoot).inst;
+}
+
+// The digest and the player must use the same expansion of nested includes.
+function readSfz(file: string, projectRoot: string, onFile?: (path: string) => void): ParsedSfz {
   const path = resolvePath(projectRoot, file);
   const hit = parsed.get(path);
-  if (hit) return hit;
+  if (hit && [...hit.inputs].every(([input, before]) => fileRevision(input) === before)) {
+    if (onFile) for (const input of hit.inputs.keys()) onFile(input);
+    return hit;
+  }
+  const inputs = new Map<string, string>();
+  const observe = (input: string) => {
+    onFile?.(input);
+    inputs.set(input, fileRevision(input));
+  };
+  observe(path);
   if (!existsSync(path)) throw new Error(`sfz file not found: ${file} (looked in ${path})`);
 
   let control: Opcodes = {};
@@ -181,7 +208,8 @@ export function loadSfz(file: string, projectRoot: string): SfzInstrument {
   const ignored = new Set<string>();
   const regions: SfzRegion[] = [];
 
-  for (const { header, opcodes } of tokenize(preprocess(path, dirname(path), new Map()))) {
+  const lines = preprocess(path, dirname(path), new Map(), observe);
+  for (const { header, opcodes } of tokenize(lines)) {
     switch (header) {
       case "control": control = { ...control, ...opcodes }; break;
       case "global": global = opcodes; master = {}; group = {}; break;
@@ -248,27 +276,30 @@ export function loadSfz(file: string, projectRoot: string): SfzInstrument {
     }
   }
   const inst = { path, regions, ignored: [...ignored].sort() };
-  parsed.set(path, inst);
-  return inst;
+  const entry = { inst, source: lines.join("\n"), inputs };
+  parsed.set(path, entry);
+  return entry;
 }
 
 export function clearSfzCache(): void { parsed.clear(); }
 
 /**
  * What the stem cache keys an SFZ patch on: the instrument text, and each
- * sample's size and modification time. Hashing the audio itself would read a
+ * sample's file revision. Hashing the audio itself would read a
  * whole library on every render to find out nothing changed.
  */
-export function sfzDigest(file: string, projectRoot: string): string {
-  const path = resolvePath(projectRoot, file);
-  if (!existsSync(path)) return "missing";
+export function sfzDigest(file: string, projectRoot: string, onFile?: (path: string) => void): string {
   const h = createHash("sha256");
-  try { h.update(preprocess(path, dirname(path), new Map()).join("\n")); } catch { h.update(readFileSync(path)); }
-  let inst: SfzInstrument;
-  try { inst = loadSfz(file, projectRoot); } catch { return h.digest("hex"); }
+  let entry: ParsedSfz;
+  try { entry = readSfz(file, projectRoot, onFile); } catch {
+    const path = resolvePath(projectRoot, file);
+    return existsSync(path) ? h.update(readFileSync(path)).digest("hex") : "missing";
+  }
+  const { inst, source } = entry;
+  h.update(source);
   for (const s of [...new Set(inst.regions.map((r) => r.sample))].sort()) {
-    const st = existsSync(s) ? statSync(s) : undefined;
-    h.update(`${s}:${st ? `${st.size}:${st.mtimeMs}` : "missing"}\n`);
+    onFile?.(s);
+    h.update(`${s}:${fileRevision(s)}\n`);
   }
   return h.digest("hex");
 }

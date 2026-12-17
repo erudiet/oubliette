@@ -5,7 +5,7 @@
  *
  * The playback here follows `conductor.ts` exactly: the same boundaries, the
  * same equal-power fades, applied per 512-frame mix block with a linear ramp
- * inside the block, as Godot does with a player's volume.
+ * inside the block.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";

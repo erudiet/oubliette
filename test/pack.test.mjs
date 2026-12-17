@@ -2,7 +2,7 @@
 // manifest's timing against the files it describes.
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { E, FIXTURES, ROOT, tempDir } from "./helpers.mjs";
 
@@ -252,7 +252,6 @@ test("manifest scenarios: the audit's, and the director on the manifest plays th
     const fromAudit = audit.scenarios.find((s) => s.name === sc.name).timeline.map(({ time, ...a }) => a);
     assert.deepEqual(JSON.parse(JSON.stringify(actions)), JSON.parse(JSON.stringify(fromAudit)), sc.name);
   }
-  assert.ok(existsSync(join(out, "pack", "masters", ".gdignore")));
 });
 
 test("export is byte-for-byte reproducible", () => {

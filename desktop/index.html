@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oubliette</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="renderer.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">Oubliette<sup>✦</sup></div>
+    <nav>
+      <label class="picker" id="shelf"><i data-icon="books"></i>Library<i data-icon="down"></i>
+        <select id="library" aria-label="Score library"></select>
+      </label>
+      <button id="open" title="Open theme, pack or manifest (⌘/Ctrl O)"><i data-icon="folder"></i>Open file</button>
+      <button id="reload" title="Reload from disk" aria-label="Reload from disk"><i data-icon="reload"></i></button>
+      <button id="help" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><i data-icon="help"></i></button>
+      <button id="night" aria-label="Switch to night"><i data-icon="moon"></i></button>
+    </nav>
+  </header>
+  <canvas id="valley" width="800" height="160" aria-hidden="true"></canvas>
+  <main>
+    <div class="heading">
+      <div>
+        <div class="eyebrow"><span id="kind">Score</span><span id="meta"></span></div>
+        <h1 id="title">Opening library…</h1>
+      </div>
+      <div class="selectors">
+        <label class="picker" id="themes" hidden><span id="themeName"></span><i data-icon="down"></i><select id="theme" aria-label="Theme"></select></label>
+        <label class="picker"><i data-icon="mode"></i><span id="modeName">Interactive</span><i data-icon="down"></i>
+          <select id="mode" aria-label="Playback mode" disabled></select>
+        </label>
+      </div>
+    </div>
+    <div id="message" role="status" hidden></div>
+    <fieldset id="controls" disabled>
+      <div class="transport">
+        <button id="play" aria-label="Play" title="Play (Space)"><i data-icon="play"></i></button>
+        <button id="restart" aria-label="Restart" title="Restart (R)"><i data-icon="rewind"></i></button>
+        <output id="time">00:00</output>
+        <div class="wave"><canvas id="wave" width="1400" height="90" aria-label="State waveform"></canvas></div>
+        <span id="position">Bar 1</span>
+        <button id="mute" aria-label="Mute" title="Mute"><i data-icon="volume"></i></button>
+        <input id="volume" type="range" min="0" max="100" value="70" aria-label="Volume">
+      </div>
+      <div class="columns">
+        <section>
+          <div class="caption"><h2>States</h2><span id="status" role="status"></span></div>
+          <div id="states"></div>
+          <label class="intensity" for="intensity">Intensity
+            <input id="intensity" type="range" min="0" max="100" value="65">
+            <output id="amount">65%</output>
+          </label>
+          <div class="cues"><span>Cues</span><div id="cues"></div></div>
+        </section>
+        <section>
+          <div class="caption"><h2>Layers</h2><button id="clear" disabled>Reset mix</button></div>
+          <div id="layers"></div>
+        </section>
+      </div>
+    </fieldset>
+    <details id="details">
+      <summary><i data-icon="pulse"></i>Playback details<i data-icon="down"></i><span id="summary"></span></summary>
+      <div id="metrics"></div>
+      <div id="notes"></div>
+      <div id="source"></div>
+    </details>
+  </main>
+  <dialog id="keys">
+    <div class="caption"><h2>Keyboard shortcuts</h2><button id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+    <dl>
+      <dt>Space</dt><dd>Play or pause</dd>
+      <dt>R</dt><dd>Restart playback</dd>
+      <dt>1 – 9</dt><dd>Choose a state</dd>
+      <dt>↑ / ↓</dt><dd>Adjust intensity by 5%</dd>
+      <dt>Q W E …</dt><dd>Fire a cue</dd>
+      <dt>⌘ / Ctrl O</dt><dd>Open a theme, pack or manifest</dd>
+    </dl>
+    <p>Interactive follows the score’s beat and skips waiting rules. Game mode also respects minimum stays and cooldowns. Choose a scenario to play a scripted sequence.</p>
+  </dialog>
+</body>
+</html>

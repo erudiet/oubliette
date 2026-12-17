@@ -25,6 +25,7 @@ interface JobFile {
   cacheDir: string;
   sampleRate: number;
   theme: Theme;
+  reportProgress?: boolean;
   /** one track render each */
   units: { kind: "state" | "cue"; name: string; trackId: string; what: "main" | number }[];
 }
@@ -41,7 +42,7 @@ export function renderJobs(): number {
  * processes and returns when the cache holds them. With one job, or one
  * missing render, it does nothing and the caller renders them itself.
  */
-export function prewarmer(root: string, cacheDir: string, sampleRate: number, say?: (msg: string) => void) {
+export function prewarmer(root: string, cacheDir: string, sampleRate: number, say?: (msg: string) => void, reportProgress = false) {
   return (theme: Theme, jobs: PrewarmJob[]): void => {
     const units: JobFile["units"] = jobs.flatMap((j) => j.missing.map((m) => ({ kind: j.kind, name: j.name, trackId: m.trackId, what: m.what })));
     const n = Math.min(renderJobs(), units.length);
@@ -50,9 +51,8 @@ export function prewarmer(root: string, cacheDir: string, sampleRate: number, sa
     const dir = mkdtempSync(join(tmpdir(), "oubliette-"));
     const file = join(dir, "jobs.json");
     try {
-      writeFileSync(file, JSON.stringify({ root, cacheDir, sampleRate, theme, units } satisfies JobFile));
-      // the pool's own output is noise here: whatever it could not render, the caller renders and reports
-      spawnSync(process.execPath, [fileURLToPath(import.meta.url), file], { stdio: "ignore" });
+      writeFileSync(file, JSON.stringify({ root, cacheDir, sampleRate, theme, units, reportProgress } satisfies JobFile));
+      spawnSync(process.execPath, [fileURLToPath(import.meta.url), file], { stdio: reportProgress ? ["ignore", "ignore", "inherit"] : "ignore" });
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -70,6 +70,7 @@ function child(job: JobFile, index: number, count: number): void {
     try {
       if (u.what === "main") renderSegment(ctx, spec, { only: [u.trackId] });
       else renderSegment(ctx, spec, { only: [u.trackId], exits: [u.what], skipMain: true });
+      if (job.reportProgress) process.send?.(true);
     } catch {
       // left for the caller, which reports it
     }
@@ -78,8 +79,10 @@ function child(job: JobFile, index: number, count: number): void {
 
 async function pool(file: string, job: JobFile): Promise<void> {
   const n = Math.min(renderJobs(), job.units.length);
+  let completed = 0;
   await Promise.all(Array.from({ length: n }, (_, i) => new Promise<void>((done) => {
-    fork(fileURLToPath(import.meta.url), [file, String(i), String(n)], { stdio: "ignore" }).on("exit", () => done());
+    const worker = fork(fileURLToPath(import.meta.url), [file, String(i), String(n)], { stdio: "ignore" }).on("exit", () => done());
+    if (job.reportProgress) worker.on("message", () => console.error(`Rendering stems · ${++completed} / ${job.units.length}`));
   })));
 }
 

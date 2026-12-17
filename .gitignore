@@ -9,10 +9,29 @@ sf2/*.sf2
 sf2/*.sf3
 .cache/
 out/
-godot/.godot/
-godot/tests/fixture_pack/
-godot/tests/click_pack/
-godot/override.cfg
+# Local compositions, including CLI output written with --dir.
+/themes/
+/packs/
+*.theme.json
+*.pack.json
+theme.json
+pack.json
+!/test/fixtures/**/*.json
+
+# Keep earlier flat guides private as well as the genre library.
+/skills/*.md
+!/skills/adaptive-music.md
+!/skills/genres.md
+!/skills/instruments.md
+!/skills/mixing.md
+!/skills/theme-format.md
+!/skills/theme-parts.md
+!/skills/theme-patches.md
+!/skills/theme-effects.md
+!/skills/theme-automation.md
+!/skills/transitions.md
+/skills/genres/*
+!/skills/genres/fantasy.md
 
 # audio and other large binaries never go in git: packs and renders are rebuilt from themes
 *.wav
@@ -23,4 +42,13 @@ godot/override.cfg
 *.f32
 *.sf2
 *.sf3
-*.pck
+
+# Local npm distribution archives
+/oubliette-*.tgz
+/erudiet-oubliette-*.tgz
+/.oubliette/
+
+# The bundled example: its score and the two recordings the README links to.
+!/examples/the-hollow-pass/the-hollow-pass.theme.json
+!/examples/the-hollow-pass/the-hollow-pass.mp3
+!/examples/the-hollow-pass/the-hollow-pass-transition.mp3

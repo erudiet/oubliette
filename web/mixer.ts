@@ -30,6 +30,7 @@ class Voice {
   readonly layout;
   readonly ramp;
   readonly data;
+  monitor = 1;
   level = 0;
   target = 0;
   change = 0;
@@ -98,10 +99,17 @@ class Voice {
     frame: number,
     begin: number,
     end: number,
+    audible: boolean,
   ) {
     const first = Math.max(frame, this.start);
     const last = Math.min(frame + end - begin, this.stop);
     if (first >= last) return;
+    // Monitor changes are independent of the score's scheduled fades.
+    const target = Number(audible);
+    const from = this.monitor;
+    const step = Math.sign(target - from) / MIX_BLOCK;
+    this.monitor = Math.max(0, Math.min(1, from + step * (last - first)));
+    if (!from && !target) return;
     const g0 = this.gain(first) / 32768;
     const g1 = this.gain(last) / 32768;
     if (!g0 && !g1) return;
@@ -115,7 +123,8 @@ class Voice {
           ? this.tailIndex + t - this.exit
           : this.file.preRoll +
             stemFrame(this.layout, t - this.start + this.offset, this.offset));
-      const g = g0 + (t - first) * slope;
+      const monitor = Math.max(0, Math.min(1, from + step * (t - first)));
+      const g = (g0 + (t - first) * slope) * monitor;
       const i = begin + t - frame;
       left[i] += data[j] * g;
       right[i] += data[j + 1] * g;
@@ -124,6 +133,20 @@ class Voice {
 }
 
 export class Mixer {
+  private muted = new Set<string>();
+  private solo = new Set<string>();
+
+  monitor(muted: string[], solo: string[]) {
+    this.muted = new Set(muted);
+    this.solo = new Set(solo);
+  }
+
+  private audible(voice: Voice) {
+    const name = voice.layer?.name;
+    if (name === undefined) return !this.solo.size;
+    return !this.muted.has(name) && (!this.solo.size || this.solo.has(name));
+  }
+
   private director;
   private now = 0;
   private plan?: ScheduledPlan;
@@ -172,6 +195,7 @@ export class Mixer {
         if (a.type === "cue") {
           const cue = this.theme.cues.find((c) => c.name === a.cue)!;
           const v = new Voice(this.bank, cue.file, a.frame);
+          v.monitor = Number(this.audible(v));
           v.target = 1;
           this.voices.push(v);
           if (a.via === "fire") {
@@ -216,6 +240,7 @@ export class Mixer {
               s,
               l,
             );
+            v.monitor = Number(this.audible(v));
             v.target = Number(a.layers.includes(l.name));
             return v;
           });
@@ -247,7 +272,7 @@ export class Mixer {
     for (const v of this.voices) {
       if (!v.layer || this.frame < v.start) continue;
       const name = v.layer.name;
-      levels[name] = Math.hypot(levels[name] ?? 0, v.gain(this.frame));
+      levels[name] = Math.hypot(levels[name] ?? 0, v.gain(this.frame) * v.monitor);
     }
     return {
       state: this.state,
@@ -276,7 +301,7 @@ export class Mixer {
       for (let k = this.voices.length - 1; k >= 0; k--) {
         const v = this.voices[k];
         if (v.stop <= this.frame) this.voices.splice(k, 1);
-        else v.mix(left, right, this.frame, i, last);
+        else v.mix(left, right, this.frame, i, last, this.audible(v));
       }
       for (; i < last; i++, this.frame++) {
         const remaining = this.end - this.frame;

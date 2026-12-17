@@ -1,6 +1,6 @@
 {
   "kind": "synth",
-  "description": "A synth tagelharpa, the Nordic bowed horsehair lyre of Wardruna and Heilung: raspy, nasal and never quite steady. Two slowly drifting saws and an octave pulse for the body, pink bow noise, through a resonant low-pass with box peaks near 900 Hz and 1.9 kHz, a slow bow-pressure sway on the amp and a late narrow vibrato. Two voices, so it can hold a root-and-fifth drone or play a slow stepwise line in E2-E4. Hold whole-bar notes; a fast tune turns it into a fiddle.",
+  "description": "A synthetic Nordic bowed horsehair lyre with a raspy, nasal tone. Two slowly drifting saws and an octave pulse give it body. Pink bow noise passes through a resonant low-pass with peaks near 900 Hz and 1.9 kHz. Bow pressure varies slowly and a narrow vibrato comes in late. Use the two voices for a root-and-fifth drone or play a slow stepwise line in E2-E4. Faster notes give it a fiddle-like sound.",
   "articulation": "sustained",
   "range": [
     "E2",

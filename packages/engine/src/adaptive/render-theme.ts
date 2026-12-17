@@ -194,8 +194,10 @@ export function renderTheme(ctx: RenderContext, opts: ThemeRenderOptions = {}): 
   for (const [name, state] of Object.entries(theme.states ?? {})) {
     if (opts.only && !opts.only.includes(name)) continue;
     const exitAt = exitsOf(name);
+    ctx.progress?.(`Preparing state · ${name}`);
     const r = renderSegment(ctx, stateSegment(name, state), { exits: exitAt });
     count(r);
+    ctx.progress?.(`Mixing layers · ${name}`);
     const total = r.length + r.tail;
     const layerNames = layersInState(theme, state);
     const raw = layerNames.map((ln) => {
@@ -272,6 +274,7 @@ export function renderTheme(ctx: RenderContext, opts: ThemeRenderOptions = {}): 
   const cues: RenderedCue[] = [];
   for (const [name, cue] of Object.entries(theme.cues ?? {})) {
     if (opts.only && !opts.only.includes(name)) continue;
+    ctx.progress?.(`Preparing cue · ${name}`);
     const r = renderSegment(ctx, cueSegment(name, cue));
     count(r);
     const total = r.length + r.tail;
