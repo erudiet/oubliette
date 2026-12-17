@@ -19,6 +19,8 @@ that your game plays back.
 combat. The recording follows a scripted encounter: the player wanders, tension builds,
 a fight breaks out and ends.
 
+https://github.com/user-attachments/assets/b27c21e5-aab2-4e2c-9016-00a959d2a439
+
 [▶ Full track (3:46)](examples/the-hollow-pass/the-hollow-pass.mp3?raw=true) ·
 [▶ The transition into combat (0:42)](examples/the-hollow-pass/the-hollow-pass-transition.mp3?raw=true) ·
 [Read the score](examples/the-hollow-pass/the-hollow-pass.theme.json)
