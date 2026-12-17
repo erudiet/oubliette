@@ -8,6 +8,8 @@ of themes into stems and a manifest that a game-side conductor plays.
 This repository is the engine and its runtimes. Musical taste belongs to the
 project that holds the themes: keep house rules (banned timbres, pacing, naming)
 in that project's own `AGENTS.md`, not in `skills/` or here.
+The one rule that applies everywhere is **no wind**: `compose-theme` and
+`review-mix` open with that line on purpose. Keep it.
 Describe musical styles through audible features. Keep artist names and
 recording titles out of public examples, skill instructions and preset
 metadata. Preserve source credits and licence notices.
